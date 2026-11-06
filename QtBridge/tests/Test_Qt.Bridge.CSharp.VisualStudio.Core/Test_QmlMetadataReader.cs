@@ -1,7 +1,6 @@
 // Copyright (C) 2026 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only
 
-using Qt.Bridge.CSharp.Build.Tasks;
 using Qt.Bridge.CSharp.VisualStudio.Core.QmlMetadata;
 
 namespace Test_Qt.Bridge.CSharp.VisualStudio.Core
@@ -121,7 +120,7 @@ namespace Test_Qt.Bridge.CSharp.VisualStudio.Core
             var projectFilePath = Path.Combine(tempDir.Path, "App.csproj");
             var metadataFilePath = Path.Combine(tempDir.Path, QmlMetadataReader.MetadataFileName);
 
-            var readyFilePath = Path.Combine(buildDirPath, ".qt", BuildReadyMarker.FileName);
+            var readyFilePath = Path.Combine(buildDirPath, ".qt", "qtbridge-build.ready");
 
             await File.WriteAllTextAsync(metadataFilePath, $$"""
                 {
