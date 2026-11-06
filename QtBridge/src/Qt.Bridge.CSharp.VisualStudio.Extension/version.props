@@ -1,0 +1,12 @@
+<!--
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
+-->
+<Project>
+  <!-- The version of the Qt Bridge extension. Update before release. -->
+  <PropertyGroup>
+    <QtProductVersion>0.5.1</QtProductVersion>
+    <Version>$(QtProductVersion)</Version>
+    <Version Condition="'$(QtProductBuild)' != ''">$(QtProductVersion).$(QtProductBuild)</Version>
+  </PropertyGroup>
+</Project>

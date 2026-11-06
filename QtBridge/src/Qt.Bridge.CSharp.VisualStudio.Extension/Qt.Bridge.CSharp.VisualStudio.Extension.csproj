@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 -->
 <Project Sdk="Microsoft.NET.Sdk">
-  <Import Project="$([MSBuild]::GetPathOfFileAbove(qt_version.props))" />
-  <Import Project="$([MSBuild]::GetPathOfFileAbove(qt_template.targets))" />
+  <Import Project="version.props" />
 
   <PropertyGroup>
     <IsWindowsBuild>$([MSBuild]::IsOsPlatform('Windows'))</IsWindowsBuild>
@@ -26,17 +25,14 @@
     -->
     <RegisterWithCodebase Condition="'$(IsWindowsBuild)' == 'true'">true</RegisterWithCodebase>
 
-    <QtBridgeTemplatesPackageId>QtGroup.Qt.Bridge.CSharp.Templates</QtBridgeTemplatesPackageId>
-    <QtBridgeTemplatesPackageFileName
-      >$(QtBridgeTemplatesPackageId).$(SelectedVersion).nupkg</QtBridgeTemplatesPackageFileName>
+    <!--
+      The templates package embedded in the VSIX. Without a path, the build packs the
+      templates project of this repository.
+    -->
     <QtBridgeTemplatesProjectPath
       >$(MSBuildThisFileDirectory)..\..\nuget\Qt.Bridge.CSharp.Templates\Qt.Bridge.CSharp.Templates.csproj</QtBridgeTemplatesProjectPath>
-    <QtBridgeTemplatesPackagePath
-      >$(MSBuildThisFileDirectory)..\..\nuget\Qt.Bridge.CSharp.Templates\bin\$(Configuration)\$(QtBridgeTemplatesPackageFileName)</QtBridgeTemplatesPackagePath>
-    <VsixBuildNumber Condition="'$(Qt_BuildNum)' != ''">$(Qt_BuildNum)</VsixBuildNumber>
-    <VsixBuildNumber Condition="'$(VsixBuildNumber)' == '' AND '$(Qt_Timestamp)' != ''">$(Qt_Timestamp)</VsixBuildNumber>
-    <VsixBuildNumber Condition="'$(VsixBuildNumber)' == ''">0</VsixBuildNumber>
-    <VsixIdentityVersion>$(Qt_MajorNum).$(Qt_MinorNum).$(Qt_PatchNum).$(VsixBuildNumber)</VsixIdentityVersion>
+    <QtBridgeTemplatesPackagePath Condition="'$(QtBridgeTemplatesPackagePath)' == ''" />
+    <VsixIdentityVersion>$(Version)</VsixIdentityVersion>
   </PropertyGroup>
 
   <Choose>
@@ -75,7 +71,7 @@
     <None Remove="qt.ico" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="..\..\nuget\Qt.Bridge.CSharp.Package\LICENSE.txt" Link="LICENSE.txt">
+    <Content Include="LICENSE.txt">
       <IncludeInVSIX>true</IncludeInVSIX>
     </Content>
     <Content Include="qt.ico">
@@ -109,25 +105,31 @@
   </ItemGroup>
 
   <Target Name="GenerateStringResources" BeforeTargets="BeforeBuild">
-    <ItemGroup>
-      <QtTemplateToken Remove="@(QtTemplateToken)" />
-      <QtTemplateToken Include="__QT_BRIDGE_VERSION__">
-        <ReplacementValue>$(VsixIdentityVersion)</ReplacementValue>
-      </QtTemplateToken>
-    </ItemGroup>
-
-    <QtTemplateFile Template=".vsextension\string-resources.template.json"
-                    OutputFileName=".vsextension\string-resources.json"
-                    Tokens="@(QtTemplateToken)" />
-
+    <PropertyGroup>
+      <_QtStringResources>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory).vsextension\string-resources.template.json').Replace('__QT_BRIDGE_VERSION__', '$(VsixIdentityVersion)'))</_QtStringResources>
+    </PropertyGroup>
+    <WriteLinesToFile File=".vsextension\string-resources.json"
+                      Lines="$([MSBuild]::Escape($(_QtStringResources)))"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
   </Target>
 
+  <!-- Packs into a directory of its own, so that it holds exactly one package. -->
   <Target Name="EnsureQtBridgeTemplatesPackage"
           BeforeTargets="PreCreateVsixContainer"
-          Condition="'$(IsWindowsBuild)' == 'true'">
+          Condition="'$(IsWindowsBuild)' == 'true' AND '$(QtBridgeTemplatesPackagePath)' == ''">
+    <PropertyGroup>
+      <_QtTemplatesPackDir>$(MSBuildThisFileDirectory)$(IntermediateOutputPath)templates\</_QtTemplatesPackDir>
+    </PropertyGroup>
+    <RemoveDir Directories="$(_QtTemplatesPackDir)" />
     <MSBuild Projects="$(QtBridgeTemplatesProjectPath)"
       Targets="Pack"
-      Properties="Configuration=$(Configuration)" />
+      Properties="Configuration=$(Configuration);PackageOutputPath=$(_QtTemplatesPackDir)" />
+    <ItemGroup>
+      <_QtTemplatesPackage Include="$(_QtTemplatesPackDir)*.nupkg" />
+    </ItemGroup>
+    <PropertyGroup>
+      <QtBridgeTemplatesPackagePath>@(_QtTemplatesPackage)</QtBridgeTemplatesPackagePath>
+    </PropertyGroup>
   </Target>
 
   <Target Name="PreCreateVsixContainer"
