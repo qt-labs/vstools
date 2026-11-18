@@ -27,7 +27,8 @@
 
     <!--
       The templates package embedded in the VSIX. Without a path, the build packs the
-      templates project of this repository.
+      templates project of the Qt Bridge repository, or, where that project is not around,
+      takes the published package of version QtBridgeTemplatesVersion from NuGet.
     -->
     <QtBridgeTemplatesProjectPath
       >$(MSBuildThisFileDirectory)..\..\nuget\Qt.Bridge.CSharp.Templates\Qt.Bridge.CSharp.Templates.csproj</QtBridgeTemplatesProjectPath>
@@ -113,10 +114,27 @@
                       Overwrite="true" WriteOnlyWhenDifferent="true" />
   </Target>
 
+  <ItemGroup Condition="'$(IsWindowsBuild)' == 'true' AND '$(QtBridgeTemplatesPackagePath)' == ''
+      AND !Exists('$(QtBridgeTemplatesProjectPath)')">
+    <PackageDownload Include="QtGroup.Qt.Bridge.CSharp.Templates"
+      Version="[$(QtBridgeTemplatesVersion)]" />
+  </ItemGroup>
+
+  <Target Name="UseDownloadedQtBridgeTemplatesPackage"
+          BeforeTargets="PreCreateVsixContainer"
+          Condition="'$(IsWindowsBuild)' == 'true' AND '$(QtBridgeTemplatesPackagePath)' == ''
+            AND !Exists('$(QtBridgeTemplatesProjectPath)')">
+    <PropertyGroup>
+      <QtBridgeTemplatesPackagePath
+        >$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))qtgroup.qt.bridge.csharp.templates\$(QtBridgeTemplatesVersion)\qtgroup.qt.bridge.csharp.templates.$(QtBridgeTemplatesVersion).nupkg</QtBridgeTemplatesPackagePath>
+    </PropertyGroup>
+  </Target>
+
   <!-- Packs into a directory of its own, so that it holds exactly one package. -->
   <Target Name="EnsureQtBridgeTemplatesPackage"
           BeforeTargets="PreCreateVsixContainer"
-          Condition="'$(IsWindowsBuild)' == 'true' AND '$(QtBridgeTemplatesPackagePath)' == ''">
+          Condition="'$(IsWindowsBuild)' == 'true' AND '$(QtBridgeTemplatesPackagePath)' == ''
+            AND Exists('$(QtBridgeTemplatesProjectPath)')">
     <PropertyGroup>
       <_QtTemplatesPackDir>$(MSBuildThisFileDirectory)$(IntermediateOutputPath)templates\</_QtTemplatesPackDir>
     </PropertyGroup>
