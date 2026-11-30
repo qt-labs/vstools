@@ -12,6 +12,8 @@ directory with source code, build instructions, tests and licensing information.
 
 - [Qt VS Tools](QtVsTools/) integrates Qt development tools into Microsoft Visual Studio.
   See the [Qt VS Tools README](QtVsTools/README.md) for build and development instructions.
+- [Qt Bridge for C# extension](QtBridge/) adds Visual Studio support for Qt Bridge for C#
+  projects. See the [Qt Bridge extension README](QtBridge/README.md).
 
 ## Contributing
 
