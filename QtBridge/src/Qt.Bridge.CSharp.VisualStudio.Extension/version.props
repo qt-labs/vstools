@@ -1,0 +1,18 @@
+<!--
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
+-->
+<Project>
+  <PropertyGroup>
+    <!-- The version of the Qt Bridge extension. Update before release. -->
+    <QtProductVersion>0.5.1</QtProductVersion>
+    <Version>$(QtProductVersion)</Version>
+    <Version Condition="'$(QtProductBuild)' != ''">$(QtProductVersion).$(QtProductBuild)</Version>
+
+    <!-- The version of the Qt Bridge templates package to fetch from NuGet.
+         Update before release if necessary. -->
+    <QtBridgeTemplatesVersion Condition="'$(QtBridgeTemplatesVersion)' == ''"
+      >0.5.0</QtBridgeTemplatesVersion>
+
+  </PropertyGroup>
+</Project>
