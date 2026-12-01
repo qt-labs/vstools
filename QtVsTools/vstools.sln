@@ -57,10 +57,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Item", "Item", "{A7918293-5
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Project", "Project", "{DD307619-BF80-4E5D-AE54-196057187702}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tools", "Tools", "{9B109DDA-0521-46AD-B087-B7CBCB33FEE5}"
-	ProjectSection(SolutionItems) = preProject
-	EndProjectSection
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Text Generation", "Text Generation", "{58DB9025-019B-44AC-A206-6F1B2D2AECD8}"
 	ProjectSection(SolutionItems) = preProject
 		common.tt = common.tt
@@ -91,32 +87,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test_QtMsBuild.Tasks", "Tests\Test_QtMsBuild.Tasks\Test_QtMsBuild.Tasks.csproj", "{E809DDE3-AE76-4F7A-8DC5-775AC4900138}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test_QtVsTools.Core", "Tests\Test_QtVsTools.Core\Test_QtVsTools.Core.csproj", "{4B8FC08C-4901-45D4-BC00-C0C461292FF2}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Scripts", "Scripts", "{4C13509A-C229-41AD-BCF0-86A8370F4B2F}"
-	ProjectSection(SolutionItems) = preProject
-		vstools.bat = vstools.bat
-	EndProjectSection
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "vstools", "vstools", "{E11ADC3E-FFB9-46B8-B5DE-18919026A0B7}"
-	ProjectSection(SolutionItems) = preProject
-		scripts\vstools\args.cmd = scripts\vstools\args.cmd
-		scripts\vstools\banner.cmd = scripts\vstools\banner.cmd
-		scripts\vstools\clean.cmd = scripts\vstools\clean.cmd
-		scripts\vstools\console.cmd = scripts\vstools\console.cmd
-		scripts\vstools\deploy.cmd = scripts\vstools\deploy.cmd
-		scripts\vstools\error.cmd = scripts\vstools\error.cmd
-		scripts\vstools\globals.cmd = scripts\vstools\globals.cmd
-		scripts\vstools\info.cmd = scripts\vstools\info.cmd
-		scripts\vstools\init.cmd = scripts\vstools\init.cmd
-		scripts\vstools\install.cmd = scripts\vstools\install.cmd
-		scripts\vstools\log_version.cmd = scripts\vstools\log_version.cmd
-		scripts\vstools\msbuild.cmd = scripts\vstools\msbuild.cmd
-		scripts\vstools\startvs.cmd = scripts\vstools\startvs.cmd
-		scripts\vstools\tests.cmd = scripts\vstools\tests.cmd
-		scripts\vstools\usage.cmd = scripts\vstools\usage.cmd
-		scripts\vstools\validate.cmd = scripts\vstools\validate.cmd
-		scripts\vstools\vs_versions.cmd = scripts\vstools\vs_versions.cmd
-	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QtVsTools.Qrc", "QtVsTools.Qrc\QtVsTools.Qrc.csproj", "{6B1F3A52-3C0E-4F0B-9A57-2D6F4B8E9C11}"
 EndProject
@@ -346,7 +316,6 @@ Global
 		{D90720E3-0D5E-42A3-90DE-A5265EA22F80} = {F96D578B-D78E-47F4-86DA-FE472B9942F0}
 		{E809DDE3-AE76-4F7A-8DC5-775AC4900138} = {F96D578B-D78E-47F4-86DA-FE472B9942F0}
 		{4B8FC08C-4901-45D4-BC00-C0C461292FF2} = {F96D578B-D78E-47F4-86DA-FE472B9942F0}
-		{E11ADC3E-FFB9-46B8-B5DE-18919026A0B7} = {4C13509A-C229-41AD-BCF0-86A8370F4B2F}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {17FF4AFE-273C-47CD-8D84-F0D023B10BE5}

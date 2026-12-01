@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <PropertyGroup Condition="'$(QtVSToolsVersion)' == ''">
-    <QtVSToolsVersion
-      >$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)\version.log').Trim())</QtVSToolsVersion>
+  <PropertyGroup>
+    <QtVsToolsVersionTargets>true</QtVsToolsVersionTargets>
   </PropertyGroup>
+  <Import Project="$(MSBuildThisFileDirectory)version.props"
+          Condition="'$(QtProductVersion)' == ''" />
+  <PropertyGroup Condition="'$(QtVSToolsVersion)' == ''">
+    <QtVSToolsVersion>$(QtProductVersion).$(QtProductBuild)</QtVSToolsVersion>
+  </PropertyGroup>
+  <!--
+    version.log carries the version to the text templates and into the Qt/MSBuild package,
+    whose qt_defaults.props reads it on the machines of its users.
+  -->
+  <Target Name="WriteVersionLog">
+    <WriteLinesToFile File="$(MSBuildThisFileDirectory)version.log" Lines="$(QtVSToolsVersion)"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
 </Project>

@@ -35,46 +35,59 @@ to the wiki page ["Setting up Gerrit"](https://wiki.qt.io/Setting_up_Gerrit).
 
 ## Build
 
-After cloning the repository, follow the instructions below to build the Qt Visual Studio Tools.
-
 ### Requirements
 
-The following is required in order to build the Qt Visual Studio solution:
-
-- Visual Studio 2022 version 17.14 or later, with the following workloads:
+- Visual Studio 2022 version 17.14 or later, or Visual Studio 2026, with the following workloads:
     - Desktop development with C++
     - .NET desktop development
     - [Visual Studio extension development](https://docs.microsoft.com/en-us/visualstudio/extensibility/installing-the-visual-studio-sdk)
     - [Linux development with C++](https://devblogs.microsoft.com/cppblog/linux-development-with-c-in-visual-studio/)
 
-- [`vswhere` tool](https://github.com/microsoft/vswhere) (usually installed with Visual Studio):
-    - [Version 2.7.1](https://github.com/microsoft/vswhere/releases/tag/2.7.1) or greater.
+The extension built with either version supports Visual Studio 2022 (17.14 or later) and Visual
+Studio 2026, on x64 and on arm64.
 
-- `git` must be installed and included in the `PATH` environment variable.
+### Visual Studio
 
-### Initialization
+Open `vstools.sln`, let the NuGet restore finish (or run "Restore NuGet Packages" on the
+solution), then build. A build that starts before the restore has finished fails in projects
+such as `QtVsTools.QrcEditor`. The first build generates the files made from text templates
+(`*_TT`, `*.tt`).
 
-In a command prompt (a "regular" one, *not* a VS Developer/Native Tools prompt), `CD` to the
-`QtVsTools` directory and run `vstools.bat` to initialize the solution and open it in Visual
-Studio, with the following arguments:
+### Command line
 
-    C:\...\vstools\QtVsTools> vstools -init -startvs
+From a Developer Command Prompt or Developer PowerShell, in the `QtVsTools` directory (the same
+command in PowerShell and cmd):
 
-This will:
-- Delete all output files;
-- Restore NuGet packages;
-- Run an initial text template generation;
-- Open the solution in the VS IDE, ready to build/debug.
+    msbuild vstools.sln -restore -p:Configuration=Release
 
-By default, Visual Studio 2022 17.14 or later is selected. The extension built with it supports
-Visual Studio 2022 (17.14 or later) and Visual Studio 2026; there are no separate builds per
-Visual Studio version.
+From bash, call MSBuild by its path, for example:
 
-### Target platform
+    "/c/Program Files/Microsoft Visual Studio/2022/Professional/MSBuild/Current/Bin/MSBuild.exe" vstools.sln -restore -p:Configuration=Release
 
-The solution builds for `Any CPU`, one VSIX installs into Visual Studio on x64 and on arm64.
+The results are `QtVsTools.Package\bin\Release\QtVsTools.vsix` and
+`QtMSBuild\bin\Release\QtMSBuild.zip`.
+
+`Directory.Build.rsp` makes these builds run in parallel with minimal output; add `-v:n` for
+more.
+
+### Version
+
+`version.props` sets `QtProductVersion`; `-p:QtProductBuild=<n>` adds a build number. The build
+writes the version to `version.log`, which the text templates and Qt/MSBuild read.
 
 ## Tests
+
+### Run
+
+After a build, in the `QtVsTools` directory (PowerShell and cmd):
+
+    dotnet test Tests\Test_QtVsTools.Core\bin\Release\Test_QtVsTools.Core.dll
+
+bash:
+
+    dotnet test Tests/Test_QtVsTools.Core/bin/Release/Test_QtVsTools.Core.dll
+
+The other test projects in `Tests\` work the same way.
 
 ### Qt version
 

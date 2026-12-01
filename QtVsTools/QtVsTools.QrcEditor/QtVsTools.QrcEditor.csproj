@@ -51,7 +51,7 @@
     <Resource Include="qrceditor.ico" />
   </ItemGroup>
 
-  <!-- Provides the text templating targets that 'vstools -init' runs for every project -->
+  <!-- The text templating and version targets of every project of the solution -->
   <Import Project="$(SolutionDir)\transform.targets" Condition="Exists('$(SolutionDir)\transform.targets')" />
 
 </Project>
