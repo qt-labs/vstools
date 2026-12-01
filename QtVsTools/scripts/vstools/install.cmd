@@ -14,14 +14,9 @@ ECHO.
 
 ECHO Removing previous installation...
 
-IF "%BUILD_PLATFORM%" == "" (
-    SET BUILD_PLATFORM=%VSCMD_ARG_TGT_ARCH%
-)
-IF /I "%BUILD_PLATFORM%" == "arm64" (
-    SET VSTOOLS_PACKAGE_ID=QtVsTools.32c0f213-ae14-4cc2-bae9-8fa56ad8bddf
-) ELSE (
-    SET VSTOOLS_PACKAGE_ID=QtVsTools.8e827d74-6fc4-40a6-a3aa-faf19652b3b8
-)
+SET VSTOOLS_PACKAGE_ID=QtVsTools.8e827d74-6fc4-40a6-a3aa-faf19652b3b8
+REM The former ARM64 package, replaced by the one package for all architectures.
+start "Uninstalling" /WAIT VSIXInstaller %VSIX_INSTALLER_ARG% /force /quiet /shutdownprocesses /uninstall:QtVsTools.32c0f213-ae14-4cc2-bae9-8fa56ad8bddf
 start "Uninstalling" /WAIT VSIXInstaller %VSIX_INSTALLER_ARG% /force /quiet /shutdownprocesses /uninstall:%VSTOOLS_PACKAGE_ID%
 
 ECHO Installing...

@@ -20,19 +20,6 @@
         "Microsoft.VisualStudio.Community",
         "Microsoft.VisualStudio.Enterprise"
     };
-    string PackageId;
-    string PrerequisiteId;
-    string DisplayName;
-    if (VS_TARGET_ARCH == "arm64") {
-        PackageId = "QtVsTools.32c0f213-ae14-4cc2-bae9-8fa56ad8bddf";
-        PrerequisiteId = "Microsoft.VisualStudio.Component.VC.Tools.ARM64";
-        DisplayName = "MSVC C++ ARM64 build tools";
-    } else {
-        VS_TARGET_ARCH = "amd64";
-        PackageId = "QtVsTools.8e827d74-6fc4-40a6-a3aa-faf19652b3b8";
-        PrerequisiteId = "Microsoft.VisualStudio.Component.VC.Tools.x86.x64";
-        DisplayName = "MSVC C++ x64/x86 build tools";
-    }
 #>
 -->
 
@@ -41,12 +28,12 @@
   <Metadata>
     <!-- BEGIN Generated Text <#=XML_COMMENT_END#>
     <Identity
-      Id="<#=PackageId#>"
+      Id="QtVsTools.8e827d74-6fc4-40a6-a3aa-faf19652b3b8"
       Version="<#=QT_VS_TOOLS_VERSION_MANIFEST#>"
       Language="en-US"
       Publisher="The Qt Company Ltd." />
     <DisplayName>Qt Visual Studio Tools</DisplayName>
-    <Description xml:space="preserve">This official Qt Group extension, Qt Visual Studio Tools, integrates Qt development tools into Microsoft Visual Studio <#=VsDisplayName #><#if (VS_TARGET_ARCH == "arm64") {#> on ARM<#}#>, enabling developers to use their familiar Windows environment without worrying about Qt-related build steps or tools.</Description>
+    <Description xml:space="preserve">This official Qt Group extension, Qt Visual Studio Tools, integrates Qt development tools into Microsoft Visual Studio <#=VsDisplayName #>, enabling developers to use their familiar Windows environment without worrying about Qt-related build steps or tools.</Description>
     <#=XML_COMMENT_BEGIN#> END Generated Text -->
     <MoreInfo>https://doc.qt.io/qtvstools/index.html</MoreInfo>
     <License>LICENSE.GPL3-EXCEPT</License>
@@ -58,7 +45,10 @@
     <!-- BEGIN Generated Text <#=XML_COMMENT_END#>
     <#foreach (var VsProduct in VsProducts) {#>
       <InstallationTarget Id="<#=VsProduct#>" Version="<#=VersionRange#>">
-          <ProductArchitecture><#=VS_TARGET_ARCH#></ProductArchitecture>
+          <ProductArchitecture>amd64</ProductArchitecture>
+      </InstallationTarget>
+      <InstallationTarget Id="<#=VsProduct#>" Version="<#=VersionRange#>">
+          <ProductArchitecture>arm64</ProductArchitecture>
       </InstallationTarget>
     <#}#><#=XML_COMMENT_BEGIN#> END Generated Text -->
   </Installation>
@@ -67,9 +57,9 @@
   </Dependencies>
   <Prerequisites>
     <!-- BEGIN Generated Text <#=XML_COMMENT_END#>
-    <Prerequisite Id="<#=PrerequisiteId#>"
+    <Prerequisite Id="Microsoft.VisualStudio.Component.VC.CoreIde"
                   Version="<#=VersionRange#>"
-                  DisplayName="<#=DisplayName#>" />
+                  DisplayName="C++ core features" />
     <#=XML_COMMENT_BEGIN#> END Generated Text -->
   </Prerequisites>
   <Assets>

@@ -72,8 +72,7 @@ Visual Studio version.
 
 ### Target platform
 
-The solution platform selects the architecture of Visual Studio the extension is built for:
-`'x64'` or `'arm64'`.
+The solution builds for `Any CPU`, one VSIX installs into Visual Studio on x64 and on arm64.
 
 ## Tests
 

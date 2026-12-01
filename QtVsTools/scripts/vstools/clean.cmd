@@ -9,7 +9,7 @@
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 IF "%BUILD_PLATFORM%" == "" (
-    SET BUILD_PLATFORM=%VSCMD_ARG_TGT_ARCH%
+    SET BUILD_PLATFORM=Any CPU
 )
 
 ECHO.
@@ -44,7 +44,7 @@ msbuild ^
     -verbosity:%MSBUILD_VERBOSITY% ^
     -t:Restore ^
     -p:Configuration=%BUILD_CONFIGURATION% ^
-    -p:Platform=%BUILD_PLATFORM% ^
+    "-p:Platform=%BUILD_PLATFORM%" ^
     %MSBUILD_EXTRAS% ^
     %VSTOOLS_SOLUTION%
 ECHO %RESET%

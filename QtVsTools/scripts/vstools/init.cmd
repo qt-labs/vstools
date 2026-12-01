@@ -7,7 +7,7 @@
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 IF "%BUILD_PLATFORM%" == "" (
-    SET BUILD_PLATFORM=%VSCMD_ARG_TGT_ARCH%
+    SET BUILD_PLATFORM=Any CPU
 )
 
 ECHO.
@@ -29,7 +29,7 @@ msbuild ^
     -maxCpuCount ^
     -t:%DEPENDENCIES% ^
     -p:Configuration=%BUILD_CONFIGURATION% ^
-    -p:Platform=%BUILD_PLATFORM% ^
+    "-p:Platform=%BUILD_PLATFORM%" ^
     -p:TransformOutOfDateOnly=false ^
     %MSBUILD_EXTRAS% ^
     %VSTOOLS_SOLUTION%

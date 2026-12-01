@@ -22,14 +22,10 @@
 <!-- BEGIN Visual Studio Marketplace Extension Page: Overview -->
 <!-- CUT HERE vvv CUT HERE vvv CUT HERE vvv CUT HERE vvv CUT HERE vvv CUT HERE vvv CUT HERE vvv -->
 
-<#if (VS_TARGET_ARCH != "arm64") {#>
-    <p><h1>Qt VS Tools for Visual Studio <#=VsDisplayName #></h1></p>
-<#} else {#>
-    <p><h1>Qt VS Tools for Visual Studio <#=VsDisplayName #> on ARM</h1></p>
-<#}#>
+<p><h1>Qt VS Tools for Visual Studio <#=VsDisplayName #></h1></p>
 <p>
     This official Qt Group extension, Qt Visual Studio Tools, integrates Qt development tools
-    into Microsoft Visual Studio <#=VsDisplayName #><#if (VS_TARGET_ARCH == "arm64") {#> on ARM<#}#>,
+    into Microsoft Visual Studio <#=VsDisplayName #>,
     enabling developers to use their familiar Windows environment without worrying about
     Qt-related build steps or tools.
 </p>
@@ -43,21 +39,6 @@ href="https://marketplace.visualstudio.com/items?itemName=TheQtCompany.QtVisualS
                     Qt VS Tools for Visual Studio 2026
                 </a>
             </li>
-        <#if (VS_TARGET_ARCH == "arm64") {#>
-            <li>
-                <a title="Qt VS Tools for Visual Studio 2022 and 2026"
-href="https://marketplace.visualstudio.com/items?itemName=TheQtCompany.QtVisualStudioTools2022">
-                    Qt VS Tools for Visual Studio 2022 and 2026
-                </a>
-            </li>
-        <#} else {#>
-            <li>
-                <a title="Qt VS Tools for Visual Studio 2022 and 2026 on ARM"
-href="https://marketplace.visualstudio.com/items?itemName=TheQtCompany.QtVisualStudioTools2022ARM">
-                    Qt VS Tools for Visual Studio 2022 and 2026 on ARM
-                </a>
-            </li>
-        <#}#>
             <li>
                 <a title="Qt VS Tools for Visual Studio 2019"
 href="https://marketplace.visualstudio.com/items?itemName=TheQtCompany.QtVisualStudioTools2019">
