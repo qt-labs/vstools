@@ -11,12 +11,15 @@ to GitHub afterwards.
 
 ## Reporting bugs
 
-Open an issue on GitHub using the Qt VS Tools bug report form. Reports are triaged and moved to
-the [Qt bug tracker](https://qt-project.atlassian.net/browse/QTVSADDINBUG), where they are tracked
-and fixed. You can also report bugs and request features directly there.
+Open an issue on GitHub using the bug report form of the component. Reports are triaged and moved
+to the Qt bug tracker, where they are tracked and fixed: Qt VS Tools to
+[QTVSADDINBUG](https://qt-project.atlassian.net/browse/QTVSADDINBUG), the Qt Bridge for C#
+extension to [QTBRIDGES](https://qt-project.atlassian.net/browse/QTBRIDGES). You can also report
+bugs and request features directly there.
 
-For questions and general help, use the
-[Qt Creator and other tools category](https://forum.qt.io/category/13/tools) on the Qt Forum.
+For questions and general help, use the Qt Forum:
+[Qt Creator and other tools](https://forum.qt.io/category/13/tools) for Qt VS Tools,
+[Qt Bridges](https://forum.qt.io/category/78/qt-bridges) for Qt Bridge for C#.
 
 ## Contributing code
 

@@ -1,7 +1,7 @@
 # Copyright (C) 2026 The Qt Company Ltd.
 # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-name: Qt VS Tools bug report
+name: Bug report Qt VS Tools
 description: Report a problem with Qt Visual Studio Tools.
 labels: [ bug, qt-vs-tools ]
 body:

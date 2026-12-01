@@ -1,0 +1,93 @@
+# Copyright (C) 2026 The Qt Company Ltd.
+# SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
+
+name: Bug report Qt Bridge for C#
+description: Report a problem with the Qt Bridge for C# Visual Studio extension.
+labels: [ bug, qt-bridge ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem with the Qt Bridge for C# extension for
+        Visual Studio. Reports are triaged and moved to the
+        [Qt bug tracker](https://qt-project.atlassian.net/browse/QTBRIDGES), where they are
+        tracked and fixed. You can also report directly there.
+
+        Problems with Qt Bridge for C# outside Visual Studio, such as the NuGet package or the
+        generator, belong to the [qtbridge-csharp](https://github.com/qt/qtbridge-csharp)
+        repository. For questions and general help, use the
+        [Qt Bridges category](https://forum.qt.io/category/78/qt-bridges) on the Qt Forum.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A minimal project helps reproduce the problem.
+      placeholder: |
+        1. Create a project from the Qt Bridge for C# template.
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include error messages and screenshots, if any.
+    validations:
+      required: true
+  - type: dropdown
+    id: extension-version
+    attributes:
+      label: Qt Bridge for C# version
+      description: TP (C#) is the same release as 0.5 (C#).
+      options:
+        - 0.5.1 (C#)
+        - 0.5 (C#)
+        - TP (C#)
+        - 0.4 (C#)
+        - 0.3-beta (C#)
+        - 0.2-beta (C#)
+    validations:
+      required: true
+  - type: input
+    id: visual-studio-version
+    attributes:
+      label: Visual Studio version
+      description: Include the version shown in Help > About Microsoft Visual Studio.
+      placeholder: e.g. Visual Studio 2022 17.14 or Visual Studio 2026 18.0
+    validations:
+      required: true
+  - type: input
+    id: qt-version
+    attributes:
+      label: Qt version
+      placeholder: e.g. 6.12.0 msvc2022_arm64
+    validations:
+      required: false
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and architecture
+      placeholder: e.g. Windows 11 ARM64 or Windows 11 x64
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: >-
+        Output of the Qt Bridge pane, or the log files in %LOCALAPPDATA%\Qt\Logs. It is
+        formatted as code automatically.
+      render: shell

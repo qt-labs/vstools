@@ -5,9 +5,9 @@ name: Move issues to Jira
 
 # The "jira" label exports a triaged issue to the Jira project of its product and closes the
 # GitHub issue. The product comes from the label the issue form sets, or the triager sets for
-# older issues: "qt-vs-tools" for QTVSADDINBUG; without it, the export stops. Requires
-# JIRA_USER (account e-mail) and JIRA_TOKEN (Atlassian API token) repository secrets for an
-# account that may create issues there.
+# older issues: "qt-bridge" for QTBRIDGES, "qt-vs-tools" for QTVSADDINBUG; without exactly one
+# of them, the export stops. Requires JIRA_USER (account e-mail) and JIRA_TOKEN
+# (Atlassian API token) repository secrets for an account that may create issues in both.
 on:
   issues:
     types: [ labeled ]
@@ -57,12 +57,20 @@ jobs:
           fi
 
           has_label() { tr ',' '\n' <<< "$LABELS" | grep -qx "$1"; }
-          if has_label qt-vs-tools; then
+          if has_label qt-bridge && has_label qt-vs-tools; then
+            fail_export 'The issue has both product labels; keep either `qt-bridge` or `qt-vs-tools`.'
+          elif has_label qt-bridge; then
+            product='Qt Bridge for C#'
+            project=QTBRIDGES
+            component='C#'
+            version_required=false
+          elif has_label qt-vs-tools; then
             product='Qt VS Tools'
             project=QTVSADDINBUG
             component=General
+            version_required=true
           else
-            fail_export 'The issue needs a product label: `qt-vs-tools`.'
+            fail_export 'The issue needs a product label: `qt-bridge` or `qt-vs-tools`.'
           fi
 
           # A "version:<x.y.z>" label set by the triager takes precedence over the issue form.
@@ -132,12 +140,16 @@ jobs:
           description=$(printf 'Reported on GitHub by @%s: %s\n\n{noformat}\n%s\n{noformat}' \
             "$ISSUE_AUTHOR" "$ISSUE_URL" "$body")
           if [[ -z "$key" ]]; then
-            # Affects versions is required in Jira; reject missing or unknown versions before creation.
+            # QTVSADDINBUG requires an affects version; QTBRIDGES takes the issue without one.
             versions=$(curl -sS --fail-with-body -u "$JIRA_USER:$JIRA_TOKEN" \
               "$JIRA_URL/rest/api/2/project/$project/versions")
             if [[ -z "$affects_version" ]] || ! jq -e --arg version "$affects_version" \
               'any(.[]; .name == $version and .archived != true)' <<< "$versions" >/dev/null; then
-              fail_export "\"${affects_version:-(none)}\" is not a $product version known in Jira. Set the version in the issue form or add a \`version:<x.y.z>\` label, e.g. \`version:3.5.0\`."
+              if [[ "$version_required" == true ]]; then
+                fail_export "\"${affects_version:-(none)}\" is not a $product version known in Jira. Set the version in the issue form or add a \`version:<x.y.z>\` label, e.g. \`version:3.5.0\`."
+              fi
+              printf 'Ignoring unknown affects version: %s\n' "$affects_version" >&2
+              affects_version=
             fi
             # Override the project's default assignee so the exported issue remains unassigned.
             payload=$(jq -n --arg summary "$TITLE" --arg description "$description" \
@@ -147,8 +159,9 @@ jobs:
                           components: [{name: $component}],
                           assignee: null,
                           labels: [$jira_label],
-                          summary: $summary, description: $description,
-                          versions: [{name: $affects_version}]})}')
+                          summary: $summary, description: $description}
+                         + (if $affects_version == "" then {}
+                            else {versions: [{name: $affects_version}]} end))}')
             key=$(curl -sS --fail-with-body -u "$JIRA_USER:$JIRA_TOKEN" \
               -H "Content-Type: application/json" -d "$payload" \
               "$JIRA_URL/rest/api/2/issue" | jq -er '.key | strings')

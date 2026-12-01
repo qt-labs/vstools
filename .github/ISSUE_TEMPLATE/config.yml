@@ -3,9 +3,15 @@
 
 blank_issues_enabled: false
 contact_links:
-  - name: Qt bug tracker
+  - name: Qt bug tracker for Qt VS Tools
     url: https://qt-project.atlassian.net/browse/QTVSADDINBUG
     about: Report bugs and request features for Qt VS Tools directly in the Qt bug tracker.
-  - name: Qt Forum
+  - name: Qt bug tracker for Qt Bridge for C#
+    url: https://qt-project.atlassian.net/browse/QTBRIDGES
+    about: Report bugs and request features for Qt Bridge for C# directly in the Qt bug tracker.
+  - name: Qt Forum for Qt VS Tools
     url: https://forum.qt.io/category/13/tools
     about: Ask questions and discuss Qt VS Tools with the community.
+  - name: Qt Forum for Qt Bridges
+    url: https://forum.qt.io/category/78/qt-bridges
+    about: Ask questions and discuss Qt Bridges with the community.
