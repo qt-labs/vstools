@@ -33,31 +33,6 @@ Contributions to the Qt Visual Studio Tools project must be submitted to the
 repository. For instructions on how to set up a Gerrit account and contribute to Qt projects, refer
 to the wiki page ["Setting up Gerrit"](https://wiki.qt.io/Setting_up_Gerrit).
 
-## Qt installation
-
-To build the Qt Visual Studio Tools, a statically-linked installation of Qt is required. The version
-that is currently supported is [5.15.9](https://code.qt.io/cgit/qt/qt5.git/tag/?h=v5.15.9-lts-lgpl).
-
-### Building Qt from sources
-
-See the [Qt documentation](https://wiki.qt.io/Building_Qt_5_from_Git#Windows) for the prerequisites
-and steps to build Qt from sources.
-
-Recommended options for the `configure` tool:
-
-    configure -static -opensource -confirm-license -nomake examples -nomake tests -no-opengl
-
-Recommended options for [jom](https://wiki.qt.io/Jom):
-
-    jom module-qtbase module-qtdeclarative
-
-### Toolset and platform
-
-Build Qt with the Visual Studio 2022 toolset (MSVC v143), the toolset the extension is built
-with, for the architecture of Visual Studio the machine builds the extension for: x64, or arm64
-for Visual Studio on ARM (a native build on an ARM64 machine, configured with
-`-platform win32-msvc`). A static Qt built with a newer toolset cannot be linked.
-
 ## Build
 
 After cloning the repository, follow the instructions below to build the Qt Visual Studio Tools.
@@ -76,24 +51,6 @@ The following is required in order to build the Qt Visual Studio solution:
     - [Version 2.7.1](https://github.com/microsoft/vswhere/releases/tag/2.7.1) or greater.
 
 - `git` must be installed and included in the `PATH` environment variable.
-
-### Environment variables
-
-Set the environment variable `QTBUILD_STATIC_VS2022` to the path of the static Qt installation
-built with msvc2022 for the architecture this machine builds the extension for. For example,
-assuming Qt is installed in the following directory tree:
-
-    C:
-    +--- build
-         +--- qt_5.15.9_msvc2022_x64
-              +--- bin
-              +--- include
-              +--- lib
-              (etc.)
-
-In this case, the following environment variable must be set:
-
-    QTBUILD_STATIC_VS2022=C:\build\qt_5.15.9_msvc2022_x64
 
 ### Initialization
 
