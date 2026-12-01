@@ -3,7 +3,7 @@
 
 name: Qt VS Tools bug report
 description: Report a problem with Qt Visual Studio Tools.
-labels: [ bug ]
+labels: [ bug, qt-vs-tools ]
 body:
   - type: markdown
     attributes:
@@ -44,12 +44,18 @@ body:
       description: Include error messages and screenshots, if any.
     validations:
       required: true
-  - type: input
+  - type: dropdown
     id: tools-version
     attributes:
       label: Qt VS Tools version
-      description: Enter the release version. Add development-build revisions to the description above.
-      placeholder: e.g. 3.5.0
+      description: For a development build, choose the version it leads to and add the build to the description above.
+      options:
+        - 3.6.0
+        - 3.5.0
+        - 3.4.1
+        - 3.4.0
+        - 3.3.1
+        - Older version (add it to the description above)
     validations:
       required: true
   - type: input
