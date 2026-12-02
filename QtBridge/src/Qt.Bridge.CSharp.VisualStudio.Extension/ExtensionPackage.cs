@@ -101,7 +101,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
         private async Task InitializeWhatsNewLifecycleAsync(CancellationToken cancellationToken)
         {
 #if WINDOWS_DESKTOP
-            var log = new TraceExtensionLog();
+            var log = BridgeLog.Create();
             var toastNotifications = new ToastNotificationService(
                 new InfoBarNotificationService(log),
                 log);
@@ -124,7 +124,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
             CancellationToken cancellationToken,
             Type serviceType)
         {
-            var settings = new QmlBuildNotificationSettings(new TraceExtensionLog());
+            var settings = new QmlBuildNotificationSettings(BridgeLog.Create());
             return Task.FromResult<object?>(new QmlBuildNotificationSettingsService(this, settings));
         }
 
@@ -133,7 +133,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
             CancellationToken cancellationToken,
             Type serviceType)
         {
-            var log = new TraceExtensionLog();
+            var log = BridgeLog.Create();
             EnsureToolWindowNotifications(log);
 
             try {
@@ -161,7 +161,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
         {
             await JoinableTaskFactory.SwitchToMainThreadAsync(ct);
 
-            var log = new TraceExtensionLog();
+            var log = BridgeLog.Create();
             if (await GetServiceAsync(typeof(SVsRegisterPriorityCommandTarget))
                 is not IVsRegisterPriorityCommandTarget commandTargetRegistry) {
                 log.Warning("Qt Bridge: Visual Studio priority command target registry was not "
@@ -185,7 +185,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
             if (toolWindowNotificationCommandTargetCookie == 0)
                 return;
 
-            var log = new TraceExtensionLog();
+            var log = BridgeLog.Create();
             if (GetService(typeof(SVsRegisterPriorityCommandTarget))
                 is IVsRegisterPriorityCommandTarget commandTargetRegistry) {
                 ErrorHandler.ThrowOnFailure(commandTargetRegistry.UnregisterPriorityCommandTarget(
@@ -242,7 +242,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
 
         private void ExecuteToolWindowNotificationCommand(string? commandParameter)
         {
-            var log = new TraceExtensionLog();
+            var log = BridgeLog.Create();
             log.Info("Qt Bridge tool window notification action command invoked"
                 + (commandParameter == null ? " without a parameter." : "."));
             _ = JoinableTaskFactory.RunAsync(async delegate

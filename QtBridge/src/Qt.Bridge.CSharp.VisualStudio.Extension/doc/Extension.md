@@ -18,7 +18,7 @@ here through the DI container.
 ```
 ExtensionEntrypoint (DI root)
   │
-  |- IExtensionLog / ExtensionLog       <- dual-output logging (TraceSource + output pane)
+  |- IExtensionLog (Shared/Logging)     <- BridgeLog: TraceSource, log file, output pane
   |- Notifications/IInfoBarNotificationService <- rate-limited VS InfoBar messages
   |- Settings/QmlLanguageServer/QmlLanguageServerContributions <- VS settings + observer
   |- Settings/QmlLanguageServer/IQmlLanguageServerSettingsProvider <- version-adaptive access
@@ -69,13 +69,14 @@ interfaces. This keeps the extension thin and the Core library independently tes
 
 **Logging is centralised behind `IExtensionLog`.**
 All extension components receive an `IExtensionLog` through the DI container rather than
-depending directly on `TraceSource` or the VS output channel API. `ExtensionLog` writes
-`Verbose` entries to the `TraceSource` only (captured by the VS diagnostics log) and
-`Info`, `Warning`, and `Error` entries to both the `TraceSource` and the "Qt Bridge for C#"
-VS output channel so developers see important events without opening the diagnostics log.
-This dual-output approach is also the reason the `IQmlMetadataWatcher` implementation lives
-in the extension rather than in Core: the watcher needs to report errors through
-`IExtensionLog`, and `IExtensionLog` carries a dependency on Visual Studio output
+depending directly on `TraceSource` or the VS output channel API. `IExtensionLog` and its
+implementation `ExtensionLog` come from `Shared/Logging`; `BridgeLog` creates them. Every entry
+goes to the `TraceSource` (captured by the VS diagnostics log) and to the log file
+`qtbridge-*.log` in `%LOCALAPPDATA%\QtProject\VisualStudio\Logs`; `Info`, `Warning`, and
+`Error` entries also go to the "Qt Bridge for C#" VS output channel, so developers see important
+events without opening a log. The output channel is also the reason the `IQmlMetadataWatcher`
+implementation lives in the extension rather than in Core: the watcher needs to report errors
+through `IExtensionLog`, and `IExtensionLog` carries a dependency on Visual Studio output
 infrastructure that must not leak into the Core library.
 
 **QML language server file logging is configured per qmlls session.**

@@ -232,9 +232,6 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.QmlLanguageServer
                     logBuffer.Append(forward.Span);
                     while (logBuffer.TryExtractMessage(out var msg)) {
                         var method = LspByteBuffer.TryExtractMethod(msg);
-                        log.Verbose(method != null
-                            ? $"QML LS -> VS: {method} ({msg.Length} B)"
-                            : $"QML LS -> VS: response ({msg.Length} B)");
                         TraceLspTraffic("QML LS -> VS", msg, method);
                     }
                 }
@@ -287,9 +284,6 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.QmlLanguageServer
 
                     while (msgBuffer.TryExtractMessage(out var message)) {
                         var method = LspByteBuffer.TryExtractMethod(message);
-                        log.Verbose(method != null
-                            ? $"VS -> QML LS: {method} ({message.Length} B)"
-                            : $"VS -> QML LS: response ({message.Length} B)");
                         TraceLspTraffic("VS -> QML LS", message, method);
 
                         await dest.WriteAsync(message, 0, message.Length, ct);

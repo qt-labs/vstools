@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only
 
 using System.Globalization;
-using Qt.Bridge.CSharp.VisualStudio.Extension.Diagnostics;
+using Qt.VisualStudio.Shared;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Settings.Notifications;
 
 namespace Test_Qt.Bridge.CSharp.VisualStudio.Extension

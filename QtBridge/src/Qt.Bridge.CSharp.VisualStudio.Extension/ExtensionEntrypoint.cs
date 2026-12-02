@@ -32,7 +32,9 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
                 serviceCollection.AddSettingsObservers();
             base.InitializeServices(serviceCollection);
 
-            serviceCollection.AddSingleton<IExtensionLog, ExtensionLog>();
+            serviceCollection.AddSingleton(sp => BridgeLog.Create(
+                sp.GetRequiredService<VisualStudioExtensibility>(),
+                sp.GetRequiredService<System.Diagnostics.TraceSource>()));
             serviceCollection.AddSingleton<IInfoBarNotificationService, InfoBarNotificationService>();
             serviceCollection.AddSingleton<IToastNotificationService, ToastNotificationService>();
             serviceCollection.AddSingleton(_ => new SettingsStore(ShellSrvProvider.GlobalProvider));

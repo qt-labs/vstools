@@ -5,6 +5,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="version.props" />
   <Import Project="..\..\..\Shared\Version\Version.targets" />
+  <Import Project="..\..\..\Shared\Logging\Logging.props" />
 
   <PropertyGroup>
     <IsWindowsBuild>$([MSBuild]::IsOsPlatform('Windows'))</IsWindowsBuild>
@@ -96,6 +97,10 @@
     <Content Include="QtBridge.registration.json">
       <IncludeInVSIX>true</IncludeInVSIX>
     </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Qt.VisualStudio.Shared" />
   </ItemGroup>
 
   <ItemGroup>

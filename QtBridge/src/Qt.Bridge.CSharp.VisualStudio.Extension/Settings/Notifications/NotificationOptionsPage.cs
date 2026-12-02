@@ -12,6 +12,6 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Settings.Notifications
         private NotificationOptionsControl? control;
 
         protected override UIElement Child => control
-            ??= new NotificationOptionsControl(new QmlBuildNotificationSettings(new TraceExtensionLog()));
+            ??= new NotificationOptionsControl(new QmlBuildNotificationSettings(BridgeLog.Create()));
     }
 }
