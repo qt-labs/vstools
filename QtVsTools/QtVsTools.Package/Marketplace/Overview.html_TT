@@ -167,6 +167,10 @@ For more information on how to contribute to the Qt Visual Tools via Qt Labs, pl
     </li>
 </ul>
 <p>
+    Please attach the newest <code>qtvstools-*.log</code> from
+    <code>%LOCALAPPDATA%\QtProject\VisualStudio\Logs</code>.
+</p>
+<p>
     You are welcome to join the discussions in
     <a href="https://lists.qt-project.org/mailman/listinfo"> the Qt Project mailing lists</a>,
     <a href="https://forum.qt.io/"> development forums</a> and to

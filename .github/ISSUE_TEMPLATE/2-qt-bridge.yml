@@ -80,6 +80,7 @@ body:
     attributes:
       label: Logs
       description: >-
-        Output of the Qt Bridge pane, or the log files in %LOCALAPPDATA%\Qt\Logs. It is
-        formatted as code automatically.
+        Output of the Qt Bridge pane, or the relevant part of the newest qtbridge-*.log in
+        %LOCALAPPDATA%\QtProject\VisualStudio\Logs. To attach a whole file, drag it into the
+        description above. It is formatted as code automatically.
       render: shell

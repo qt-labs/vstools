@@ -90,5 +90,8 @@ body:
     id: logs
     attributes:
       label: Logs
-      description: Build or Qt VS Tools output. It is formatted as code automatically.
+      description: >-
+        Build or Qt VS Tools output, or the relevant part of the newest qtvstools-*.log in
+        %LOCALAPPDATA%\QtProject\VisualStudio\Logs. To attach a whole file, drag it into the
+        description above. It is formatted as code automatically.
       render: shell

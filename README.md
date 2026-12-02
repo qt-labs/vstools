@@ -30,6 +30,14 @@ From bash, call MSBuild by its path, for example:
 In Visual Studio, set the extension to debug as startup project, F5 deploys it to the
 experimental instance and starts that.
 
+## Reporting problems
+
+Report problems with the issue forms on GitHub or in the Qt bug tracker, see
+[CONTRIBUTING.md](.github/CONTRIBUTING.md). Please attach the newest log of the extension from
+`%LOCALAPPDATA%\QtProject\VisualStudio\Logs`: `qtvstools-*.log` for Qt VS Tools,
+`qtbridge-*.log` for the Qt Bridge for C# extension. Each Visual Studio process writes its own
+files; a new file starts after 4 MB, and the oldest files go once an extension has 20 MB.
+
 ## Contributing
 
 For bug reports and code contributions, see [CONTRIBUTING.md](.github/CONTRIBUTING.md).

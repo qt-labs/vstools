@@ -43,5 +43,8 @@ For full setup instructions, see the
 
 ## Feedback
 
-Please report issues in the
+Please report problems of the extension with the Qt Bridge form in the
+[Qt VS Tools repository](https://github.com/qt-labs/vstools/issues/new/choose), and attach the
+newest `qtbridge-*.log` from `%LOCALAPPDATA%\QtProject\VisualStudio\Logs`. Problems with the
+NuGet package or the generator belong to the
 [Qt Bridge for C# repository](https://github.com/qt/qtbridge-csharp/issues).
