@@ -64,13 +64,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Text Generation", "Text Gen
 		QtVsTools\common.tt = QtVsTools\common.tt
 		QtVsTools\transform.targets = QtVsTools\transform.targets
 		QtVsTools\version.tt = QtVsTools\version.tt
-	EndProjectSection
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Deployment", "Deployment", "{66ED34F1-F316-49BE-9137-C7AAF22115FF}"
-	ProjectSection(SolutionItems) = preProject
-		QtVsTools\Changelog = QtVsTools\Changelog
-		QtVsTools\version.log = QtVsTools\version.log
-		QtVsTools\version.targets = QtVsTools\version.targets
+		QtVsTools\vstools.pri_TT = QtVsTools\vstools.pri_TT
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Testing", "Testing", "{F96D578B-D78E-47F4-86DA-FE472B9942F0}"
@@ -80,7 +74,20 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Configuration", "Configuration", "{0C7F47BF-D12B-46BA-934B-CDC9C462D116}"
 	ProjectSection(SolutionItems) = preProject
 		QtVsTools\.editorconfig = QtVsTools\.editorconfig
+		QtVsTools\.gitignore = QtVsTools\.gitignore
+		QtVsTools\Changelog = QtVsTools\Changelog
+		QtVsTools\Directory.Build.props = QtVsTools\Directory.Build.props
+		QtVsTools\Directory.Build.rsp = QtVsTools\Directory.Build.rsp
+		QtVsTools\EvalProps.cs = QtVsTools\EvalProps.cs
 		QtVsTools\EvalProps.targets = QtVsTools\EvalProps.targets
+		QtVsTools\GUIDELINES.using-directive.md = QtVsTools\GUIDELINES.using-directive.md
+		QtVsTools\LICENSE.GPL3-EXCEPT = QtVsTools\LICENSE.GPL3-EXCEPT
+		QtVsTools\README.md = QtVsTools\README.md
+		QtVsTools\references.props = QtVsTools\references.props
+		QtVsTools\targetframework.props = QtVsTools\targetframework.props
+		QtVsTools\version.props = QtVsTools\version.props
+		QtVsTools\version.targets = QtVsTools\version.targets
+		QtVsTools\vstools.pro = QtVsTools\vstools.pro
 		QtVsTools\vstools.runsettings = QtVsTools\vstools.runsettings
 	EndProjectSection
 EndProject
@@ -106,10 +113,19 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test_Qt.Bridge.CSharp.Visua
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test_Qt.Bridge.CSharp.VisualStudio.Extension", "QtBridge\tests\Test_Qt.Bridge.CSharp.VisualStudio.Extension\Test_Qt.Bridge.CSharp.VisualStudio.Extension.csproj", "{0FA89422-DD55-4DF1-A22D-0A7DCD7F591C}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Configuration", "Configuration", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 	ProjectSection(SolutionItems) = preProject
+		.gitignore = .gitignore
+		.gitmodules = .gitmodules
 		Directory.Build.rsp = Directory.Build.rsp
 		README.md = README.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Configuration", "Configuration", "{8C8026D7-54AA-5302-A2AB-216F85FC5319}"
+	ProjectSection(SolutionItems) = preProject
+		QtBridge\.editorconfig = QtBridge\.editorconfig
+		QtBridge\.gitignore = QtBridge\.gitignore
+		QtBridge\README.md = QtBridge\README.md
 	EndProjectSection
 EndProject
 Global
@@ -363,7 +379,6 @@ Global
 		{A7918293-56E9-465A-AE1C-0724576ADD66} = {9D9290B2-9E87-46EA-84EA-02836F699BB8}
 		{DD307619-BF80-4E5D-AE54-196057187702} = {9D9290B2-9E87-46EA-84EA-02836F699BB8}
 		{58DB9025-019B-44AC-A206-6F1B2D2AECD8} = {5E5CBB28-88B8-59DA-B31D-A05E4589D7F7}
-		{66ED34F1-F316-49BE-9137-C7AAF22115FF} = {5E5CBB28-88B8-59DA-B31D-A05E4589D7F7}
 		{F96D578B-D78E-47F4-86DA-FE472B9942F0} = {5E5CBB28-88B8-59DA-B31D-A05E4589D7F7}
 		{A5320606-37B8-4F15-97E2-16314109CAF9} = {F96D578B-D78E-47F4-86DA-FE472B9942F0}
 		{0C7F47BF-D12B-46BA-934B-CDC9C462D116} = {5E5CBB28-88B8-59DA-B31D-A05E4589D7F7}
@@ -377,6 +392,7 @@ Global
 		{9A1EFF98-6D33-496F-B1B7-70606D6E8AB5} = {E2DB36D5-5A53-54A7-AB02-29D3EA8D095B}
 		{26F75B13-F401-998B-4BC6-9BC5A5A08693} = {E2DB36D5-5A53-54A7-AB02-29D3EA8D095B}
 		{0FA89422-DD55-4DF1-A22D-0A7DCD7F591C} = {E2DB36D5-5A53-54A7-AB02-29D3EA8D095B}
+		{8C8026D7-54AA-5302-A2AB-216F85FC5319} = {E2DB36D5-5A53-54A7-AB02-29D3EA8D095B}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {89E22A0B-6BBC-58D9-A49D-8A115D6736B8}

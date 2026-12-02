@@ -1,4 +1,4 @@
-
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31717.71
@@ -62,23 +62,30 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Text Generation", "Text Gen
 		common.tt = common.tt
 		transform.targets = transform.targets
 		version.tt = version.tt
-	EndProjectSection
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Deployment", "Deployment", "{66ED34F1-F316-49BE-9137-C7AAF22115FF}"
-	ProjectSection(SolutionItems) = preProject
-		Changelog = Changelog
-		version.log = version.log
-		version.targets = version.targets
+		vstools.pri_TT = vstools.pri_TT
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Testing", "Testing", "{F96D578B-D78E-47F4-86DA-FE472B9942F0}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test_QtVsTools.PriorityQueue", "Tests\Test_QtVsTools.PriorityQueue\Test_QtVsTools.PriorityQueue.csproj", "{A5320606-37B8-4F15-97E2-16314109CAF9}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{0C7F47BF-D12B-46BA-934B-CDC9C462D116}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Configuration", "Configuration", "{0C7F47BF-D12B-46BA-934B-CDC9C462D116}"
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
+		.gitignore = .gitignore
+		Changelog = Changelog
+		Directory.Build.props = Directory.Build.props
+		Directory.Build.rsp = Directory.Build.rsp
+		EvalProps.cs = EvalProps.cs
 		EvalProps.targets = EvalProps.targets
+		GUIDELINES.using-directive.md = GUIDELINES.using-directive.md
+		LICENSE.GPL3-EXCEPT = LICENSE.GPL3-EXCEPT
+		README.md = README.md
+		references.props = references.props
+		targetframework.props = targetframework.props
+		version.props = version.props
+		version.targets = version.targets
+		vstools.pro = vstools.pro
 		vstools.runsettings = vstools.runsettings
 	EndProjectSection
 EndProject

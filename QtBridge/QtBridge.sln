@@ -1,4 +1,4 @@
-
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.4.33403.182
@@ -10,6 +10,13 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test_Qt.Bridge.CSharp.VisualStudio.Core", "tests\Test_Qt.Bridge.CSharp.VisualStudio.Core\Test_Qt.Bridge.CSharp.VisualStudio.Core.csproj", "{26F75B13-F401-998B-4BC6-9BC5A5A08693}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test_Qt.Bridge.CSharp.VisualStudio.Extension", "tests\Test_Qt.Bridge.CSharp.VisualStudio.Extension\Test_Qt.Bridge.CSharp.VisualStudio.Extension.csproj", "{0FA89422-DD55-4DF1-A22D-0A7DCD7F591C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Configuration", "Configuration", "{776F8C5B-9FCD-5A61-A356-1C483F75FA08}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+		.gitignore = .gitignore
+		README.md = README.md
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
