@@ -1,22 +1,16 @@
 # Copyright (C) 2026 The Qt Company Ltd.
 # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
-name: Bug report Qt Bridge for C#
-description: Report a problem with the Qt Bridge for C# Visual Studio extension.
-labels: [ bug, qt-bridge ]
+name: Bug report Qt VS Tools
+description: Report a problem with Qt Visual Studio Tools.
+labels: [ bug, qt-vs-tools ]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report a problem with the Qt Bridge for C# extension for
-        Visual Studio. Reports are triaged and moved to the
-        [Qt bug tracker](https://qt-project.atlassian.net/browse/QTBRIDGES), where they are
-        tracked and fixed. You can also report directly there.
+        Thanks for taking the time to report a problem with Qt VS Tools. Reports are triaged and moved to the [Qt bug tracker](https://qt-project.atlassian.net/browse/QTVSADDINBUG), where they are tracked and fixed. You can also report directly there.
 
-        Problems with Qt Bridge for C# outside Visual Studio, such as the NuGet package or the
-        generator, belong to the [qtbridge-csharp](https://github.com/qt/qtbridge-csharp)
-        repository. For questions and general help, use the
-        [Qt Bridges category](https://forum.qt.io/category/78/qt-bridges) on the Qt Forum.
+        For questions and general help, use the [Qt Creator and other tools category](https://forum.qt.io/category/13/tools) on the Qt Forum.
   - type: textarea
     id: description
     attributes:
@@ -28,9 +22,9 @@ body:
     id: steps
     attributes:
       label: Steps to reproduce
-      description: A minimal project helps reproduce the problem.
+      description: A minimal project or code snippet helps reproduce the problem.
       placeholder: |
-        1. Create a project from the Qt Bridge for C# template.
+        1. Open a Qt project in Visual Studio.
         2. ...
     validations:
       required: true
@@ -48,17 +42,17 @@ body:
     validations:
       required: true
   - type: dropdown
-    id: extension-version
+    id: tools-version
     attributes:
-      label: Qt Bridge for C# version
-      description: TP (C#) is the same release as 0.5 (C#).
+      label: Qt VS Tools version
+      description: For a development build, choose the version it leads to and add the build to the description above.
       options:
-        - 0.5.1 (C#)
-        - 0.5 (C#)
-        - TP (C#)
-        - 0.4 (C#)
-        - 0.3-beta (C#)
-        - 0.2-beta (C#)
+        - 3.6.0
+        - 3.5.0
+        - 3.4.1
+        - 3.4.0
+        - 3.3.1
+        - Older version (add it to the description above)
     validations:
       required: true
   - type: input
@@ -83,11 +77,18 @@ body:
       placeholder: e.g. Windows 11 ARM64 or Windows 11 x64
     validations:
       required: false
+  - type: dropdown
+    id: project-type
+    attributes:
+      label: Project type
+      options:
+        - Qt/MSBuild
+        - CMake
+        - qmake import
+        - Other
   - type: textarea
     id: logs
     attributes:
       label: Logs
-      description: >-
-        Output of the Qt Bridge pane, or the log files in %LOCALAPPDATA%\Qt\Logs. It is
-        formatted as code automatically.
+      description: Build or Qt VS Tools output. It is formatted as code automatically.
       render: shell
