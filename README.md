@@ -15,6 +15,21 @@ directory with source code, build instructions, tests and licensing information.
 - [Qt Bridge for C# extension](QtBridge/) adds Visual Studio support for Qt Bridge for C#
   projects. See the [Qt Bridge extension README](QtBridge/README.md).
 
+## Build
+
+`VsTools.sln` builds all components; their own solutions build one each. The requirements are
+those of the components. From a Developer Command Prompt or Developer PowerShell, in this
+directory (the same command in PowerShell and cmd):
+
+    msbuild VsTools.sln -restore -p:Configuration=Release
+
+From bash, call MSBuild by its path, for example:
+
+    "/c/Program Files/Microsoft Visual Studio/2022/Professional/MSBuild/Current/Bin/MSBuild.exe" VsTools.sln -restore -p:Configuration=Release
+
+In Visual Studio, set the extension to debug as startup project, F5 deploys it to the
+experimental instance and starts that.
+
 ## Contributing
 
 For bug reports and code contributions, see [CONTRIBUTING.md](.github/CONTRIBUTING.md).

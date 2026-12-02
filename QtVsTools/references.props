@@ -88,7 +88,7 @@
     <Name_Microsoft_VSSDK_BuildTools
       >Microsoft.VSSDK.BuildTools</Name_Microsoft_VSSDK_BuildTools>
     <Version_Microsoft_VSSDK_BuildTools
-      >17.8.2365</Version_Microsoft_VSSDK_BuildTools>
+      >17.14.2142</Version_Microsoft_VSSDK_BuildTools>
   </PropertyGroup>
 
   <!-- Community.VisualStudio.SourceGenerators -->
