@@ -20,7 +20,7 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
 
     <NoWarn>$(NoWarn);MSTEST0001</NoWarn>
-    <RunSettingsFile>$(SolutionDir)\vstools.runsettings</RunSettingsFile>
+    <RunSettingsFile>$(QtVsToolsDir)\vstools.runsettings</RunSettingsFile>
 
     <!-- Optional but helpful for binding redirects on net48 -->
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
@@ -35,7 +35,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="$(SolutionDir)\QtVsTools.Core\QtVsTools.Core.csproj" />
+    <ProjectReference Include="$(QtVsToolsDir)\QtVsTools.Core\QtVsTools.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -43,7 +43,7 @@
     <Compile Include="Test_PriorityQueue.cs" />
   </ItemGroup>
 
-  <Import Project="$(SolutionDir)\references.props" Condition="Exists('$(SolutionDir)\references.props')" />
-  <Import Project="$(SolutionDir)\transform.targets" Condition="Exists('$(SolutionDir)\transform.targets')" />
+  <Import Project="$(QtVsToolsDir)\references.props" Condition="Exists('$(QtVsToolsDir)\references.props')" />
+  <Import Project="$(QtVsToolsDir)\transform.targets" Condition="Exists('$(QtVsToolsDir)\transform.targets')" />
 
 </Project>

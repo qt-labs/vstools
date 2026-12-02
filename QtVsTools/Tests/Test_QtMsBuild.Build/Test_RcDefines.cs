@@ -33,7 +33,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
             BuildDirSpacing spacing, BuildDirQuoteStyle quoting)
         {
             using var temp = new TempProject();
-            temp.Clone($@"{Properties.SolutionDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
+            temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
             var buildDir = CreateQtTestCaseBuildDir(temp.ProjectDir, spacing);
 
             var project = ProjectRootElement.Open(temp.ProjectPath);
@@ -81,7 +81,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
             BuildDirSpacing spacing, BuildDirQuoteStyle quoting)
         {
             using var temp = new TempProject();
-            temp.Clone($@"{Properties.SolutionDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
+            temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
             var buildDir = CreateQtTestCaseBuildDir(temp.ProjectDir, spacing);
 
             File.WriteAllText(Path.Combine(temp.ProjectDir, "repro.rc"), @"

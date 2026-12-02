@@ -25,7 +25,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
         public void PreCompiledHeader()
         {
             using var temp = new TempProject();
-            temp.Clone($@"{Properties.SolutionDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
+            temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
 
             Directory.CreateDirectory($@"{temp.ProjectDir}\foo");
             File.WriteAllText($@"{temp.ProjectDir}\foo\foo.h", @"

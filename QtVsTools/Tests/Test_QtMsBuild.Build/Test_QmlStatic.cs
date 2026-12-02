@@ -17,7 +17,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
         public void QtQmlStaticGatherQmlPaths()
         {
             using var temp = new TempProject();
-            temp.Clone($@"{Properties.SolutionDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
+            temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
 
             File.WriteAllText($@"{temp.ProjectDir}\QtProjectV304.qrc", @"
 <RCC>
@@ -61,7 +61,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
         public void QtQmlStaticGenerateImportFile()
         {
             using var temp = new TempProject();
-            temp.Clone($@"{Properties.SolutionDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
+            temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
 
             File.WriteAllText($@"{temp.ProjectDir}\QtProjectV304.qrc", @"
 <RCC>
@@ -113,14 +113,14 @@ QmlObject { }
 
             var originalTemp = System.Environment.GetEnvironmentVariable("TEMP");
             var originalTmp = System.Environment.GetEnvironmentVariable("TMP");
-            var testTempRoot = Path.Combine(Properties.SolutionDir, "Tests", "Temp");
+            var testTempRoot = Path.Combine(Properties.QtVsToolsDir, "Tests", "Temp");
             Directory.CreateDirectory(testTempRoot);
             System.Environment.SetEnvironmentVariable("TEMP", testTempRoot);
             System.Environment.SetEnvironmentVariable("TMP", testTempRoot);
 
             using var temp = new TempProject();
             try {
-                temp.Clone(Path.Combine(Properties.SolutionDir,
+                temp.Clone(Path.Combine(Properties.QtVsToolsDir,
                     @"Tests\ProjectTemplates\QtQuickApplication", "QtQuickApplication.vcxproj"));
 
                 var xml = ProjectRootElement.Open(temp.ProjectPath);

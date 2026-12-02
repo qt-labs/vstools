@@ -52,6 +52,6 @@
   </ItemGroup>
 
   <!-- The text templating and version targets of every project of the solution -->
-  <Import Project="$(SolutionDir)\transform.targets" Condition="Exists('$(SolutionDir)\transform.targets')" />
+  <Import Project="$(QtVsToolsDir)\transform.targets" Condition="Exists('$(QtVsToolsDir)\transform.targets')" />
 
 </Project>

@@ -48,7 +48,7 @@ Studio 2026, on x64 and on arm64.
 
 ### Visual Studio
 
-Open `vstools.sln`, let the NuGet restore finish (or run "Restore NuGet Packages" on the
+Open `QtVsTools.sln`, let the NuGet restore finish (or run "Restore NuGet Packages" on the
 solution), then build. A build that starts before the restore has finished fails in projects
 such as `QtVsTools.QrcEditor`. The first build generates the files made from text templates
 (`*_TT`, `*.tt`).
@@ -58,11 +58,11 @@ such as `QtVsTools.QrcEditor`. The first build generates the files made from tex
 From a Developer Command Prompt or Developer PowerShell, in the `QtVsTools` directory (the same
 command in PowerShell and cmd):
 
-    msbuild vstools.sln -restore -p:Configuration=Release
+    msbuild QtVsTools.sln -restore -p:Configuration=Release
 
 From bash, call MSBuild by its path, for example:
 
-    "/c/Program Files/Microsoft Visual Studio/2022/Professional/MSBuild/Current/Bin/MSBuild.exe" vstools.sln -restore -p:Configuration=Release
+    "/c/Program Files/Microsoft Visual Studio/2022/Professional/MSBuild/Current/Bin/MSBuild.exe" QtVsTools.sln -restore -p:Configuration=Release
 
 The results are `QtVsTools.Package\bin\Release\QtVsTools.vsix` and
 `QtMSBuild\bin\Release\QtMSBuild.zip`.

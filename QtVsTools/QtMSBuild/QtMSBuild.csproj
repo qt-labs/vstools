@@ -6,7 +6,7 @@
 <Project ToolsVersion="$(VisualStudioVersion)" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <!-- Sets property TargetFrameworkVersion and LangVersion -->
-  <Import Project="$(SolutionDir)\targetframework.props" />
+  <Import Project="$(QtVsToolsDir)\targetframework.props" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -57,7 +57,7 @@
   /////////////////////////////////////////////////////////////////////////////////////////////////
   // General package references
   // -->
-  <Import Project="$(SolutionDir)\references.props" />
+  <Import Project="$(QtVsToolsDir)\references.props" />
   <ItemGroup>
     <PackageReference Include="$(Name_Microsoft_VSSDK_BuildTools)" Version="$(Version_Microsoft_VSSDK_BuildTools)" />
     <PackageReference Include="$(Name_Microsoft_VisualStudio_SDK)" Version="$(Version_Microsoft_VisualStudio_SDK)" ExcludeAssets="runtime" />
@@ -86,7 +86,7 @@
     <T4Template Include="Properties\AssemblyInfo.cs">
       <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>Properties\AssemblyInfo.tt.cs</OutputFile>
-      <DependsOn>$(SolutionDir)\version.tt;$(SolutionDir)\common.tt</DependsOn>
+      <DependsOn>$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <LastGenOutput>AssemblyInfo.tt.cs</LastGenOutput>
     </T4Template>
     <Compile Include="ITaskLoggingHelper.cs" />
@@ -139,7 +139,7 @@
       <SubType>Designer</SubType>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="$(SolutionDir)\version.log">
+    <Content Include="$(QtVsToolsDir)\version.log">
       <Link>QtMSBuild\version.log</Link>
       <SubType>Designer</SubType>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -167,7 +167,7 @@
     <T4Template Include="QtMSBuild\moc\qtmoc_v3.xml_TT">
       <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>moc\qtmoc_v3.xml</OutputFile>
-      <DependsOn>$(SolutionDir)\version.targets;$(SolutionDir)\version.tt;$(SolutionDir)\common.tt</DependsOn>
+      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <LastGenOutput>qtmoc_v3.xml</LastGenOutput>
       <SubType>Designer</SubType>
     </T4Template>
@@ -181,7 +181,7 @@
     <T4Template Include="QtMSBuild\moc\qtmoc_cl.targets_TT">
       <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>moc\qtmoc_cl.targets</OutputFile>
-      <DependsOn>$(SolutionDir)\version.targets;$(SolutionDir)\version.tt;$(SolutionDir)\common.tt</DependsOn>
+      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
       <LastGenOutput>qtmoc_cl.targets</LastGenOutput>
     </T4Template>
@@ -245,7 +245,7 @@
     <T4Template Include="QtMSBuild\rcc\qtrcc_v3.xml_TT">
       <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>rcc\qtrcc_v3.xml</OutputFile>
-      <DependsOn>$(SolutionDir)\version.targets;$(SolutionDir)\version.tt;$(SolutionDir)\common.tt</DependsOn>
+      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <LastGenOutput>qtrcc_v3.xml</LastGenOutput>
       <SubType>Designer</SubType>
     </T4Template>
@@ -259,7 +259,7 @@
     <T4Template Include="QtMSBuild\rcc\qtrcc_cl.targets_TT">
       <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>rcc\qtrcc_cl.targets</OutputFile>
-      <DependsOn>$(SolutionDir)\version.targets;$(SolutionDir)\version.tt;$(SolutionDir)\common.tt</DependsOn>
+      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
       <LastGenOutput>qtrcc_cl.targets</LastGenOutput>
     </T4Template>
@@ -292,7 +292,7 @@
     <T4Template Include="QtMSBuild\repc\qtrepc_v3.xml_TT">
       <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>repc\qtrepc_v3.xml</OutputFile>
-      <DependsOn>$(SolutionDir)\version.targets;$(SolutionDir)\version.tt;$(SolutionDir)\common.tt</DependsOn>
+      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <LastGenOutput>qtrepc_v3.xml</LastGenOutput>
       <SubType>Designer</SubType>
     </T4Template>
@@ -306,7 +306,7 @@
     <T4Template Include="QtMSBuild\repc\qtrepc_cl.targets_TT">
       <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>repc\qtrepc_cl.targets</OutputFile>
-      <DependsOn>$(SolutionDir)\version.targets;$(SolutionDir)\version.tt;$(SolutionDir)\common.tt</DependsOn>
+      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
       <LastGenOutput>qtrepc_cl.targets</LastGenOutput>
     </T4Template>
@@ -438,7 +438,7 @@
     <T4Template Include="QtMSBuild\qt_tasks.targets_TT">
       <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>qt_tasks.targets</OutputFile>
-      <DependsOn>$(SolutionDir)\version.targets;$(SolutionDir)\version.tt;$(SolutionDir)\common.tt</DependsOn>
+      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
       <LastGenOutput>qt_tasks.targets</LastGenOutput>
     </T4Template>
@@ -448,15 +448,15 @@
       <DependentUpon>qt_tasks.targets_TT</DependentUpon>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <T4Template Include="$(SolutionDir)\vstools.pri_TT">
+    <T4Template Include="$(QtVsToolsDir)\vstools.pri_TT">
       <Link>vstools.pri_TT</Link>
       <Generator>TextTemplatingFileGenerator</Generator>
-      <OutputFile>$(SolutionDir)\vstools.pri</OutputFile>
-      <DependsOn>$(SolutionDir)\version.targets;$(SolutionDir)\version.tt;$(SolutionDir)\common.tt</DependsOn>
+      <OutputFile>$(QtVsToolsDir)\vstools.pri</OutputFile>
+      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <LastGenOutput>vstools.pri</LastGenOutput>
       <SubType>Designer</SubType>
     </T4Template>
-    <None Include="$(SolutionDir)\vstools.pri">
+    <None Include="$(QtVsToolsDir)\vstools.pri">
       <Link>vstools.pri</Link>
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -465,7 +465,7 @@
     </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <Import Project="$(SolutionDir)\transform.targets" />
+  <Import Project="$(QtVsToolsDir)\transform.targets" />
   <!--
   /////////////////////////////////////////////////////////////////////////////////////////////////
   // Create .zip package

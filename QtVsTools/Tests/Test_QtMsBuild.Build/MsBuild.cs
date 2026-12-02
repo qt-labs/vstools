@@ -13,7 +13,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
     public static class MsBuild
     {
         private static string QtMsBuildPath =>
-            Path.Combine(Properties.SolutionDir, "QtMsBuild", "QtMsBuild");
+            Path.Combine(Properties.QtVsToolsDir, "QtMsBuild", "QtMsBuild");
 
         private static string MsBuildExePath =>
             Path.Combine(Properties.MSBuildToolsPath, "MSBuild.exe");

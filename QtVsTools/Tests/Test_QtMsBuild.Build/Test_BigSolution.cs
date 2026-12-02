@@ -20,7 +20,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
 #else
             using var temp = new TempProject();
             temp.GenerateBigSolution(
-                $@"{Properties.SolutionDir}Tests\BigSolution\template", 100);
+                $@"{Properties.QtVsToolsDir}Tests\BigSolution\template", 100);
             var buildOk = MsBuild.Run(temp.ProjectDir,
                 $"-p:QtMsBuild={Path.Combine(Environment.CurrentDirectory, "QtMsBuild")}",
                 TestPlatform.Arg, "-p:Configuration=Release",

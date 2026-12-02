@@ -22,7 +22,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
         public void Eval()
         {
             using var temp = new TempProject();
-            temp.Clone($@"{Properties.SolutionDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
+            temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
             var qtVsToolsVersion = MsBuild.GetProperty(
                 temp.ProjectDir,
                 temp.ProjectPath,

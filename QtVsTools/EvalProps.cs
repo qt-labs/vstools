@@ -41,6 +41,7 @@ namespace QtVsTools
         public static string AndroidTargetsPath => ValueOf["AndroidTargetsPath"];
         public static string iOSTargetsPath => ValueOf["iOSTargetsPath"];
         public static string VSToolsPath => ValueOf["VSToolsPath"];
+        public static string QtVsToolsDir => ValueOf["QtVsToolsDir"];
         public static string SolutionDir => ValueOf["SolutionDir"];
         public static string Configuration => ValueOf["Configuration"];
         public static string Platform => ValueOf["Platform"];

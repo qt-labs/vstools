@@ -20,7 +20,7 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
 
     <NoWarn>$(NoWarn);MSTEST0001</NoWarn>
-    <RunSettingsFile>$(SolutionDir)\vstools.runsettings</RunSettingsFile>
+    <RunSettingsFile>$(QtVsToolsDir)\vstools.runsettings</RunSettingsFile>
 
     <!-- Optional but helpful for binding redirects on net48 -->
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
@@ -37,8 +37,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="$(SolutionDir)\QtMSBuild\QtMSBuild.csproj" />
-    <ProjectReference Include="$(SolutionDir)\QtVsTools.Core\QtVsTools.Core.csproj" />
+    <ProjectReference Include="$(QtVsToolsDir)\QtMSBuild\QtMSBuild.csproj" />
+    <ProjectReference Include="$(QtVsToolsDir)\QtVsTools.Core\QtVsTools.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -63,13 +63,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="$(SolutionDir)\EvalProps.cs">
+    <Compile Include="$(QtVsToolsDir)\EvalProps.cs">
       <Link>EvalProps.cs</Link>
     </Compile>
   </ItemGroup>
 
-  <Import Project="$(SolutionDir)\references.props" Condition="Exists('$(SolutionDir)\references.props')" />
-  <Import Project="$(SolutionDir)\transform.targets" Condition="Exists('$(SolutionDir)\transform.targets')" />
-  <Import Project="$(SolutionDir)\EvalProps.targets" Condition="Exists('$(SolutionDir)\EvalProps.targets')" />
+  <Import Project="$(QtVsToolsDir)\references.props" Condition="Exists('$(QtVsToolsDir)\references.props')" />
+  <Import Project="$(QtVsToolsDir)\transform.targets" Condition="Exists('$(QtVsToolsDir)\transform.targets')" />
+  <Import Project="$(QtVsToolsDir)\EvalProps.targets" Condition="Exists('$(QtVsToolsDir)\EvalProps.targets')" />
 
 </Project>

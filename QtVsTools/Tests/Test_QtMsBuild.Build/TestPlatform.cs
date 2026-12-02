@@ -59,7 +59,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
         {
             try {
                 using var temp = new TempProject();
-                temp.Clone($@"{Properties.SolutionDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj",
+                temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj",
                     retarget: false);
                 // QtInstallDir does not depend on the platform; evaluate as authored.
                 var qtDir = MsBuild.GetProperty(temp.ProjectDir, temp.ProjectPath,

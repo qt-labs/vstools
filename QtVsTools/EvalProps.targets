@@ -12,7 +12,7 @@
     <PropEvalFileName Condition="'$(PropEvalFileName)' == ''">evalprops.csv</PropEvalFileName>
     <PropEvalPath Condition="'$(PropEvalPath)' == ''">$(IntermediateOutputPath)$(PropEvalFileName)</PropEvalPath>
   </PropertyGroup>
-  <Target Name="ExportPropertyEval" BeforeTargets="PrepareForBuild" Inputs="$(ProjectPath)" Outputs="$(PropEvalPath)">
+  <Target Name="ExportPropertyEval" BeforeTargets="PrepareForBuild" Inputs="$(ProjectPath);$(MSBuildThisFileFullPath)" Outputs="$(PropEvalPath)">
     <ItemGroup>
       <PropEval Include="MSBuildToolsPath">
         <Value>$(MSBuildToolsPath)</Value>
@@ -97,6 +97,9 @@
       </PropEval>
       <PropEval Include="VSToolsPath">
         <Value>$(VSToolsPath)</Value>
+      </PropEval>
+      <PropEval Include="QtVsToolsDir">
+        <Value>$(QtVsToolsDir)</Value>
       </PropEval>
       <PropEval Include="SolutionDir">
         <Value>$(SolutionDir)</Value>

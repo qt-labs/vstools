@@ -13,7 +13,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
         public void Build()
         {
             using var temp = new TempProject();
-            temp.Clone($@"{Properties.SolutionDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
+            temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
             var binlog = Path.Combine(temp.ProjectDir, "msbuild.binlog");
             var buildOk = MsBuild.Run(
                 temp.ProjectDir,
