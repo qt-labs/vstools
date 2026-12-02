@@ -72,8 +72,9 @@ more.
 
 ### Version
 
-`version.props` sets `QtProductVersion`; `-p:QtProductBuild=<n>` adds a build number. The build
-writes the version to `version.log`, which the text templates and Qt/MSBuild read.
+`version.props` sets `QtProductVersion`, Major.Minor.Patch; the build adds a fourth part, see
+[Shared/Version](../Shared/Version/README.md). The build writes the version to `version.log`,
+which the text templates and Qt/MSBuild read.
 
 ## Tests
 

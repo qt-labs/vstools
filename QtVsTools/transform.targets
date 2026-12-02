@@ -60,5 +60,6 @@
   </Target>
   <PropertyGroup>
     <BeforeTransform>$(BeforeTransform);WriteVersionLog;PrepareTransform</BeforeTransform>
+    <AfterTransform>$(AfterTransform);WriteVersionStamp</AfterTransform>
   </PropertyGroup>
 </Project>

@@ -5,15 +5,29 @@
   </PropertyGroup>
   <Import Project="$(MSBuildThisFileDirectory)version.props"
           Condition="'$(QtProductVersion)' == ''" />
-  <PropertyGroup Condition="'$(QtVSToolsVersion)' == ''">
-    <QtVSToolsVersion>$(QtProductVersion).$(QtProductBuild)</QtVSToolsVersion>
-  </PropertyGroup>
+  <Import Project="$(MSBuildThisFileDirectory)..\Shared\Version\Version.targets"
+          Condition="'$(QtSharedVersionTargets)' != 'true'" />
   <!--
     version.log carries the version to the text templates and into the Qt/MSBuild package,
-    whose qt_defaults.props reads it on the machines of its users.
+    whose qt_defaults.props reads it on the machines of its users. The templates read it as a
+    file, which the up-to-date check of text templating does not track; a stamp per project
+    makes them transform again when the version changes.
   -->
-  <Target Name="WriteVersionLog">
+  <Target Name="WriteVersionLog" DependsOnTargets="QtComputeProductVersion">
+    <PropertyGroup>
+      <QtVSToolsVersion>$(Version)</QtVSToolsVersion>
+      <_QtVersionStamp>$(IntermediateOutputPath)$(MSBuildProjectName).version</_QtVersionStamp>
+      <_QtStampedVersion Condition="Exists('$(_QtVersionStamp)')"
+        >$([System.IO.File]::ReadAllText('$(_QtVersionStamp)').Trim())</_QtStampedVersion>
+      <TransformOutOfDateOnly Condition="'$(_QtStampedVersion)' != '$(QtVSToolsVersion)'"
+        >false</TransformOutOfDateOnly>
+    </PropertyGroup>
     <WriteLinesToFile File="$(MSBuildThisFileDirectory)version.log" Lines="$(QtVSToolsVersion)"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+  <Target Name="WriteVersionStamp" DependsOnTargets="WriteVersionLog">
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <WriteLinesToFile File="$(_QtVersionStamp)" Lines="$(QtVSToolsVersion)"
                       Overwrite="true" WriteOnlyWhenDifferent="true" />
   </Target>
 </Project>

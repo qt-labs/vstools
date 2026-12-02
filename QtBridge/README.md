@@ -28,7 +28,6 @@ Build the VSIX:
 
 The result is
 `src/Qt.Bridge.CSharp.VisualStudio.Extension/bin/Release/net472/Qt.Bridge.CSharp.vsix`.
-`-p:QtProductBuild=<n>` appends a build number to the version.
 
 Run the tests:
 
@@ -40,11 +39,12 @@ checkout path if no test is found.
 
 ## Versions
 
-`src/Qt.Bridge.CSharp.VisualStudio.Extension/version.props` sets both versions a release needs:
-
-- `QtProductVersion`: the version of the extension.
-- `QtBridgeTemplatesVersion`: the Qt Bridge templates package that the build downloads from
-  NuGet and embeds in the VSIX. The package of that version must be published on nuget.org.
+- `QtProductVersion` in `src/Qt.Bridge.CSharp.VisualStudio.Extension/version.props`: the
+  version of the extension, Major.Minor.Patch. The build adds a fourth part, see
+  [Shared/Version](../Shared/Version/README.md).
+- `QtBridgeTemplatesVersion` in the project file of the extension: the Qt Bridge templates
+  package that the build downloads from NuGet and embeds in the VSIX. The package of that
+  version must be published on nuget.org.
 
 ## License
 

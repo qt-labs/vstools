@@ -4,6 +4,7 @@
 -->
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="version.props" />
+  <Import Project="..\..\..\Shared\Version\Version.targets" />
 
   <PropertyGroup>
     <IsWindowsBuild>$([MSBuild]::IsOsPlatform('Windows'))</IsWindowsBuild>
@@ -33,7 +34,9 @@
     <QtBridgeTemplatesProjectPath
       >$(MSBuildThisFileDirectory)..\..\nuget\Qt.Bridge.CSharp.Templates\Qt.Bridge.CSharp.Templates.csproj</QtBridgeTemplatesProjectPath>
     <QtBridgeTemplatesPackagePath Condition="'$(QtBridgeTemplatesPackagePath)' == ''" />
-    <VsixIdentityVersion>$(Version)</VsixIdentityVersion>
+    <!-- Update before release if necessary. -->
+    <QtBridgeTemplatesVersion Condition="'$(QtBridgeTemplatesVersion)' == ''"
+      >0.5.0</QtBridgeTemplatesVersion>
   </PropertyGroup>
 
   <Choose>
@@ -105,9 +108,10 @@
     </AssemblyAttribute>
   </ItemGroup>
 
-  <Target Name="GenerateStringResources" BeforeTargets="BeforeBuild">
+  <Target Name="GenerateStringResources" BeforeTargets="BeforeBuild"
+          DependsOnTargets="QtComputeProductVersion">
     <PropertyGroup>
-      <_QtStringResources>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory).vsextension\string-resources.template.json').Replace('__QT_BRIDGE_VERSION__', '$(VsixIdentityVersion)'))</_QtStringResources>
+      <_QtStringResources>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory).vsextension\string-resources.template.json').Replace('__QT_BRIDGE_VERSION__', '$(Version)'))</_QtStringResources>
     </PropertyGroup>
     <WriteLinesToFile File=".vsextension\string-resources.json"
                       Lines="$([MSBuild]::Escape($(_QtStringResources)))"
@@ -168,7 +172,7 @@
     <XmlPoke XmlInputPath="$(IntermediateVsixManifest)"
              Query="/vs:PackageManifest/vs:Metadata/vs:Identity/@Version"
              Namespaces="&lt;Namespace Prefix='vs' Uri='http://schemas.microsoft.com/developer/vsx-schema/2011' /&gt;"
-             Value="$(VsixIdentityVersion)" />
+             Value="$(Version)" />
   </Target>
 
   <!--

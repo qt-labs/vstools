@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Copyright (C) 2026 The Qt Company Ltd.
+ SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
+-->
+<!--
+  Version of a Qt extension: QtProductVersion from its version.props, plus a build number that
+  counts the commits since the last change of that file which touch QtVersionPaths. Inputs:
+    QtProductVersion   Major.Minor.Patch.
+    QtVersionFile      The version.props, as full path.
+    QtVersionPaths     Paths relative to the repository root that go into the extension.
+    QtProductBuild     Set it to skip Git, e.g. -p:QtProductBuild=<n>; 0 without Git.
+  Sets QtProductBuild and Version (Major.Minor.Patch.Build).
+-->
+<Project>
+  <PropertyGroup>
+    <QtSharedVersionTargets>true</QtSharedVersionTargets>
+  </PropertyGroup>
+
+  <Target Name="QtComputeProductVersion" BeforeTargets="BeforeBuild">
+    <PropertyGroup>
+      <_QtRepositoryRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..\..'))</_QtRepositoryRoot>
+    </PropertyGroup>
+    <Exec Condition="'$(QtProductBuild)' == ''"
+          Command="git log -1 --format=%25%25H -- &quot;$(QtVersionFile)&quot;"
+          WorkingDirectory="$(_QtRepositoryRoot)" ConsoleToMSBuild="true" EchoOff="true"
+          StandardOutputImportance="low" StandardErrorImportance="low"
+          IgnoreExitCode="true" ContinueOnError="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_QtVersionCommit" />
+    </Exec>
+    <Exec Condition="'$(QtProductBuild)' == '' AND '$(_QtVersionCommit)' != ''"
+          Command="git rev-list --count $(_QtVersionCommit)..HEAD -- $(QtVersionPaths.Replace(';', ' '))"
+          WorkingDirectory="$(_QtRepositoryRoot)" ConsoleToMSBuild="true" EchoOff="true"
+          StandardOutputImportance="low" StandardErrorImportance="low"
+          IgnoreExitCode="true" ContinueOnError="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_QtCommitCount" />
+    </Exec>
+    <PropertyGroup>
+      <QtProductBuild Condition="'$(QtProductBuild)' == ''
+        AND $([System.Text.RegularExpressions.Regex]::IsMatch('$(_QtCommitCount)', '^\d+$'))"
+        >$(_QtCommitCount)</QtProductBuild>
+      <QtProductBuild Condition="'$(QtProductBuild)' == ''">0</QtProductBuild>
+      <Version>$(QtProductVersion).$(QtProductBuild)</Version>
+    </PropertyGroup>
+  </Target>
+</Project>

@@ -5,8 +5,9 @@
 -->
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
-    <!-- The version of Qt VS Tools. Update before release; CI may add a build number. -->
+    <!-- The version of Qt VS Tools. Update before release, and nothing else in this file. -->
     <QtProductVersion>3.5.0</QtProductVersion>
-    <QtProductBuild Condition="'$(QtProductBuild)' == ''">0</QtProductBuild>
+    <QtVersionFile>$(MSBuildThisFileFullPath)</QtVersionFile>
+    <QtVersionPaths>QtVsTools;Shared</QtVersionPaths>
   </PropertyGroup>
 </Project>
