@@ -27,11 +27,12 @@ namespace QtVsTools.Core
         private static readonly Guid PaneGuid = new("8f6a1e44-fa0b-49e5-9934-1c050555350e");
 
         /// <summary>
-        /// Show a message on the output pane.
+        /// Show a message on the output pane and write it to the log file.
         /// </summary>
         public static void Print(string text,
             bool clear = false, bool activate = false, bool trim = true)
         {
+            FileLog.Info(text);
             MsgQueue.Enqueue(new Msg
             {
                 Clear = clear,

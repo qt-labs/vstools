@@ -48,8 +48,8 @@ namespace QtVsTools.Core.Options
 
         [Category("Notifications")]
         [DisplayName("Show exception details in output pane")]
-        [Description("Write exceptions to the Qt VS Tools output pane. When disabled, "
-            + @"exceptions are written to %TEMP%\QtVsTools\QtVsTools.Exceptions.log.")]
+        [Description("Also write exceptions to the Qt VS Tools output pane. They always go to "
+            + @"the log file in %LOCALAPPDATA%\QtProject\VisualStudio\Logs.")]
         [TypeConverter(typeof(EnableDisableConverter))]
         public bool ShowExceptionsInOutputPaneOption
         {
