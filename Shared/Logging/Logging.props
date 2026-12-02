@@ -1,0 +1,14 @@
+<!--
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
+-->
+<Project>
+  <!--
+    Compiles the logging into the importing project, as internal types of its own assembly, so
+    that the extensions share the code but no assembly. The files are hidden in the projects;
+    VsTools.sln lists them below Shared.
+  -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)*.cs" Visible="false" />
+  </ItemGroup>
+</Project>

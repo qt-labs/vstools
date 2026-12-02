@@ -121,11 +121,35 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Configuration", "Configurat
 		README.md = README.md
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{DF019A96-81DB-5C04-BDAF-D6067C6B4434}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Logging", "Logging", "{097FE096-7512-53B2-9E98-49951710111C}"
+	ProjectSection(SolutionItems) = preProject
+		Shared\Logging\ExtensionLog.cs = Shared\Logging\ExtensionLog.cs
+		Shared\Logging\IExtensionLog.cs = Shared\Logging\IExtensionLog.cs
+		Shared\Logging\LogFile.cs = Shared\Logging\LogFile.cs
+		Shared\Logging\Logging.props = Shared\Logging\Logging.props
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Version", "Version", "{FACC4276-C594-5A07-AEC1-1BE82867A062}"
+	ProjectSection(SolutionItems) = preProject
+		Shared\Version\README.md = Shared\Version\README.md
+		Shared\Version\Version.targets = Shared\Version\Version.targets
+	EndProjectSection
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Test_Qt.VisualStudio.Shared", "Shared\tests\Test_Qt.VisualStudio.Shared\Test_Qt.VisualStudio.Shared.csproj", "{7F51EAD6-1DCB-46C3-9888-79DD7E473E15}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Configuration", "Configuration", "{8C8026D7-54AA-5302-A2AB-216F85FC5319}"
 	ProjectSection(SolutionItems) = preProject
 		QtBridge\.editorconfig = QtBridge\.editorconfig
 		QtBridge\.gitignore = QtBridge\.gitignore
 		QtBridge\README.md = QtBridge\README.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Configuration", "Configuration", "{EEA782AC-C513-54E7-8321-61288E731B1A}"
+	ProjectSection(SolutionItems) = preProject
+		Shared\.editorconfig = Shared\.editorconfig
+		Shared\README.md = Shared\README.md
 	EndProjectSection
 EndProject
 Global
@@ -346,6 +370,12 @@ Global
 		{0FA89422-DD55-4DF1-A22D-0A7DCD7F591C}.Release|Any CPU.Build.0 = Release|Any CPU
 		{0FA89422-DD55-4DF1-A22D-0A7DCD7F591C}.Tests|Any CPU.ActiveCfg = Debug|Any CPU
 		{0FA89422-DD55-4DF1-A22D-0A7DCD7F591C}.Tests|Any CPU.Build.0 = Debug|Any CPU
+		{7F51EAD6-1DCB-46C3-9888-79DD7E473E15}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7F51EAD6-1DCB-46C3-9888-79DD7E473E15}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7F51EAD6-1DCB-46C3-9888-79DD7E473E15}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7F51EAD6-1DCB-46C3-9888-79DD7E473E15}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7F51EAD6-1DCB-46C3-9888-79DD7E473E15}.Tests|Any CPU.ActiveCfg = Debug|Any CPU
+		{7F51EAD6-1DCB-46C3-9888-79DD7E473E15}.Tests|Any CPU.Build.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -392,7 +422,11 @@ Global
 		{9A1EFF98-6D33-496F-B1B7-70606D6E8AB5} = {E2DB36D5-5A53-54A7-AB02-29D3EA8D095B}
 		{26F75B13-F401-998B-4BC6-9BC5A5A08693} = {E2DB36D5-5A53-54A7-AB02-29D3EA8D095B}
 		{0FA89422-DD55-4DF1-A22D-0A7DCD7F591C} = {E2DB36D5-5A53-54A7-AB02-29D3EA8D095B}
+		{7F51EAD6-1DCB-46C3-9888-79DD7E473E15} = {DF019A96-81DB-5C04-BDAF-D6067C6B4434}
+		{097FE096-7512-53B2-9E98-49951710111C} = {DF019A96-81DB-5C04-BDAF-D6067C6B4434}
+		{FACC4276-C594-5A07-AEC1-1BE82867A062} = {DF019A96-81DB-5C04-BDAF-D6067C6B4434}
 		{8C8026D7-54AA-5302-A2AB-216F85FC5319} = {E2DB36D5-5A53-54A7-AB02-29D3EA8D095B}
+		{EEA782AC-C513-54E7-8321-61288E731B1A} = {DF019A96-81DB-5C04-BDAF-D6067C6B4434}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {89E22A0B-6BBC-58D9-A49D-8A115D6736B8}
