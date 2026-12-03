@@ -560,23 +560,41 @@
       SourceFile="$(QtVarsFileTmpPath)" DestinationFile="$(QtVarsFilePath)"/>
     <Delete Files="$(QtVarsFileTmpPath)" Condition="Exists('$(QtVarsFileTmpPath)')"/>
 
-    <!--// Copy generated qtvars_plugin_import.cpp to $(QtVarsOutputDir) -->
-    <Delete
-      Condition="'$(ErrorLevel)' == '0'"
-      Files="$(QtVarsOutputDir)\qtvars_plugin_import.cpp"/>
+    <!--// Copy generated plugin import sources to $(QtVarsOutputDir) using an atomic replace;
+        // concurrent design-time builds share the output files (QTVSADDINBUG-1340) -->
+    <ItemGroup>
+      <QtVarsImportFile Include="qtvars_plugin_import.cpp">
+        <Source>$(QtVarsWorkDir)\qtvars_plugin_import.cpp</Source>
+        <Destination>$(QtVarsOutputDir)\qtvars_plugin_import.cpp</Destination>
+        <TmpPath
+          >$(QtVarsOutputDir)\qtvars_plugin_import.cpp.$([System.Guid]::NewGuid().ToString("N")).tmp</TmpPath>
+      </QtVarsImportFile>
+      <QtVarsImportFile Include="qtvars_qml_plugin_import.cpp">
+        <Source>$(QtVarsWorkDir)\qtvars_qml_plugin_import.cpp</Source>
+        <Destination>$(QtVarsOutputDir)\qtvars_qml_plugin_import.cpp</Destination>
+        <TmpPath
+          >$(QtVarsOutputDir)\qtvars_qml_plugin_import.cpp.$([System.Guid]::NewGuid().ToString("N")).tmp</TmpPath>
+      </QtVarsImportFile>
+    </ItemGroup>
     <Copy
-      Condition="'$(ErrorLevel)' == '0' AND Exists('$(QtVarsWorkDir)\qtvars_plugin_import.cpp')"
-      SourceFiles="$(QtVarsWorkDir)\qtvars_plugin_import.cpp"
-      DestinationFiles="$(QtVarsOutputDir)\qtvars_plugin_import.cpp"/>
-
-    <!--// Copy generated qtvars_qml_plugin_import.cpp to $(QtVarsOutputDir) -->
+      Condition="'$(ErrorLevel)' == '0' AND Exists('%(QtVarsImportFile.Source)')"
+      SourceFiles="%(QtVarsImportFile.Source)"
+      DestinationFiles="%(QtVarsImportFile.TmpPath)"/>
+    <QtAtomicReplaceFile
+      Condition="'$(ErrorLevel)' == '0' AND Exists('%(QtVarsImportFile.TmpPath)')"
+      SourceFile="%(QtVarsImportFile.TmpPath)"
+      DestinationFile="%(QtVarsImportFile.Destination)"/>
     <Delete
-      Condition="'$(ErrorLevel)' == '0'"
-      Files="$(QtVarsOutputDir)\qtvars_qml_plugin_import.cpp"/>
-    <Copy
-      Condition="'$(ErrorLevel)' == '0' AND Exists('$(QtVarsWorkDir)\qtvars_qml_plugin_import.cpp')"
-      SourceFiles="$(QtVarsWorkDir)\qtvars_qml_plugin_import.cpp"
-      DestinationFiles="$(QtVarsOutputDir)\qtvars_qml_plugin_import.cpp"/>
+      Condition="Exists('%(QtVarsImportFile.TmpPath)')"
+      Files="%(QtVarsImportFile.TmpPath)"/>
+    <!--// Remove stale output if Qt no longer generates the file (e.g. static -> shared) -->
+    <Delete
+      Condition="'$(ErrorLevel)' == '0' AND !Exists('%(QtVarsImportFile.Source)')
+        AND Exists('%(QtVarsImportFile.Destination)')"
+      Files="%(QtVarsImportFile.Destination)"/>
+    <ItemGroup>
+      <QtVarsImportFile Remove="@(QtVarsImportFile)"/>
+    </ItemGroup>
 
     <!--// Clean-up -->
     <ItemGroup>
