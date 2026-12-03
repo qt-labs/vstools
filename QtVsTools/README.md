@@ -118,6 +118,42 @@ Visual Studio version.
 The solution platform selects the architecture of Visual Studio the extension is built for:
 `'x64'` or `'arm64'`.
 
+## Tests
+
+### Qt version
+
+The Qt/MSBuild tests (`Tests\Test_QtMsBuild.Build`) build Qt projects and need a Qt
+installation. They use the Qt version that the test projects resolve as `$(DefaultQtVersion)`:
+
+1. The environment variable `DefaultQtVersion`, if set: the path of a Qt installation, or the
+   name of a registered Qt version. Visual Studio, or the shell that runs the tests, passes it on
+   to MSBuild.
+2. Otherwise the value `DefaultQtVersion` in the registry key
+   `HKEY_CURRENT_USER\Software\QtProject\QtVsTools\Versions`. If the environment variable
+   `VSROOTSUFFIX` is set, the key is `...\QtVsTools\<VSROOTSUFFIX>\Versions` instead. Qt VS Tools
+   writes this key when you register Qt versions in Visual Studio; an experimental instance
+   registers them under its root suffix, for example `...\QtVsTools\Exp\Versions`, which a test
+   run without `VSROOTSUFFIX` does not see.
+
+For example, to run the tests against a Qt installation that is not registered:
+
+    set DefaultQtVersion=C:\Qt\6.8.0\msvc2022_64
+
+### Target platform
+
+The tests build for the architecture of that Qt version, `QT_ARCH` in `mkspecs\qconfig.pri`:
+`x64` for `x86_64`, `ARM64` for `arm64`. If it cannot be determined, they build for the
+architecture of the machine. The test projects are written for x64; the tests retarget their
+copies.
+
+### Optional tests
+
+- `QtQmlStaticPlugin` needs a static Qt build with Qt Quick, registered under the name
+  `dev_static` in `HKEY_CURRENT_USER\Software\QtProject\QtVsTools\Versions`, without a root
+  suffix. Otherwise the test is skipped.
+- `BigSolution_Build` runs only if the test project is built with the conditional compilation
+  symbol `ENABLE_TEST_BIGSOLUTION`. Otherwise the test is skipped.
+
 ## Debug
 
 To debug the Qt Visual Studio tools extension, the
