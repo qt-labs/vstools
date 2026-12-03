@@ -32,7 +32,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
             }
         }
 
-        public void Clone(string path)
+        public void Clone(string path, bool retarget = true)
         {
             if (path is not { Length: > 0 } || !File.Exists(path))
                 throw new ArgumentException();
@@ -40,7 +40,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
             ProjectFileName = GetFileName(path);
             CreateDirectory(ProjectDir);
             GetFiles(GetDirectoryName(path), "*", SearchOption.TopDirectoryOnly)
-                .ToList().ForEach(x => Copy(x, Combine(ProjectDir, GetFileName(x))));
+                .ToList().ForEach(x => CopyFile(x, Combine(ProjectDir, GetFileName(x)), retarget));
         }
 
         public void Create(string xml)
@@ -48,7 +48,15 @@ namespace QtVsTools.Test.QtMsBuild.Build
             Reset();
             ProjectFileName = GetRandomFileName();
             CreateDirectory(ProjectDir);
-            WriteAllText(ProjectPath, xml);
+            WriteAllText(ProjectPath, TestPlatform.Retarget(xml));
+        }
+
+        private static void CopyFile(string source, string target, bool retarget)
+        {
+            if (retarget && TestPlatform.IsProjectFile(source))
+                WriteAllText(target, TestPlatform.Retarget(ReadAllText(source)));
+            else
+                Copy(source, target);
         }
 
         public void GenerateBigSolution(string templatePath, int projectCount)

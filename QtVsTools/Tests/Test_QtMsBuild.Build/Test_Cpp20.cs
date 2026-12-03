@@ -53,7 +53,7 @@ int foo() {
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "-t:DumpCppStd", // force QtUpdateCompilerOptions target to run
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug");
             Assert.IsTrue(buildOk);
 

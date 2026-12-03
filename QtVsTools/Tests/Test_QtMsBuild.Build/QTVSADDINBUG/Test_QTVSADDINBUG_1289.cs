@@ -21,7 +21,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "QtInstallDir",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug");
 
             // Qt sets QTDIR in LocalDebuggerEnvironment; the debug launch hook
@@ -31,7 +31,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "LocalDebuggerEnvironment",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug");
 
             Assert.Contains("QTDIR=", lde,
@@ -48,7 +48,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "LocalDebuggerEnvironment",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug",
                 "-p:EnableASAN=true");
 
@@ -56,6 +56,10 @@ namespace QtVsTools.Test.QtMsBuild.Build
                 $"Expected QTDIR in LocalDebuggerEnvironment with ASAN.\n{ldeAsan}");
             Assert.Contains(qtInstallDir, ldeAsan,
                 $"Expected QtInstallDir in LocalDebuggerEnvironment with ASAN.\n{ldeAsan}");
+
+            // MSVC sets the ASAN debugger environment only for x86 and x64 targets.
+            if (TestPlatform.Name is not ("x64" or "Win32"))
+                return;
             int pathEntryCountAsan = Regex.Matches(ldeAsan, "(?mi)^PATH=").Count;
             Assert.AreEqual(1, pathEntryCountAsan,
                 $"Expected exactly one PATH= entry from ASAN.\n{ldeAsan}");

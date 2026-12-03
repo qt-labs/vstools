@@ -71,7 +71,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "-t:DumpProps",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug");
             Assert.IsTrue(buildOk);
 
@@ -91,7 +91,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
                 temp2.ProjectDir,
                 temp2.ProjectPath,
                 "-t:DumpProps", // run DumpProps target to capture property values to a file
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug"));
 
             propLines = ReadProps(Path.Combine(temp2.ProjectDir, PropsFileName));

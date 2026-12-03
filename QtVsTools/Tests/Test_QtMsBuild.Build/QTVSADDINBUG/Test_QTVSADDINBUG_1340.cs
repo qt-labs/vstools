@@ -23,7 +23,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
 
             var commonArgs = new[]
             {
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug"
             };
 

@@ -55,7 +55,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "-t:DumpQtResourceCompilerDefines",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug");
             Assert.IsTrue(buildOk);
 
@@ -120,7 +120,7 @@ END".Trim());
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "-t:ResourceCompile",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug");
 
             Assert.IsTrue(buildOk);
@@ -131,7 +131,7 @@ END".Trim());
             var leaf = spacing == BuildDirSpacing.WithSpaces
                 ? "Qt Test Rc Space Err"
                 : "QtTestRcSpaceErr";
-            var buildDir = Path.Combine(projectDir, leaf, "x64", "Debug", "qt", "qmake");
+            var buildDir = Path.Combine(projectDir, leaf, TestPlatform.Name, "Debug", "qt", "qmake");
             Directory.CreateDirectory(buildDir);
             return buildDir.Replace('\\', '/');
         }

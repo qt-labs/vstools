@@ -23,7 +23,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
                 $@"{Properties.SolutionDir}Tests\BigSolution\template", 100);
             var buildOk = MsBuild.Run(temp.ProjectDir,
                 $"-p:QtMsBuild={Path.Combine(Environment.CurrentDirectory, "QtMsBuild")}",
-                "-p:Platform=x64", "-p:Configuration=Release",
+                TestPlatform.Arg, "-p:Configuration=Release",
                 "-m", "-t:Build", temp.ProjectFileName);
             Assert.IsTrue(buildOk);
 #endif

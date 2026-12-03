@@ -50,7 +50,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
                         "NNN", idxStr, RegexOptions.IgnoreCase);
                     genProjectFileText = Regex.Replace(genProjectFileText,
                         projectGuid, genProjectGuid, RegexOptions.IgnoreCase);
-                    File.WriteAllText(genProjectFilePath, genProjectFileText);
+                    File.WriteAllText(genProjectFilePath, TestPlatform.Retarget(genProjectFileText));
                 }
                 var genProjectRef = Regex.Replace(
                     Regex.Replace(projectRef, "NNN", idxStr, RegexOptions.IgnoreCase),
@@ -112,7 +112,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
                     .Replace(projectConfigs, genSolutionProjectConfigs.ToString());
             }
             var genSolutionFilePath = Path.Combine(outputPath, solutionName);
-            File.WriteAllText(genSolutionFilePath, genSolutionText);
+            File.WriteAllText(genSolutionFilePath, TestPlatform.Retarget(genSolutionText));
         }
     }
 }

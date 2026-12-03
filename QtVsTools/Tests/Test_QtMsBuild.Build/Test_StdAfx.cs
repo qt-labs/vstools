@@ -48,7 +48,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "-t:Build",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug");
             Assert.IsTrue(buildOk);
         }

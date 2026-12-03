@@ -32,7 +32,7 @@ public Q_SLOTS:
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "-t:QtAddCompilerSources",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug");
             Assert.IsTrue(buildOk);
 
@@ -40,7 +40,7 @@ public Q_SLOTS:
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "IntDir",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug");
             var intDirFull = Path.IsPathRooted(intDir)
                 ? intDir

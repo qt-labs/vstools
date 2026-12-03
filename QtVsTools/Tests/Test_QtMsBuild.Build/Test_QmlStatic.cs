@@ -44,7 +44,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "-t:DumpQmlPaths", // force QtQmlStaticGatherQmlPaths target to run
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug",
                 "-p:QtStaticPlugins=true");
             Assert.IsTrue(buildOk);
@@ -80,7 +80,7 @@ nimport Baz");
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "-t:QtQmlStaticGenerateImportFile",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug",
                 "-p:QtStaticPlugins=true");
             Assert.IsTrue(buildOk);
@@ -89,7 +89,7 @@ nimport Baz");
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "QtQmlStaticImportFile",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug",
                 "-p:QtStaticPlugins=true");
             var importFilePath = Path.IsPathRooted(importFile)
@@ -141,7 +141,7 @@ Item { Component.onCompleted: Qt.exit(42) }
                     temp.ProjectDir,
                     temp.ProjectPath,
                     "-t:Build",
-                    "-p:Platform=x64",
+                    TestPlatform.Arg,
                     "-p:Configuration=Debug");
                 Assert.IsTrue(buildOk);
 
@@ -149,7 +149,7 @@ Item { Component.onCompleted: Qt.exit(42) }
                     temp.ProjectDir,
                     temp.ProjectPath,
                     "TargetPath",
-                    "-p:Platform=x64",
+                    TestPlatform.Arg,
                     "-p:Configuration=Debug");
                 Assert.IsTrue(File.Exists(targetPath));
 
@@ -157,7 +157,7 @@ Item { Component.onCompleted: Qt.exit(42) }
                     temp.ProjectDir,
                     temp.ProjectPath,
                     "QtVarsOutputDir",
-                    "-p:Platform=x64",
+                    TestPlatform.Arg,
                     "-p:Configuration=Debug");
                 var qtVarsFull = Path.IsPathRooted(qtVarsOutputDir)
                     ? qtVarsOutputDir

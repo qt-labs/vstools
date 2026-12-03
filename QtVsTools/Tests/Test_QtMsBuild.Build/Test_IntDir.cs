@@ -26,7 +26,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "-t:Rebuild",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug");
             Assert.IsTrue(buildOk);
 
@@ -34,13 +34,13 @@ namespace QtVsTools.Test.QtMsBuild.Build
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "IntDir",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug");
             var oldIntDir = MsBuild.GetProperty(
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "OldIntDir",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug");
 
             var intQmakeDir = Path.Combine(ResolveDir(temp.ProjectDir, intDir), "qt", "qmake");

@@ -27,7 +27,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "QtVSToolsVersion",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug");
             Assert.AreEqual(Version.PRODUCT_VERSION, NormalizeProductVersion(qtVsToolsVersion));
         }

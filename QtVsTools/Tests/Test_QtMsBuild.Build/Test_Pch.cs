@@ -68,7 +68,7 @@ QtClass::~QtClass() {}
                 temp.ProjectDir,
                 temp.ProjectPath,
                 "-t:Build",
-                "-p:Platform=x64",
+                TestPlatform.Arg,
                 "-p:Configuration=Debug");
             Assert.IsTrue(buildOk);
         }
