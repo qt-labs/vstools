@@ -6,41 +6,35 @@ using static System.Environment.SpecialFolder;
 namespace Qt.Bridge.CSharp.VisualStudio.Core
 {
     /// <summary>
-    /// The per-user data of the Qt Bridge extension, under <c>%LOCALAPPDATA%\Qt\Bridge</c>.
+    /// The per-user data of the Qt Bridge extension, under
+    /// <c>%LOCALAPPDATA%\QtProject\VisualStudio\QtBridge</c>, next to the data and logs of the
+    /// other Qt extensions.
     /// </summary>
     public static class QtBridgeUserDataPaths
     {
-        private const string QtDirectoryName = "Qt";
-        private const string ProductDirectoryName = "Bridge";
+        private const string OrganizationDirectoryName = "QtProject";
         private const string VisualStudioDirectoryName = "VisualStudio";
+        private const string ProductDirectoryName = "QtBridge";
         private const string NotificationsDirectoryName = "Notifications";
         private const string WhatsNewDirectoryName = "WhatsNew";
 
         private const string LocalAppDataEnvironmentVariable = "%LocalAppData%";
 
         public static string RootDirectory =>
-            Path.Combine(Environment.GetFolderPath(LocalApplicationData), QtDirectoryName,
-                ProductDirectoryName);
+            Path.Combine(Environment.GetFolderPath(LocalApplicationData),
+                OrganizationDirectoryName, VisualStudioDirectoryName, ProductDirectoryName);
 
         public static string RootDirectoryDisplayPath =>
-            Path.Combine(LocalAppDataEnvironmentVariable, QtDirectoryName, ProductDirectoryName);
+            Path.Combine(LocalAppDataEnvironmentVariable,
+                OrganizationDirectoryName, VisualStudioDirectoryName, ProductDirectoryName);
 
-        public static string VisualStudioDirectory =>
-            Path.Combine(RootDirectory, VisualStudioDirectoryName);
+        public static string NotificationsDirectory =>
+            Path.Combine(RootDirectory, NotificationsDirectoryName);
 
-        public static string VisualStudioDirectoryDisplayPath =>
-            Path.Combine(RootDirectoryDisplayPath, VisualStudioDirectoryName);
+        public static string NotificationsDirectoryDisplayPath =>
+            Path.Combine(RootDirectoryDisplayPath, NotificationsDirectoryName);
 
-        public static string VisualStudioNotificationsDirectory =>
-            Path.Combine(VisualStudioDirectory, NotificationsDirectoryName);
-
-        public static string VisualStudioNotificationsDirectoryDisplayPath =>
-            Path.Combine(VisualStudioDirectoryDisplayPath, NotificationsDirectoryName);
-
-        public static string VisualStudioWhatsNewDirectory =>
-            Path.Combine(VisualStudioDirectory, WhatsNewDirectoryName);
-
-        public static string VisualStudioWhatsNewDirectoryDisplayPath =>
-            Path.Combine(VisualStudioDirectoryDisplayPath, WhatsNewDirectoryName);
+        public static string WhatsNewDirectory =>
+            Path.Combine(RootDirectory, WhatsNewDirectoryName);
     }
 }

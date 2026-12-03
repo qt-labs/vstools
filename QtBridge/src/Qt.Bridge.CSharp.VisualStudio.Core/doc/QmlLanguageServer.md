@@ -140,7 +140,7 @@ returned by `EnsureInstalledAsync` and handed to the language server startup log
 Centralises the shared per-user root directory for all Qt Bridge user data:
 
 ```
-%LocalAppData%\QtBridge\
+%LocalAppData%\QtProject\VisualStudio\QtBridge\
 ```
 
 `RootDirectory` is the single source of truth for this path. Any component
@@ -154,10 +154,10 @@ the path independently.
 
 Centralises all path conventions for the QML Language Server install tree.
 The root is derived from `QtBridgeUserDataPaths.RootDirectory`:
-`%LocalAppData%\QtBridge\QmlLanguageServer\`:
+`%LocalAppData%\QtProject\VisualStudio\QtBridge\QmlLanguageServer\`:
 
 ```
-%LocalAppData%\QtBridge\QmlLanguageServer\
+%LocalAppData%\QtProject\VisualStudio\QtBridge\QmlLanguageServer\
   current-installation.json         <- active install + last-checked timestamp
   versions\
     <tag>\

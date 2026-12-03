@@ -78,7 +78,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Commands
             }
 
             try {
-                var outputDir = QtBridgeUserDataPaths.VisualStudioWhatsNewDirectory;
+                var outputDir = QtBridgeUserDataPaths.WhatsNewDirectory;
                 Directory.CreateDirectory(outputDir);
 
                 lightPath = Path.Combine(outputDir, WhatsNewLightPath);

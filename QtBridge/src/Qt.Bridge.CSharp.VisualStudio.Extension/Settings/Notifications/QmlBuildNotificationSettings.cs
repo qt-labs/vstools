@@ -37,10 +37,10 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Settings.Notifications
         }
 
         internal static string DefaultSettingsFilePath => Path.Combine(
-            QtBridgeUserDataPaths.VisualStudioNotificationsDirectory, SettingsFileName);
+            QtBridgeUserDataPaths.NotificationsDirectory, SettingsFileName);
 
         internal static string DefaultSettingsFileDisplayPath => Path.Combine(
-            QtBridgeUserDataPaths.VisualStudioNotificationsDirectoryDisplayPath, SettingsFileName);
+            QtBridgeUserDataPaths.NotificationsDirectoryDisplayPath, SettingsFileName);
 
         public async Task<bool> ShouldShowMissingBuildOutputNotificationAsync(
             string projectFilePath,

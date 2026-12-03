@@ -7,7 +7,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Core.QmlLanguageServer
 {
     /// <summary>
     /// Centralized per-user install path conventions for the QML Language Server under
-    /// <c>%LocalAppData%\Qt\Bridge\QmlLanguageServer\</c>.
+    /// <c>%LocalAppData%\QtProject\VisualStudio\QtBridge\QmlLanguageServer\</c>.
     /// </summary>
     internal static class QmlLanguageServerPaths
     {
