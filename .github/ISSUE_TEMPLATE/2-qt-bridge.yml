@@ -45,11 +45,9 @@ body:
     id: extension-version
     attributes:
       label: Qt Bridge for C# version
-      description: TP (C#) is the same release as 0.5 (C#).
       options:
         - 0.5.1 (C#)
-        - 0.5 (C#)
-        - TP (C#)
+        - 0.5 TP (C#)
         - 0.4 (C#)
         - 0.3-beta (C#)
         - 0.2-beta (C#)
