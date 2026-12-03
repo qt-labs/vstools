@@ -84,10 +84,8 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <T4Template Include="Properties\AssemblyInfo.cs">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>Properties\AssemblyInfo.tt.cs</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
-      <LastGenOutput>AssemblyInfo.tt.cs</LastGenOutput>
     </T4Template>
     <Compile Include="ITaskLoggingHelper.cs" />
     <Compile Include="Properties\AssemblyInfo.tt.cs">
@@ -165,10 +163,8 @@
       <SubType>Designer</SubType>
     </Content>
     <T4Template Include="QtMSBuild\moc\qtmoc_v3.xml_TT">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>moc\qtmoc_v3.xml</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
-      <LastGenOutput>qtmoc_v3.xml</LastGenOutput>
       <SubType>Designer</SubType>
     </T4Template>
     <Content Include="QtMSBuild\moc\qtmoc_v3.xml">
@@ -179,11 +175,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <T4Template Include="QtMSBuild\moc\qtmoc_cl.targets_TT">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>moc\qtmoc_cl.targets</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
-      <LastGenOutput>qtmoc_cl.targets</LastGenOutput>
     </T4Template>
     <Content Include="QtMSBuild\moc\qtmoc_cl.targets">
       <AutoGen>True</AutoGen>
@@ -243,10 +237,8 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <T4Template Include="QtMSBuild\rcc\qtrcc_v3.xml_TT">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>rcc\qtrcc_v3.xml</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
-      <LastGenOutput>qtrcc_v3.xml</LastGenOutput>
       <SubType>Designer</SubType>
     </T4Template>
     <Content Include="QtMSBuild\rcc\qtrcc_v3.xml">
@@ -257,11 +249,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <T4Template Include="QtMSBuild\rcc\qtrcc_cl.targets_TT">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>rcc\qtrcc_cl.targets</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
-      <LastGenOutput>qtrcc_cl.targets</LastGenOutput>
     </T4Template>
     <Content Include="QtMSBuild\rcc\qtrcc_cl.targets">
       <AutoGen>True</AutoGen>
@@ -290,10 +280,8 @@
       <SubType>Designer</SubType>
     </Content>
     <T4Template Include="QtMSBuild\repc\qtrepc_v3.xml_TT">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>repc\qtrepc_v3.xml</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
-      <LastGenOutput>qtrepc_v3.xml</LastGenOutput>
       <SubType>Designer</SubType>
     </T4Template>
     <Content Include="QtMSBuild\repc\qtrepc_v3.xml">
@@ -304,11 +292,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <T4Template Include="QtMSBuild\repc\qtrepc_cl.targets_TT">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>repc\qtrepc_cl.targets</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
-      <LastGenOutput>qtrepc_cl.targets</LastGenOutput>
     </T4Template>
     <Content Include="QtMSBuild\repc\qtrepc_cl.targets">
       <AutoGen>True</AutoGen>
@@ -436,11 +422,9 @@
   </ItemGroup>
   <ItemGroup>
     <T4Template Include="QtMSBuild\qt_tasks.targets_TT">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>qt_tasks.targets</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
-      <LastGenOutput>qt_tasks.targets</LastGenOutput>
     </T4Template>
     <Content Include="QtMSBuild\qt_tasks.targets">
       <AutoGen>True</AutoGen>
@@ -450,10 +434,8 @@
     </Content>
     <T4Template Include="$(QtVsToolsDir)\vstools.pri_TT">
       <Link>vstools.pri_TT</Link>
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>$(QtVsToolsDir)\vstools.pri</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
-      <LastGenOutput>vstools.pri</LastGenOutput>
       <SubType>Designer</SubType>
     </T4Template>
     <None Include="$(QtVsToolsDir)\vstools.pri">

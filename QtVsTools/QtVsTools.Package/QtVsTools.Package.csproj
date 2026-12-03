@@ -324,10 +324,8 @@
     <Compile Include="QML\Language\QmlLanguageClient.Server.cs" />
     <Compile Include="TestAdapter\QtTestGlobalSettingsService.cs" />
     <T4Template Include="Properties\AssemblyInfo.cs">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>Properties\AssemblyInfo.tt.cs</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
-      <LastGenOutput>AssemblyInfo.tt.cs</LastGenOutput>
     </T4Template>
     <Compile Include="CMake\AddCMakeItem.cs" />
     <Compile Include="CMake\CMakeVsProject.cs" />
@@ -344,10 +342,8 @@
     <Compile Include="QML\Language\QmlLanguageClient.cs" />
     <Compile Include="QtVsToolsPackage.cs" />
     <T4Template Include="QtVersionId.vsct_TT">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>QtVersionId.vsct</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
-      <LastGenOutput>QtVersionId.vsct</LastGenOutput>
     </T4Template>
     <VSCTInclude Include="QtVersionId.vsct">
       <AutoGen>True</AutoGen>
@@ -421,10 +417,8 @@
       <IncludeInVSIX>true</IncludeInVSIX>
     </Content>
     <T4Template Include="source.extension.vsixmanifest_TT">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>source.extension.vsixmanifest</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
-      <LastGenOutput>source.extension.vsixmanifest</LastGenOutput>
     </T4Template>
     <Content Include="Icons\Monikers.imagemanifest">
       <IncludeInVSIX>true</IncludeInVSIX>
@@ -444,10 +438,8 @@
       <IncludeInVSIX>true</IncludeInVSIX>
     </Content>
     <T4Template Include="Marketplace\Overview.html_TT">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>Marketplace\Overview.html</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
-      <LastGenOutput>Overview.html</LastGenOutput>
     </T4Template>
     <Content Include="QtVsTools.Icons.pkgdef">
       <IncludeInVSIX>true</IncludeInVSIX>

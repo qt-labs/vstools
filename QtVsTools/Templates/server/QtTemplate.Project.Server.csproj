@@ -76,10 +76,8 @@
   // -->
   <ItemGroup>
     <T4Template Include="Properties\AssemblyInfo.cs">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>Properties\AssemblyInfo.tt.cs</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
-      <LastGenOutput>AssemblyInfo.tt.cs</LastGenOutput>
     </T4Template>
     <Compile Include="Properties\AssemblyInfo.tt.cs">
       <AutoGen>True</AutoGen>
@@ -96,10 +94,8 @@
       <SubType>Designer</SubType>
     </None>
     <T4Template Include="server.vstemplate_TT">
-      <Generator>TextTemplatingFileGenerator</Generator>
       <OutputFile>server.vstemplate</OutputFile>
       <DependsOn>$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
-      <LastGenOutput>server.vstemplate</LastGenOutput>
     </T4Template>
     <VSTemplate Include="server.vstemplate">
       <SubType>Designer</SubType>
