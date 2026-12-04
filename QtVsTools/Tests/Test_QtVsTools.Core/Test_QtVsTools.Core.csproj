@@ -59,6 +59,7 @@
     <Compile Include="Test_LazyFactory.cs" />
     <Compile Include="Test_ProjectImporter.cs" />
     <Compile Include="Test_QmlLanguageServerManager.cs" />
+    <Compile Include="Test_QtOptionsPage.cs" />
     <Compile Include="Test_QtOptionsSettingsProvider.cs" />
     <Compile Include="Test_QtTestPage.cs" />
     <None Include="$(QtVsToolsDir)\QtVsTools.Package\QtVsTools.registration.json">

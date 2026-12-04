@@ -103,14 +103,14 @@ namespace QtVsTools.Core.Options
         public bool UpdateQtInstallationOption
         {
             get => UpdateQtInstallation;
-            set => UpdateProjectFormat = value;
+            set => UpdateQtInstallation = value;
         }
 
         [Settings(Notifications.UpdateQtInstallation, true)]
         public static bool UpdateQtInstallation
         {
-            get => QtOptionsPageSettings.Instance.GetValue(() => UpdateProjectFormat);
-            set => QtOptionsPageSettings.Instance.SetValue(() => UpdateProjectFormat, value);
+            get => QtOptionsPageSettings.Instance.GetValue(() => UpdateQtInstallation);
+            set => QtOptionsPageSettings.Instance.SetValue(() => UpdateQtInstallation, value);
         }
 
         [Category("Notifications")]
