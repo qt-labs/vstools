@@ -10,7 +10,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Settings.QmlLanguageServer
     {
         [VisualStudioContribution]
         internal static SettingCategory QmlLanguageServerCategory { get; } =
-            new("qtBridgeQmlLanguageServer",
+            new("qmlLanguageServer",
                 "%QtBridge.Settings.QmlLanguageServer.Category.Title%",
                 ExtensibilitySettingsRoot.RootCategory)
             {

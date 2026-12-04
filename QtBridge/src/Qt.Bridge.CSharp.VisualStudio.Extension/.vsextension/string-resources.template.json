@@ -11,6 +11,7 @@
 
   "QtBridge.QmlLanguageServer.DisplayName": "QML Language Server",
 
+  "QtBridge.Settings.Qt.DisplayName": "Qt",
   "QtBridge.Settings.Root.DisplayName": "Qt Bridge for C#",
   "QtBridge.Settings.QmlLanguageServer.Category.Title": "QML Language Server",
   "QtBridge.Settings.QmlLanguageServer.Category.Description": "Controls the QML Language Server and its logs. A change restarts a running QML Language Server.",

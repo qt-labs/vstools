@@ -12,7 +12,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
 {
     internal static class VisualStudioVersion
     {
-        private const string QtBridgeSettingsMoniker = "qtBridge";
+        private const string QtBridgeSettingsMoniker = "qt.bridge";
 
         public static bool SupportsVisualStudioExtensibility()
         {

@@ -1,7 +1,7 @@
 {
   "$schema": "registration.schema.json",
   "properties": {
-    "qtBridge.notifications.externalRegion": {
+    "qt.bridge.notifications.externalRegion": {
       "type": "external",
       "title": "Notifications",
       "backingStoreDescription": "The build notification settings are stored in %qml-build-notifications.json%. Use Refresh to reload changes made outside this settings page.",
@@ -45,10 +45,13 @@
     }
   },
   "categories": {
-    "qtBridge": {
+    "qt": {
+      "title": "Qt"
+    },
+    "qt.bridge": {
       "title": "Qt Bridge for C#"
     },
-    "qtBridge.notifications": {
+    "qt.bridge.notifications": {
       "title": "Notifications"
     }
   }
