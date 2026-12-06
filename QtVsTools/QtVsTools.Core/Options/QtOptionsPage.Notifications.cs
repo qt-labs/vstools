@@ -31,10 +31,9 @@ namespace QtVsTools.Core.Options
             [String("Notifications_ShowDevReleaseDownload")] NotifyShowDevReleaseDownload
         }
 
-        [Category("Notifications")]
-        [DisplayName("Auto activate console pane")]
-        [Description("Automatically activate the Qt Visual Studio Tools pane of the console on "
-            + "new messages.")]
+        [Category("Output pane")]
+        [DisplayName("Activate on new messages")]
+        [Description("Bring the Qt VS Tools output pane to the front on new messages.")]
         [TypeConverter(typeof(EnableDisableConverter))]
         public bool AutoActivatePaneOption
         {
@@ -46,8 +45,8 @@ namespace QtVsTools.Core.Options
         public static bool AutoActivatePane
             => QtOptionsPageSettings.Instance.GetValue(() => AutoActivatePane);
 
-        [Category("Notifications")]
-        [DisplayName("Show exception details in output pane")]
+        [Category("Output pane")]
+        [DisplayName("Show exception details")]
         [Description("Also write exceptions to the Qt VS Tools output pane. They always go to "
             + @"the log file in %LOCALAPPDATA%\QtProject\VisualStudio\Logs.")]
         [TypeConverter(typeof(EnableDisableConverter))]
@@ -65,7 +64,7 @@ namespace QtVsTools.Core.Options
         }
 
         [Category("Notifications")]
-        [DisplayName("New version installed")]
+        [DisplayName("Qt VS Tools: new version installed")]
         [Description("Show notification when a new version was recently installed.")]
         [TypeConverter(typeof(EnableDisableConverter))]
         public bool NotifyInstalledOption
@@ -82,7 +81,7 @@ namespace QtVsTools.Core.Options
         }
 
         [Category("Notifications")]
-        [DisplayName("Update Qt installation")]
+        [DisplayName("Project: invalid Qt installation")]
         [Description("Show notification when a project uses an invalid Qt Installation.")]
         [TypeConverter(typeof(EnableDisableConverter))]
         public bool UpdateQtInstallationOption
@@ -99,7 +98,7 @@ namespace QtVsTools.Core.Options
         }
 
         [Category("Notifications")]
-        [DisplayName("Update project format")]
+        [DisplayName("Project: legacy project format")]
         [Description("Show notification when a project uses some legacy code path of the Qt "
             + "Visual Studio Tools.")]
         [TypeConverter(typeof(EnableDisableConverter))]
@@ -117,7 +116,7 @@ namespace QtVsTools.Core.Options
         }
 
         [Category("Notifications")]
-        [DisplayName("CMake incompatible project")]
+        [DisplayName("CMake: incompatible project")]
         [Description("Qt reference detected on a project using CMakeSettings.json.")]
         [TypeConverter(typeof(EnableDisableConverter))]
         public bool NotifyCMakeIncompatibleOption
@@ -134,7 +133,7 @@ namespace QtVsTools.Core.Options
         }
 
         [Category("Notifications")]
-        [DisplayName("CMake conversion confirmation")]
+        [DisplayName("CMake: conversion confirmation")]
         [Description("Qt reference detected: ask to confirm conversion to Qt/CMake.")]
         [TypeConverter(typeof(EnableDisableConverter))]
         public bool NotifyCMakeConversionOption
@@ -151,7 +150,7 @@ namespace QtVsTools.Core.Options
         }
 
         [Category("Notifications")]
-        [DisplayName("Qt VS Tools-managed CMake presets modified")]
+        [DisplayName("CMake: presets modified")]
         [Description("Show notification when Qt VS Tools-managed CMake preset records are modified.")]
         [TypeConverter(typeof(EnableDisableConverter))]
         public bool NotifyCMakePresetsModifiedOption
@@ -168,7 +167,7 @@ namespace QtVsTools.Core.Options
         }
 
         [Category("Notifications")]
-        [DisplayName("QML Language Server update")]
+        [DisplayName("QML Language Server: update installed")]
         [Description("Show notification when a new version of the local QML Language Server was"
             + " installed.")]
         [TypeConverter(typeof(EnableDisableConverter))]
@@ -188,7 +187,7 @@ namespace QtVsTools.Core.Options
         }
 
         [Category("Notifications")]
-        [DisplayName("Development releases")]
+        [DisplayName("Development releases: search offer")]
         [Description("Show a notification that allows users to enable or disable automatic "
             + "checks for newer development releases.")]
         [TypeConverter(typeof(EnableDisableConverter))]
@@ -206,7 +205,7 @@ namespace QtVsTools.Core.Options
         }
 
         [Category("Notifications")]
-        [DisplayName("Designer window detachable")]
+        [DisplayName("Qt Designer: detachable window")]
         [Description("Show notification when the Qt Widgets Designer is detachable.")]
         [TypeConverter(typeof(EnableDisableConverter))]
         public bool NotifyDesignerDetachableOption
@@ -223,7 +222,7 @@ namespace QtVsTools.Core.Options
         }
 
         [Category("Notifications")]
-        [DisplayName("Linguist window detachable")]
+        [DisplayName("Qt Linguist: detachable window")]
         [Description("Show notification when the Qt Linguist is detachable.")]
         [TypeConverter(typeof(EnableDisableConverter))]
         public bool NotifyLinguistDetachableOption
@@ -240,7 +239,7 @@ namespace QtVsTools.Core.Options
         }
 
         [Category("Notifications")]
-        [DisplayName("Qt Resource editor window detachable")]
+        [DisplayName("Qt Resource Editor: detachable window")]
         [Description("Show notification when the Qt Resource is detachable.")]
         [TypeConverter(typeof(EnableDisableConverter))]
         public bool NotifyResourceEditorDetachableOption
@@ -257,7 +256,7 @@ namespace QtVsTools.Core.Options
         }
 
         [Category("Notifications")]
-        [DisplayName("Development release download")]
+        [DisplayName("Development releases: download offer")]
         [Description("Show a notification to allow users to download the available development release.")]
         [TypeConverter(typeof(EnableDisableConverter))]
         public bool NotifyShowDevReleaseDownloadOption
