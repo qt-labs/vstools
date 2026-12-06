@@ -119,6 +119,27 @@ namespace QtVsTools.VisualStudio
             action();
         }
 
+        /// <summary>
+        /// Opens the settings of Visual Studio 2026 and later at the given category; false on
+        /// Visual Studio 2022, which shows the options pages instead.
+        /// </summary>
+        public static bool TryOpenUnifiedSettings(string moniker)
+        {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
+            var release = GetReleaseString();
+            if (!int.TryParse(release.Split('.')[0], out var major) || major < 18)
+                return false;
+            var shellType = typeof(SVsUIShell);
+            if (ServiceProvider.GlobalProvider.GetService(shellType) is not IVsUIShell vsUiShell)
+                return false;
+
+            var commandSet = VSConstants.GUID_VSStandardCommandSet97;
+            object parameter = moniker;
+            return ErrorHandler.Succeeded(vsUiShell.PostExecCommand(ref commandSet,
+                (uint)VSConstants.VSStd97CmdID.ToolsOptions, 0, ref parameter));
+        }
+
         public static string GetReleaseString() =>
             ThreadHelper.JoinableTaskFactory.Run(async () => await GetReleaseStringAsync());
 

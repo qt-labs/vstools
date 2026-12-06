@@ -41,6 +41,7 @@ namespace QtVsTools.TestAdapter
             } catch (Exception exception) {
                 exception.Log();
             }
+            OnChanged();
         }
 
         protected override Dictionary<string, object> LoadSettings()

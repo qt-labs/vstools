@@ -7,8 +7,8 @@ Special build rules called Qt/MSBuild let you run Qt build tools and set build o
   - Example: `msbuild -t:Rebuild -p:Configuration=Release -p:QtInstall=C:\Qt\6.8.0\msvc2022_64`.
 
 ### Using with Visual Studio
-- Set `Menu > Tools > Options > Qt VS Tools > General > Qt/MSBuild > Path to Qt/MSBuild files` to
-  this folder.
+- Set `Menu > Tools > Options > Qt > Qt VS Tools > Qt/MSBuild > Path to Qt/MSBuild files` to this
+  folder (Visual Studio 2022: `Menu > Tools > Options > Qt VS Tools > General > Qt/MSBuild`).
 
 Note that Qt VS Tools already contains the latest Qt/MSBuild, hence this is only necessary if you need a specific version of Qt/MSBuild.
 

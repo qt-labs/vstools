@@ -419,6 +419,9 @@
     <T4Template Include="source.extension.vsixmanifest_TT">
       <OutputFile>source.extension.vsixmanifest</OutputFile>
     </T4Template>
+    <Content Include="QtVsTools.registration.json">
+      <IncludeInVSIX>true</IncludeInVSIX>
+    </Content>
     <Content Include="Icons\Monikers.imagemanifest">
       <IncludeInVSIX>true</IncludeInVSIX>
     </Content>

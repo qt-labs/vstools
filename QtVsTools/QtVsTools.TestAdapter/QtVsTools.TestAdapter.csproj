@@ -98,6 +98,7 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="QtTestPageSettings.cs" />
+    <Compile Include="QtTestPageSettingsProvider.cs" />
     <Compile Include="QtTestResult.cs" />
     <Compile Include="QtTestSettings.cs">
       <DependentUpon>QtTestSettings.xsd</DependentUpon>

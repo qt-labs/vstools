@@ -15,32 +15,79 @@ namespace QtVsTools.Core.Common
 
     public abstract class SettingsBase<T>
     {
-        public TV GetValue<TV>(Expression<Func<TV>> propertyByRef)
-        {
-            var property = GetPropertyInfo(propertyByRef);
-            if (!TryGetAttributeKey(property, out (string Key, object) tuple))
-                return default;
-            if (!Settings.TryGetValue(tuple.Key, out var value))
-                return default;
+        public TV GetValue<TV>(Expression<Func<TV>> propertyByRef) =>
+            GetValue(GetPropertyInfo(propertyByRef)) is TV value ? value : default;
 
-            if (Equals<TV, bool>() && value is int number)
-                return (TV)(object)(number == 1);
-            if (Equals<TV, QtOptionsPage.Timeout>() && value is int timeout)
-                return (TV)(object)(QtOptionsPage.Timeout)timeout;
-            if (typeof(TV).IsEnum && value is string enumerator)
-                return (TV)Enum.Parse(typeof(TV), enumerator);
-            return value is TV defaultValue ? defaultValue : default;
+        public void SetValue<TV>(Expression<Func<TV>> propertyByRef, object value) =>
+            SetValue(GetPropertyInfo(propertyByRef), value);
+
+        /// <summary>
+        /// Value of a property with a <see cref="SettingsAttribute"/>, converted from its stored
+        /// form to the property type; <c>null</c> for other properties.
+        /// </summary>
+        public object GetValue(PropertyInfo property)
+        {
+            if (!TryGetAttributeKey(property, out (string Key, object) tuple))
+                return null;
+            if (!Settings.TryGetValue(tuple.Key, out var value))
+                return null;
+
+            var type = property.PropertyType;
+            if (type == typeof(bool) && value is int number)
+                return number == 1;
+            if (type == typeof(QtOptionsPage.Timeout) && value is int timeout)
+                return (QtOptionsPage.Timeout)timeout;
+            if (type.IsEnum && value is string enumerator)
+                return Enum.Parse(type, enumerator);
+            return type.IsInstanceOfType(value) ? value : null;
         }
 
-        public void SetValue<TV>(Expression<Func<TV>> propertyByRef, object value)
+        public void SetValue(PropertyInfo property, object value)
         {
-            var property = GetPropertyInfo(propertyByRef);
             if (TryGetAttributeKey(property, out (string Key, object) tuple))
                 Settings[tuple.Key] = value;
         }
 
         public abstract void SaveSettings();
+
+        /// <summary>
+        /// Reads the stored settings again: another Visual Studio instance, for example the
+        /// other major version, may have changed them, and <see cref="SaveSettings"/> writes
+        /// all values. Raises <see cref="Changed"/> if a value differs.
+        /// </summary>
+        public void Reload()
+        {
+            InitializedEvent.Wait();
+            var changed = false;
+            foreach (var pair in LoadSettings()) {
+                if (Settings.TryGetValue(pair.Key, out var current)
+                    && Equals(ToStored(current), ToStored(pair.Value))) {
+                    continue;
+                }
+                Settings[pair.Key] = pair.Value;
+                changed = true;
+            }
+            if (changed)
+                OnChanged();
+        }
+
+        /// <summary>
+        /// Raised after <see cref="SaveSettings"/> wrote the settings or <see cref="Reload"/>
+        /// found them changed.
+        /// </summary>
+        public event EventHandler Changed;
+
+        protected void OnChanged() => Changed?.Invoke(this, EventArgs.Empty);
         protected abstract Dictionary<string, object> LoadSettings();
+
+        /// <summary> A value in the form the registry returns it. </summary>
+        private static object ToStored(object value) => value switch
+        {
+            bool flag => flag ? 1 : 0,
+            QtOptionsPage.Timeout timeout => Convert.ToInt32(timeout),
+            Enum enumerator => enumerator.ToString(),
+            _ => value
+        };
 
         protected void Initialize()
         {
@@ -62,11 +109,6 @@ namespace QtVsTools.Core.Common
 
         protected readonly ManualResetEventSlim InitializedEvent = new(false);
         protected ConcurrentDictionary<string, object> Settings { get; private set; }
-
-        private static bool Equals<T1, T2>()
-        {
-            return typeof(T1) == typeof(T2);
-        }
 
         private static PropertyInfo GetPropertyInfo<TV>(Expression<Func<TV>> propertyByRef)
         {

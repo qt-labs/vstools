@@ -78,11 +78,11 @@ namespace QtVsTools
 
     // Options page
     [ProvideOptionPage(typeof(Core.Options.QtOptionsPage),
-        "Qt VS Tools", "General", 0, 0, true, Sort = 0)]
+        "Qt VS Tools", "General", 0, 0, true, Sort = 0, IsInUnifiedSettings = true)]
 
     // Test Adapter page
     [ProvideOptionPage(typeof(TestAdapter.QtTestPage),
-        "Qt VS Tools", "Test Adapter", 0, 0, true, Sort = 1)]
+        "Qt VS Tools", "Test Adapter", 0, 0, true, Sort = 1, IsInUnifiedSettings = true)]
 
     // Qt Versions page
     [ProvideOptionPage(typeof(Core.Options.QtVersionsPage),
@@ -91,6 +91,9 @@ namespace QtVsTools
     [ProvideLaunchHook(typeof(QmlDebugLaunchHook))]
 
     [ProvideService((typeof(SIdleTaskManager)), IsAsyncQueryable = true)]
+    [ProvideService(typeof(Core.Options.IQtOptionsSettingsService), IsCacheable = true)]
+    [ProvideService(typeof(TestAdapter.IQtTestPageSettingsService), IsCacheable = true)]
+    [ProvideSettingsManifest(PackageRelativeManifestFile = "QtVsTools.registration.json")]
 
     public sealed class QtVsToolsPackage : AsyncPackage, IVsServiceProvider
     {
@@ -128,6 +131,14 @@ namespace QtVsTools
 
                 VsServiceProvider.Instance = Instance = this;
                 AddService(typeof(SIdleTaskManager), CreateServiceAsync);
+                AddService(typeof(Core.Options.IQtOptionsSettingsService),
+                    (_, _, _) => Task.FromResult<object>(
+                        new Core.Options.QtOptionsSettingsProvider()),
+                    promote: true);
+                AddService(typeof(TestAdapter.IQtTestPageSettingsService),
+                    (_, _, _) => Task.FromResult<object>(
+                        new TestAdapter.QtTestPageSettingsProvider()),
+                    promote: true);
                 await VsShell.InitializeAsync();
 
                 var packages = await GetServiceAsync<

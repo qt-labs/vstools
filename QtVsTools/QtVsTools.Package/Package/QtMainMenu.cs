@@ -156,7 +156,8 @@ namespace QtVsTools
                 QtVsToolsPackage.Instance.Dte.ExecuteCommand("Project.Properties");
                 break;
             case QtMenus.Package.QtOptions:
-                QtVsToolsPackage.Instance.ShowOptionPage(typeof(Core.Options.QtOptionsPage));
+                if (!VsShell.TryOpenUnifiedSettings("qt.vsTools"))
+                    QtVsToolsPackage.Instance.ShowOptionPage(typeof(Core.Options.QtOptionsPage));
                 break;
             case QtMenus.Package.QtVersions:
                 QtVsToolsPackage.Instance.ShowOptionPage(typeof(Core.Options.QtVersionsPage));

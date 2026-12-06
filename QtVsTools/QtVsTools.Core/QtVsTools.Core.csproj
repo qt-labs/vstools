@@ -160,6 +160,8 @@
     <Compile Include="VisualStudio\DebuggerEvents.cs" />
     <Compile Include="VisualStudio\IdleTaskManager.cs" />
     <Compile Include="Options\QtOptionsPageSettings.cs" />
+    <Compile Include="Options\QtOptionsSettingsProvider.cs" />
+    <Compile Include="Options\RegistrySettingsProvider.cs" />
     <Compile Include="Common\SettingsBase.cs" />
     <Compile Include="FileDownloader.cs" />
     <Compile Include="QmlLanguageServerManager.cs" />

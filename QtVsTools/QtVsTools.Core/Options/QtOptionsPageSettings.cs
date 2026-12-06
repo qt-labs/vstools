@@ -40,6 +40,7 @@ namespace QtVsTools.Core.Options
             } catch (Exception exception) {
                 exception.Log();
             }
+            OnChanged();
         }
 
         protected override Dictionary<string, object> LoadSettings()
