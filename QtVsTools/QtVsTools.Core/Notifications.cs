@@ -51,6 +51,9 @@ namespace QtVsTools.Core
                 CloseInfoBar = false,
                 OnClicked = () =>
                 {
+                    ThreadHelper.ThrowIfNotOnUIThread();
+                    if (VsShell.TryOpenUnifiedSettings("qt.vsTools.versions"))
+                        return;
                     if (VsServiceProvider.Instance is AsyncPackage package)
                         package.ShowOptionPage(typeof(Options.QtVersionsPage));
                 }

@@ -320,6 +320,16 @@ namespace QtVsTools.Core.Options
         private void OnAutodetectQtInstallations_Click(object sender, RoutedEventArgs e)
         {
             ThreadHelper.ThrowIfNotOnUIThread();
+            AddQtVersionsFromPath(FindQMakePaths());
+        }
+
+        /// <summary>
+        /// The qmake and qtpaths files of the Qt installations that the Qt maintenance tool and
+        /// Qt Creator know.
+        /// </summary>
+        internal static HashSet<string> FindQMakePaths()
+        {
+            ThreadHelper.ThrowIfNotOnUIThread();
 
             var versions = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -355,7 +365,7 @@ namespace QtVsTools.Core.Options
             TryAddVersions(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
                 QtVersionsXmlCreator);
 
-            AddQtVersionsFromPath(versions);
+            return versions;
         }
 
         private void OnCleanupQtInstallations_Click(object sender, RoutedEventArgs e)
@@ -565,7 +575,48 @@ namespace QtVsTools.Core.Options
 
         private void AddQtVersionsFromPath(IEnumerable<string> allQMakePath)
         {
-            var versions = new List<QtVersion>();
+            var versions = GetCompatibleVersions(allQMakePath)
+                .Select(v => new QtVersion
+                {
+                    IsDefault = false,
+                    Name = v.Name,
+                    Path = v.Path,
+                    Host = BuildHost.Windows,
+                    Compiler = "msvc",
+                    State = State.NameModified | State.PathModified | State.HostModified
+                        | State.CompilerModified
+                })
+                .ToList();
+
+            if (!versions.Any())
+                return;
+
+            if (versions.FirstOrDefault() is { } version) {
+                version.IsDefault = DataGrid.Items.Count <= 0;
+                version.State |= version.IsDefault ? State.DefaultModified : State.Unknown;
+            }
+
+            foreach (var qtVersion in versions)
+                Validate(qtVersion);
+
+            QtVersions = new ObservableCollection<QtVersion>(
+                QtVersions
+                    .Union(versions)
+                    .GroupBy(qt => qt.Name)
+                    .Select(group => group.First()));
+
+            if (QtVersions.Any())
+                SetControlsEnabled(true, false);
+        }
+
+        /// <summary>
+        /// The Qt installations that Qt VS Tools can build with, for qmake or qtpaths files;
+        /// named like "6.8.0_msvc2022_64".
+        /// </summary>
+        internal static List<(string Name, string Path)> GetCompatibleVersions(
+            IEnumerable<string> allQMakePath)
+        {
+            var versions = new List<(string Name, string Path)>();
             var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             // Create a list of new versions
@@ -603,38 +654,9 @@ namespace QtVsTools.Core.Options
                     continue;
                 }
 
-                versions.Add(
-                    new QtVersion
-                    {
-                        IsDefault = false,
-                        Name = versionName,
-                        Path = compilerDir,
-                        Host = BuildHost.Windows,
-                        Compiler = "msvc",
-                        State = State.NameModified | State.PathModified | State.HostModified
-                            | State.CompilerModified
-                    });
+                versions.Add((versionName, compilerDir));
             }
-
-            if (!versions.Any())
-                return;
-
-            if (versions.FirstOrDefault() is { } version) {
-                version.IsDefault = DataGrid.Items.Count <= 0;
-                version.State |= version.IsDefault ? State.DefaultModified : State.Unknown;
-            }
-
-            foreach (var qtVersion in versions)
-                Validate(qtVersion);
-
-            QtVersions = new ObservableCollection<QtVersion>(
-                QtVersions
-                    .Union(versions)
-                    .GroupBy(qt => qt.Name)
-                    .Select(group => group.First()));
-
-            if (QtVersions.Any())
-                SetControlsEnabled(true, false);
+            return versions;
         }
 
         private void Validate(QtVersion version)

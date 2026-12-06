@@ -161,6 +161,7 @@
     <Compile Include="VisualStudio\IdleTaskManager.cs" />
     <Compile Include="Options\QtOptionsPageSettings.cs" />
     <Compile Include="Options\QtOptionsSettingsProvider.cs" />
+    <Compile Include="Options\QtVersionsSettingsProvider.cs" />
     <Compile Include="Options\RegistrySettingsProvider.cs" />
     <Compile Include="Common\SettingsBase.cs" />
     <Compile Include="FileDownloader.cs" />

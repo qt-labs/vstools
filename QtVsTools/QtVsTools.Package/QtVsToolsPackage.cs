@@ -86,12 +86,13 @@ namespace QtVsTools
 
     // Qt Versions page
     [ProvideOptionPage(typeof(Core.Options.QtVersionsPage),
-        "Qt VS Tools", "Versions", 0, 0, true, Sort = 2)]
+        "Qt VS Tools", "Versions", 0, 0, true, Sort = 2, IsInUnifiedSettings = true)]
 
     [ProvideLaunchHook(typeof(QmlDebugLaunchHook))]
 
     [ProvideService((typeof(SIdleTaskManager)), IsAsyncQueryable = true)]
     [ProvideService(typeof(Core.Options.IQtOptionsSettingsService), IsCacheable = true)]
+    [ProvideService(typeof(Core.Options.IQtVersionsSettingsService), IsCacheable = true)]
     [ProvideService(typeof(TestAdapter.IQtTestPageSettingsService), IsCacheable = true)]
     [ProvideSettingsManifest(PackageRelativeManifestFile = "QtVsTools.registration.json")]
 
@@ -134,6 +135,10 @@ namespace QtVsTools
                 AddService(typeof(Core.Options.IQtOptionsSettingsService),
                     (_, _, _) => Task.FromResult<object>(
                         new Core.Options.QtOptionsSettingsProvider()),
+                    promote: true);
+                AddService(typeof(Core.Options.IQtVersionsSettingsService),
+                    (_, _, _) => Task.FromResult<object>(
+                        new Core.Options.QtVersionsSettingsProvider(JoinableTaskFactory)),
                     promote: true);
                 AddService(typeof(TestAdapter.IQtTestPageSettingsService),
                     (_, _, _) => Task.FromResult<object>(

@@ -194,6 +194,34 @@ namespace QtVsTools.Core.Options
             Task.CompletedTask;
 
         /// <summary>
+        /// The value the settings page shows: a pending change, or the stored value.
+        /// </summary>
+        protected object GetCurrentValue(string moniker)
+        {
+            lock (pendingLock) {
+                if (pending.TryGetValue(moniker, out var value))
+                    return value;
+            }
+            return TryReadValue(moniker, out var stored) ? stored : null;
+        }
+
+        /// <summary>
+        /// Stores a setting that a button of the settings page changed. The page does not
+        /// treat such a change as an edit of its own, so it must not stay pending; the save
+        /// refreshes the page.
+        /// </summary>
+        protected async Task StoreValueAsync(string moniker, object value,
+            CancellationToken cancellationToken)
+        {
+            lock (pendingLock)
+                pending.Remove(moniker);
+            await TaskScheduler.Default;
+            CommitOther(moniker, value);
+            Store.SaveSettings();
+            await OnCommittedAsync(new[] { moniker }, cancellationToken);
+        }
+
+        /// <summary>
         /// The stored value of a setting, in the form registration.json declares.
         /// </summary>
         public bool TryReadValue(string moniker, out object value)

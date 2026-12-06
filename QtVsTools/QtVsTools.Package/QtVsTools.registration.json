@@ -390,6 +390,73 @@
         }
       }
     },
+    "qt.vsTools.versions.externalRegion": {
+      "type": "external",
+      "title": "Qt Versions",
+      "backingStoreDescription": "The Qt installations that Qt projects build with. Click here to %Detect Qt versions% that the Qt maintenance tool and Qt Creator know.",
+      "realtimeNotifications": true,
+      "callback": {
+        "packageId": "15021976-647e-4876-9040-2507afde45d2",
+        "serviceId": "A1C8403D-5697-45B1-9FF9-0C31F29B3C56"
+      },
+      "properties": {
+        "qtVersions": {
+          "type": "array",
+          "title": "Qt versions",
+          "description": "The default Qt version is used by projects that do not set one.",
+          "itemsAreOrdered": false,
+          "hasUserSelectableDefaultItem": false,
+          "default": [],
+          "items": {
+            "type": "object",
+            "properties": {
+              "isDefault": {
+                "type": "boolean",
+                "title": "Default",
+                "default": false,
+                "isEditable": false,
+                "description": "The Qt version for projects that do not set one. To change it, select a row and use Set as default."
+              },
+              "name": {
+                "type": "string",
+                "title": "Name",
+                "default": "",
+                "description": "The name by which projects select this Qt version, for example 6.8.0_msvc2022_64."
+              },
+              "path": {
+                "type": "string",
+                "title": "Path",
+                "default": "",
+                "format": "path",
+                "pathKind": "folder",
+                "description": "The Qt installation folder, the one that contains the bin folder, for example C:\\Qt\\6.8.0\\msvc2022_64; on Linux the path on the Linux machine."
+              },
+              "host": {
+                "type": "string",
+                "title": "Host",
+                "default": "Windows",
+                "enum": [
+                  "Windows",
+                  "LinuxSSH",
+                  "LinuxWSL"
+                ],
+                "enumItemLabels": [
+                  "Windows",
+                  "Linux SSH",
+                  "Linux WSL"
+                ]
+              },
+              "compiler": {
+                "type": "string",
+                "title": "Compiler",
+                "default": "msvc",
+                "description": "msvc on Windows; on Linux g++ or another compiler."
+              }
+            }
+          }
+        }
+      }
+    },
     "qt.vsTools.testAdapter.general.externalRegion": {
       "type": "external",
       "title": "General",
@@ -613,6 +680,10 @@
     },
     "qt.vsTools.telemetry": {
       "title": "Telemetry"
+    },
+    "qt.vsTools.versions": {
+      "title": "Qt Versions",
+      "legacyOptionPageId": "f50a1a86-6ad8-318d-a8c2-c632d9eb366f"
     },
     "qt.vsTools.testAdapter": {
       "title": "Test Adapter",

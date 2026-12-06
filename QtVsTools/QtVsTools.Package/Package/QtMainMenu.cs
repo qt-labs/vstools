@@ -160,7 +160,8 @@ namespace QtVsTools
                     QtVsToolsPackage.Instance.ShowOptionPage(typeof(Core.Options.QtOptionsPage));
                 break;
             case QtMenus.Package.QtVersions:
-                QtVsToolsPackage.Instance.ShowOptionPage(typeof(Core.Options.QtVersionsPage));
+                if (!VsShell.TryOpenUnifiedSettings("qt.vsTools.versions"))
+                    QtVsToolsPackage.Instance.ShowOptionPage(typeof(Core.Options.QtVersionsPage));
                 break;
             case QtMenus.Package.QtClearSettings:
                 QtVsToolsPackage.ClearSettingsRegistry();

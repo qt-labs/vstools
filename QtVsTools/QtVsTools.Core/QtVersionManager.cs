@@ -205,6 +205,12 @@ namespace QtVsTools.Core
             return true;
         }
 
+        public static void RemoveDefaultVersion()
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(Resources.VersionsRegistryPath, true);
+            key?.DeleteValue("DefaultQtVersion", false);
+        }
+
         public static bool VersionExists(string version)
         {
             if (version == "$(DefaultQtVersion)")
