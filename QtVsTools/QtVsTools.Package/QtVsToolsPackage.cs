@@ -78,15 +78,15 @@ namespace QtVsTools
 
     // Options page
     [ProvideOptionPage(typeof(Core.Options.QtOptionsPage),
-        "Qt", "General", 0, 0, true, Sort = 0)]
+        "Qt VS Tools", "General", 0, 0, true, Sort = 0)]
 
     // Test Adapter page
     [ProvideOptionPage(typeof(TestAdapter.QtTestPage),
-        "Qt", "Test Adapter", 0, 0, true, Sort = 1)]
+        "Qt VS Tools", "Test Adapter", 0, 0, true, Sort = 1)]
 
     // Qt Versions page
     [ProvideOptionPage(typeof(Core.Options.QtVersionsPage),
-        "Qt", "Versions", 0, 0, true, Sort = 2)]
+        "Qt VS Tools", "Versions", 0, 0, true, Sort = 2)]
 
     [ProvideLaunchHook(typeof(QmlDebugLaunchHook))]
 
