@@ -3,6 +3,7 @@
 
 using System;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using Microsoft.VisualStudio.Shell;
 
@@ -146,16 +147,47 @@ namespace QtVsTools.TestAdapter
 
         [Category("Output")]
         [DisplayName("Filename")]
-        [Description("Write the test output to the specified file")]
+        [Description("Also write the test output to this file, which the test results link to. "
+            + "Use an absolute path.")]
         public string FileNameOption
         {
             get => FileName;
-            set => QtTestPageSettings.Instance.SetValue(() => FileName,
-                string.IsNullOrWhiteSpace(value) ? null : value);
+            set
+            {
+                var fileName = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+                if (ValidateFileName(fileName) is { } error)
+                    Messages.DisplayErrorMessage(error);
+                else
+                    QtTestPageSettings.Instance.SetValue(() => FileName, fileName);
+            }
         }
 
         [Settings("OutputFileName", null)]
         public static string FileName => QtTestPageSettings.Instance.GetValue(() => FileName);
+
+        /// <summary>
+        /// Why the test adapter cannot use an output file name, or <c>null</c> if it can: it
+        /// passes the name and the format separated by a comma to the test, and attaches the
+        /// file to the test results by an absolute URI.
+        /// </summary>
+        public static string ValidateFileName(string fileName)
+        {
+            if (string.IsNullOrEmpty(fileName))
+                return null;
+            if (fileName.Contains(',') || fileName.Contains('"')
+                || fileName.IndexOfAny(Path.GetInvalidPathChars()) >= 0
+                || Path.GetFileName(fileName).IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) {
+                return "The file name must not contain commas, quotes or other characters that "
+                    + "are invalid in a path.";
+            }
+            // Path.IsPathRooted also accepts C:out.xml and \out.xml, which the URI of the test
+            // result cannot hold.
+            var isFullPath = fileName.StartsWith(@"\\")
+                || fileName.Length > 2 && fileName[1] == ':' && fileName[2] is '\\' or '/';
+            if (!isFullPath)
+                return @"Use an absolute path, for example C:\Temp\test-output.xml.";
+            return null;
+        }
 
         [Category("Output")]
         [DisplayName("Format")]

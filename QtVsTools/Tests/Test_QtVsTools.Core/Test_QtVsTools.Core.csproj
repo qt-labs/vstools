@@ -49,6 +49,7 @@
 
   <ItemGroup>
     <ProjectReference Include="$(QtVsToolsDir)\QtVsTools.Core\QtVsTools.Core.csproj" />
+    <ProjectReference Include="$(QtVsToolsDir)\QtVsTools.TestAdapter\QtVsTools.TestAdapter.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -58,6 +59,7 @@
     <Compile Include="Test_LazyFactory.cs" />
     <Compile Include="Test_ProjectImporter.cs" />
     <Compile Include="Test_QmlLanguageServerManager.cs" />
+    <Compile Include="Test_QtTestPage.cs" />
     <Compile Include="Test_TextParsers.cs" />
     <Compile Include="Test_Utils.cs" />
     <Compile Include="Test_Utils.Zip.cs" />
