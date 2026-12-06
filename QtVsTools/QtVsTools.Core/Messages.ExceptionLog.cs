@@ -16,6 +16,19 @@ namespace QtVsTools.Core
         /// <summary> The log file of Qt VS Tools; the output pane stays with Messages. </summary>
         private static readonly ExtensionLog FileLog = new(new LogFile("qtvstools"));
 
+        /// <summary>
+        /// Applies the log verbosity option; the log of Qt VS Tools reads it on every entry.
+        /// </summary>
+        public static void ApplyLogVerbosity()
+        {
+            ExtensionLog.Verbosity = QtOptionsPage.LogVerbosity switch
+            {
+                QtOptionsPage.LogVerbosityLevel.Off => LogVerbosity.Off,
+                QtOptionsPage.LogVerbosityLevel.Normal => LogVerbosity.Normal,
+                _ => LogVerbosity.Verbose
+            };
+        }
+
         /// <summary> Log exception details to file and optionally to the output pane. </summary>
         public static void Log(this Exception exception, bool clear = false, bool activate = false)
         {

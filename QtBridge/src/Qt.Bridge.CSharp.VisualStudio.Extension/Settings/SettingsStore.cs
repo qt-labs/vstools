@@ -12,6 +12,8 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Settings
         private const string WhatsNewCollectionPath = RootCollectionPath + "\\WhatsNew";
         private const string LastSeenVersionProperty = "LastSeenVersion";
         private const string LastOpenedVersionProperty = "LastOpenedVersion";
+        private const string LoggingCollectionPath = RootCollectionPath + "\\Logging";
+        private const string LogVerbosityProperty = "Verbosity";
 
         private readonly WritableSettingsStore store;
 
@@ -50,6 +52,19 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Settings
             {
                 EnsureWhatsNewCollection();
                 store.SetString(WhatsNewCollectionPath, LastOpenedVersionProperty, value ?? "");
+            }
+        }
+
+        public string? LogVerbosity
+        {
+            get => store.PropertyExists(LoggingCollectionPath, LogVerbosityProperty)
+                ? store.GetString(LoggingCollectionPath, LogVerbosityProperty)
+                : null;
+            set
+            {
+                if (!store.CollectionExists(LoggingCollectionPath))
+                    store.CreateCollection(LoggingCollectionPath);
+                store.SetString(LoggingCollectionPath, LogVerbosityProperty, value ?? "");
             }
         }
 

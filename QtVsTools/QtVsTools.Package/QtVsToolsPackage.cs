@@ -180,6 +180,11 @@ namespace QtVsTools
                 Utils.SetRegistryKeyOnce(Resources.SettingsRegistryPath, "QmlLsp_Enable", 1,
                     RegistryValueKind.DWord, "QmlLsp_Enable_Changed");
 
+                // The options load on first use, so only after the hive is selected and migrated.
+                Messages.ApplyLogVerbosity();
+                Core.Options.QtOptionsPageSettings.Instance.Changed +=
+                    (_, _) => Messages.ApplyLogVerbosity();
+
                 Qml.Debug.Launcher.Initialize();
                 QtMainMenu.Initialize();
                 AddCMakeItem.Initialize();

@@ -10,6 +10,7 @@ using Microsoft.VisualStudio.Shell.Interop;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Diagnostics;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Notifications;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Settings;
+using Qt.Bridge.CSharp.VisualStudio.Extension.Settings.Logging;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Settings.Notifications;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Settings.QmlLanguageServer;
 using Qt.Bridge.CSharp.VisualStudio.Extension.WhatsNew;
@@ -25,7 +26,11 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
     [ProvideOptionPage(typeof(NotificationOptionsPage), "Qt Bridge for C#",
         "Notifications", 0, 0, true, SupportsProfiles = false,
         IsInUnifiedSettings = true)]
+    [ProvideOptionPage(typeof(LoggingOptionsPage), "Qt Bridge for C#",
+        "Output and Logs", 0, 0, true, SupportsProfiles = false,
+        IsInUnifiedSettings = true)]
     [ProvideService(typeof(IQmlBuildNotificationSettingsService), IsCacheable = true)]
+    [ProvideService(typeof(IBridgeLogSettingsService), IsCacheable = true)]
     [ProvideService(typeof(VsUserNotificationProvider), IsCacheable = true)]
     [ProvideSettingsManifest(PackageRelativeManifestFile = "QtBridge.registration.json")]
     [ProvideAutoLoad(VSConstants.UICONTEXT.ShellInitialized_string,
@@ -57,8 +62,12 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
             AddService(typeof(VsUserNotificationProvider),
                 CreateVsUserNotificationProviderAsync,
                 promote: true);
+            AddService(typeof(IBridgeLogSettingsService),
+                (_, _, _) => Task.FromResult<object?>(new BridgeLogSettingsService(this)),
+                promote: true);
             await base.InitializeAsync(cancellationToken, progress);
             await JoinableTaskFactory.SwitchToMainThreadAsync(cancellationToken);
+            BridgeLogSettings.Apply(BridgeLogSettings.Read(this));
 
             QmlLanguageServerPage = (QmlLanguageServerOptionsPage)GetDialogPage(
                 typeof(QmlLanguageServerOptionsPage));

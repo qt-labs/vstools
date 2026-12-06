@@ -31,7 +31,7 @@ namespace QtVsTools.Core.Options
             [String("Notifications_ShowDevReleaseDownload")] NotifyShowDevReleaseDownload
         }
 
-        [Category("Output pane")]
+        [Category("Output and logs")]
         [DisplayName("Activate on new messages")]
         [Description("Bring the Qt VS Tools output pane to the front on new messages.")]
         [TypeConverter(typeof(EnableDisableConverter))]
@@ -45,7 +45,7 @@ namespace QtVsTools.Core.Options
         public static bool AutoActivatePane
             => QtOptionsPageSettings.Instance.GetValue(() => AutoActivatePane);
 
-        [Category("Output pane")]
+        [Category("Output and logs")]
         [DisplayName("Show exception details")]
         [Description("Also write exceptions to the Qt VS Tools output pane. They always go to "
             + @"the log file in %LOCALAPPDATA%\QtProject\VisualStudio\Logs.")]
@@ -62,6 +62,22 @@ namespace QtVsTools.Core.Options
             get => QtOptionsPageSettings.Instance.GetValue(() => ShowExceptionsInOutputPane);
             set => QtOptionsPageSettings.Instance.SetValue(() => ShowExceptionsInOutputPane, value);
         }
+
+        public enum LogVerbosityLevel { Off, Normal, Verbose }
+
+        [Category("Output and logs")]
+        [DisplayName("Log verbosity")]
+        [Description("How much Qt VS Tools writes to its log files. Normal leaves out the "
+            + "details that only help to analyze a problem.")]
+        public LogVerbosityLevel LogVerbosityOption
+        {
+            get => LogVerbosity;
+            set => QtOptionsPageSettings.Instance.SetValue(() => LogVerbosity, value);
+        }
+
+        [Settings("Log_Verbosity", LogVerbosityLevel.Verbose)]
+        public static LogVerbosityLevel LogVerbosity =>
+            QtOptionsPageSettings.Instance.GetValue(() => LogVerbosity);
 
         [Category("Notifications")]
         [DisplayName("Qt VS Tools: new version installed")]

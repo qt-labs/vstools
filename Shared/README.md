@@ -17,6 +17,7 @@ own.
   file per extension and process in `%QT_VS_LOG_DIR%` or
   `%LOCALAPPDATA%\QtProject\VisualStudio\Logs` (a new file after 4 MB, at most 20 MB per
   extension, the oldest files go first), and from Info on an output pane of the extension.
+  Each extension sets `ExtensionLog.Verbosity` from its log verbosity setting.
 - `UserData/UserData.props`: the per-user data directory of the extensions
   (`QtUserDataPaths`), `%LOCALAPPDATA%\QtProject\VisualStudio`, with the logs and a directory
   per extension; `Logging.props` imports it.

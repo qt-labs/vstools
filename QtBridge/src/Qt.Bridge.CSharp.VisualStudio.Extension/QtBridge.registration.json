@@ -42,6 +42,34 @@
           }
         }
       }
+    },
+    "qt.bridge.logging.externalRegion": {
+      "type": "external",
+      "title": "Output and Logs",
+      "backingStoreDescription": "How much Qt Bridge for C# writes to its output pane and to the log files in %the log folder%.",
+      "realtimeNotifications": true,
+      "callback": {
+        "packageId": "D4E5F6A7-B8C9-4D2E-8F1A-3B5C7D9E1F2A",
+        "serviceId": "29BCC2DF-08F9-42B7-97B3-AE975BA32592"
+      },
+      "properties": {
+        "logVerbosity": {
+          "type": "string",
+          "title": "Log verbosity",
+          "default": "Verbose",
+          "enum": [
+            "Off",
+            "Normal",
+            "Verbose"
+          ],
+          "enumItemLabels": [
+            "Off",
+            "Normal",
+            "Verbose"
+          ],
+          "description": "Normal leaves out the details that only help to analyze a problem."
+        }
+      }
     }
   },
   "categories": {
@@ -53,6 +81,9 @@
     },
     "qt.bridge.notifications": {
       "title": "Notifications"
+    },
+    "qt.bridge.logging": {
+      "title": "Output and Logs"
     }
   }
 }

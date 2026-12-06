@@ -242,8 +242,8 @@
     },
     "qt.vsTools.outputPane.externalRegion": {
       "type": "external",
-      "title": "Output Pane",
-      "backingStoreDescription": "How Qt VS Tools uses its output pane. All messages also go to the log files in %the log folder%.",
+      "title": "Output and Logs",
+      "backingStoreDescription": "How Qt VS Tools reports messages in its output pane and in the log files in %the log folder%.",
       "realtimeNotifications": true,
       "callback": {
         "packageId": "15021976-647e-4876-9040-2507afde45d2",
@@ -261,6 +261,22 @@
           "title": "Show exception details",
           "default": false,
           "description": "Also write exceptions to the Qt VS Tools output pane. They always go to the log files."
+        },
+        "logVerbosity": {
+          "type": "string",
+          "title": "Log verbosity",
+          "default": "Verbose",
+          "enum": [
+            "Off",
+            "Normal",
+            "Verbose"
+          ],
+          "enumItemLabels": [
+            "Off",
+            "Normal",
+            "Verbose"
+          ],
+          "description": "How much Qt VS Tools writes to its log files. Normal leaves out the details that only help to analyze a problem."
         }
       }
     },
@@ -670,7 +686,7 @@
       "title": "QML Language Server"
     },
     "qt.vsTools.outputPane": {
-      "title": "Output Pane"
+      "title": "Output and Logs"
     },
     "qt.vsTools.notifications": {
       "title": "Notifications"

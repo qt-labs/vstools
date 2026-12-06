@@ -26,8 +26,8 @@ namespace Qt.VisualStudio.Shared
         }
 
         /// <summary>
-        /// The verbosity of all logs of the process. Off writes nothing; Normal leaves out
-        /// Verbose.
+        /// The verbosity of all logs of the extension, which sets it from its log verbosity
+        /// setting. Off writes nothing to the file and the pane; Normal leaves out Verbose.
         /// </summary>
         public static LogVerbosity Verbosity { get; set; } = LogVerbosity.Verbose;
 
