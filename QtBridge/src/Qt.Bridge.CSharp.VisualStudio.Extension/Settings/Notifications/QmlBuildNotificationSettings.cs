@@ -324,6 +324,21 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Settings.Notifications
             return expirationDays;
         }
 
+        /// <summary>
+        /// Why a path cannot be suppressed, or <c>null</c>: the notification is checked per
+        /// project file, so a solution would never match.
+        /// </summary>
+        public static string? ValidateProjectFile(string? projectFilePath)
+        {
+            if (projectFilePath is not { } path || string.IsNullOrWhiteSpace(path))
+                return null;
+            return string.Equals(Path.GetExtension(path.Trim()), ".csproj",
+                StringComparison.OrdinalIgnoreCase)
+                ? null
+                : $"Select the project file (.csproj); '{Path.GetFileName(path)}' "
+                    + "cannot be suppressed.";
+        }
+
         private static string NormalizeProjectPath(string projectFilePath) =>
             string.IsNullOrWhiteSpace(projectFilePath) ? "" : Path.GetFullPath(projectFilePath);
 

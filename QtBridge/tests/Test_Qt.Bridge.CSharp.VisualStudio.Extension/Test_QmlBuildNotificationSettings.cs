@@ -37,6 +37,18 @@ namespace Test_Qt.Bridge.CSharp.VisualStudio.Extension
         }
 
         [TestMethod]
+        public void OnlyProjectFilesCanBeSuppressed()
+        {
+            Assert.IsNull(QmlBuildNotificationSettings.ValidateProjectFile(
+                ProjectPath("App", "App.csproj")));
+            Assert.IsNull(QmlBuildNotificationSettings.ValidateProjectFile(""));
+            Assert.IsNotNull(QmlBuildNotificationSettings.ValidateProjectFile(
+                ProjectPath("App", "App.sln")));
+            Assert.IsNotNull(QmlBuildNotificationSettings.ValidateProjectFile(
+                ProjectPath("App", "App.slnx")));
+        }
+
+        [TestMethod]
         public async Task GlobalDisableBlocksNotification()
         {
             var settings = CreateSettings();

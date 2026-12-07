@@ -150,6 +150,15 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Settings.Notifications
 
                 case SuppressedProjectsMoniker:
                     if (TryGetTable(value, out var table)) {
+                        var error = table
+                            .Select(row => QmlBuildNotificationSettings.ValidateProjectFile(
+                                GetString(row, ProjectFilePathProperty)))
+                            .FirstOrDefault(message => message != null);
+                        if (error != null) {
+                            return new ExternalSettingOperationResult.Failure(error,
+                                ExternalSettingsErrorScope.SingleSettingOnly,
+                                isTransient: false);
+                        }
                         cachedOptions = cachedOptions with
                         {
                             SuppressedProjects = FromTable(
