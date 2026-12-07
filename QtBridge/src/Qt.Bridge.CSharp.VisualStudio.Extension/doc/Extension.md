@@ -20,9 +20,8 @@ ExtensionEntrypoint (DI root)
   │
   |- IExtensionLog (Shared/Logging)     <- BridgeLog: TraceSource, log file, output pane
   |- Notifications/IInfoBarNotificationService <- rate-limited VS InfoBar messages
-  |- Settings/QmlLanguageServer/QmlLanguageServerContributions <- VS settings + observer
   |- Settings/QmlLanguageServer/IQmlLanguageServerSettingsProvider <- version-adaptive access
-  │    |- ExtensibilityQmlLanguageServerSettingsProvider (VS 2026+: wraps generated observer)
+  │    |- UnifiedQmlLanguageServerSettingsProvider (VS 2026+: QtBridge.registration.json)
   │    |- VsSdkQmlLanguageServerSettingsProvider (VS 2022: QmlLanguageServerOptionsPage)
   │
   |- ExtensionPackage (AsyncPackage)    <- VSSDK package hosting the VS 2022 DialogPage
@@ -81,8 +80,8 @@ infrastructure that must not leak into the Core library.
 
 **QML language server file logging is configured per qmlls session.**
 The optional qmlls process log and LSP traffic log are Visual Studio settings, not general
-extension logging. `QmlLanguageServerContributions` contributes the settings UI and generates
-a settings observer. `QmlLanguageServerProvider` reads one snapshot in
+extension logging; `QtBridge.registration.json` declares them. `QmlLanguageServerProvider`
+reads one snapshot in
 `CreateServerConnectionAsync`, resolves configured log directories to fixed file names, uses
 the qmlls file path to add `--verbose -l <path>` to the command line when process logging is
 enabled, and passes the same immutable configuration snapshot to
@@ -92,7 +91,7 @@ making high-volume protocol logs an explicit opt-in.
 
 **A settings change restarts qmlls.**
 `IQmlLanguageServerSettingsProvider.Changed` fires when the settings may have changed: on VS
-2026+ from the generated observer, which also fires once on subscription, and on VS 2022 when
+2026+ from a subscription to `qt.bridge.qmlLanguageServer.*`, and on VS 2022 when
 `QmlLanguageServerOptionsPage` is applied. The provider reads a new snapshot and restarts qmlls
 only if it differs from `QmlLanguageServerTransportPipe.Options` of the running session.
 
@@ -199,12 +198,11 @@ Extensibility path by reading `FileMajorPart` from the running `devenv.exe`. Ver
 (VS 2022 and older) take the VSSDK path; version 18 and above (VS 2026+) take the new
 extensibility path:
 
-- **VS 2026+**: `AddSettingsObservers()` is called to register the source-generated observer,
-  and `ExtensibilityQmlLanguageServerSettingsProvider` is bound to
-  `IQmlLanguageServerSettingsProvider`. This provider wraps the generated
-  `QmlLanguageServerCategoryObserver`.
-- **VS 2022 and older**: `AddSettingsObservers()` is not called.
-  `VsSdkQmlLanguageServerSettingsProvider` is bound to `IQmlLanguageServerSettingsProvider`.
+- **VS 2026+**: `UnifiedQmlLanguageServerSettingsProvider` is bound to
+  `IQmlLanguageServerSettingsProvider`. It reads the settings through the Visual Studio
+  settings manager.
+- **VS 2022 and older**: `VsSdkQmlLanguageServerSettingsProvider` is bound to
+  `IQmlLanguageServerSettingsProvider`.
   This provider reads settings from `ExtensionPackage.QmlLanguageServerPage` (the `DialogPage`
   hosted by the companion `AsyncPackage`).
 
@@ -292,10 +290,11 @@ to this provider.
 
 This folder groups all settings-related types for the QML language server.
 
-**`QmlLanguageServerContributions`** defines the Visual Studio settings category
-"QML Language Server". `semanticTokenDeltasEnabled` (default off) keeps the semantic token
-delta support and the token modifiers of qmlls; otherwise `SemanticTokenCapabilitiesFilter`
-removes them. The other settings control optional file logging:
+`QtBridge.registration.json` defines the Visual Studio settings category
+`qt.bridge.qmlLanguageServer` ("QML Language Server"). `semanticTokenDeltasEnabled` (default
+off) keeps the semantic token delta support and the token modifiers of qmlls; otherwise
+`SemanticTokenCapabilitiesFilter` removes them. The other settings control optional file
+logging:
 
 - `qmllsLogEnabled` and `qmllsLogDirectory` control the qmlls process log written by qmlls
   itself when the provider launches the process with `--verbose -l <path>`. The extension
@@ -308,26 +307,18 @@ The two logs are independent. A log whose directory is empty or cannot be create
 the provider writes a warning to the output pane at server launch and keeps all other
 settings.
 
-The directory settings use `Setting.FormattedString` with `SettingStringFormat.DirectoryPath`,
-which is the correct API per the extensibility documentation. However, the SDK source generator
-emits `"format": "directoryPath"` for this type, whereas the VS settings renderer requires
-`"format": "path"` and `"pathKind": "folder"` (the schema used by built-in extensions such as
-CMake and Copilot). `build/PatchSettingsRegistration.targets` defines an inline MSBuild C# task
-(`PatchSettingsRegistrationJson`) that replaces the generator-emitted `"format"` value and adds
-`"pathKind"` after each build. The specific setting IDs and replacement values are declared as
-`SettingsRegistrationPatch` items in the project file with `<Replace>true</Replace>`, keeping
-the patch data on the calling side and the task itself generic.
-
-The category sets `GenerateObserverClass = true`, so the VS Extensibility SDK generates
-`QmlLanguageServerCategoryObserver`.
+The directory settings use `"format": "path"` with `"pathKind": "folder"`, which gives
+them a folder picker. The file is written by hand: the source generator of the VS
+Extensibility SDK 17.14 emits `"format": "directoryPath"` instead, which the settings
+page does not understand.
 
 **`IQmlLanguageServerSettingsProvider`** is the interface through which
 `QmlLanguageServerProvider` reads a `QmlLanguageServerOptions` snapshot. The interface
 decouples the provider from the VS-version-specific settings mechanism. Two implementations
 exist:
 
-- **`ExtensibilityQmlLanguageServerSettingsProvider`** (VS 2026+) — wraps the source-generated
-  `QmlLanguageServerCategoryObserver` and reads current values directly from its properties.
+- **`UnifiedQmlLanguageServerSettingsProvider`** (VS 2026+) — reads the values through
+  `ISettingsManager` and subscribes to their changes.
 - **`VsSdkQmlLanguageServerSettingsProvider`** (VS 2022) — reads settings from
   `ExtensionPackage.QmlLanguageServerPage`, force-loading the `AsyncPackage` via
   `IVsShell.LoadPackage` if it has not yet been initialized by VS.

@@ -28,8 +28,6 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
 
         protected override void InitializeServices(IServiceCollection serviceCollection)
         {
-            if (VisualStudioVersion.SupportsVisualStudioExtensibility())
-                serviceCollection.AddSettingsObservers();
             base.InitializeServices(serviceCollection);
 
             serviceCollection.AddSingleton(sp => BridgeLog.Create(
@@ -64,9 +62,9 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
             serviceCollection.AddSingleton<IProjectContextService, DteProjectContextService>();
 
             if (VisualStudioVersion.SupportsVisualStudioExtensibility()) {
-                // VS 2026+: use the source-generated settings observer.
+                // VS 2026+: the settings declared in QtBridge.registration.json.
                 serviceCollection.AddSingleton<IQmlLanguageServerSettingsProvider,
-                    ExtensibilityQmlLanguageServerSettingsProvider>();
+                    UnifiedQmlLanguageServerSettingsProvider>();
             } else {
                 // VS 2022: the new extensibility settings UI is not supported; use DialogPage.
                 serviceCollection.AddSingleton<IQmlLanguageServerSettingsProvider,

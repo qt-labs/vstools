@@ -1,6 +1,40 @@
 {
   "$schema": "registration.schema.json",
   "properties": {
+    "qt.bridge.qmlLanguageServer.qmllsLogEnabled": {
+      "type": "boolean",
+      "title": "Enable QML Language Server verbose log",
+      "default": false,
+      "description": "Passes --verbose -l <path> to QML Language Server on startup so its internal diagnostics are written to qtbridge-qmlls.log in the configured directory."
+    },
+    "qt.bridge.qmlLanguageServer.qmllsLogDirectory": {
+      "type": "string",
+      "title": "QML Language Server log directory",
+      "default": "",
+      "format": "path",
+      "pathKind": "folder",
+      "description": "Directory where qtbridge-qmlls.log is written. Without a usable directory the log stays off. Has no effect when the QML Language Server log is disabled."
+    },
+    "qt.bridge.qmlLanguageServer.lspLogEnabled": {
+      "type": "boolean",
+      "title": "Enable LSP traffic log",
+      "default": false,
+      "description": "Writes every LSP message exchanged between Visual Studio and QML Language Server to qtbridge-lsp.log in the configured directory."
+    },
+    "qt.bridge.qmlLanguageServer.lspLogDirectory": {
+      "type": "string",
+      "title": "LSP log directory",
+      "default": "",
+      "format": "path",
+      "pathKind": "folder",
+      "description": "Directory where qtbridge-lsp.log is written. Without a usable directory the log stays off. Has no effect when the LSP log is disabled."
+    },
+    "qt.bridge.qmlLanguageServer.semanticTokenDeltasEnabled": {
+      "type": "boolean",
+      "title": "Use semantic token deltas",
+      "default": false,
+      "description": "Lets Visual Studio request only the changed semantic tokens and passes the token modifiers of the QML Language Server through. This sends less data for large files, but Visual Studio can lose the QML highlighting while typing until the document is reopened."
+    },
     "qt.bridge.notifications.externalRegion": {
       "type": "external",
       "title": "Notifications",
@@ -78,6 +112,10 @@
     },
     "qt.bridge": {
       "title": "Qt Bridge for C#"
+    },
+    "qt.bridge.qmlLanguageServer": {
+      "title": "QML Language Server",
+      "description": "Controls the QML Language Server and its logs. A change restarts a running QML Language Server."
     },
     "qt.bridge.notifications": {
       "title": "Notifications"
