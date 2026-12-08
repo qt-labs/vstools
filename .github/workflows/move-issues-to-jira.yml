@@ -151,13 +151,11 @@ jobs:
               printf 'Ignoring unknown affects version: %s\n' "$affects_version" >&2
               affects_version=
             fi
-            # Override the project's default assignee so the exported issue remains unassigned.
             payload=$(jq -n --arg summary "$TITLE" --arg description "$description" \
               --arg affects_version "$affects_version" --arg jira_label "$jira_label" \
               --arg project "$project" --arg component "$component" \
               '{fields: ({project: {key: $project}, issuetype: {name: "Bug"},
                           components: [{name: $component}],
-                          assignee: null,
                           labels: [$jira_label],
                           summary: $summary, description: $description}
                          + (if $affects_version == "" then {}
