@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
 using Microsoft.VisualStudio.Imaging;
+using Microsoft.VisualStudio.Imaging.Interop;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Shell.Interop;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Diagnostics;
@@ -34,8 +35,10 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Notifications
             CancellationToken ct)
         {
             log.Info($"Notification[{key}]: {message}");
-            if (TryMarkNotified(key))
-                await ShowInfoBarSafeAsync(key, message, isError: false, actions, ct);
+            if (TryMarkNotified(key)) {
+                await ShowInfoBarSafeAsync(key, message, KnownMonikers.StatusInformation, actions,
+                    ct);
+            }
         }
 
         public async Task ShowWarningAsync(string key, string message, CancellationToken ct) =>
@@ -49,7 +52,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Notifications
         {
             log.Warning($"Notification[{key}]: {message}");
             if (TryMarkNotified(key))
-                await ShowInfoBarSafeAsync(key, message, isError: false, actions, ct);
+                await ShowInfoBarSafeAsync(key, message, KnownMonikers.StatusWarning, actions, ct);
         }
 
         public async Task ShowErrorAsync(string key, string message, CancellationToken ct) =>
@@ -63,7 +66,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Notifications
         {
             log.Error($"Notification[{key}]: {message}");
             if (TryMarkNotified(key))
-                await ShowInfoBarSafeAsync(key, message, isError: true, actions, ct);
+                await ShowInfoBarSafeAsync(key, message, KnownMonikers.StatusError, actions, ct);
         }
 
         public async Task DismissAsync(string key, CancellationToken ct)
@@ -122,7 +125,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Notifications
         private async Task ShowInfoBarSafeAsync(
             string key,
             string message,
-            bool isError,
+            ImageMoniker image,
             IEnumerable<NotificationAction> actions,
             CancellationToken ct)
         {
@@ -140,7 +143,6 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Notifications
                 if (tmp is not IVsInfoBarUIFactory factory)
                     return;
 
-                var image = isError ? KnownMonikers.StatusError : KnownMonikers.StatusWarning;
                 var actionItems = actions.Select(action => new InfoBarButton(action.Text, action));
                 var model = new InfoBarModel(message, actionItems, image, isCloseButtonVisible: true);
 
