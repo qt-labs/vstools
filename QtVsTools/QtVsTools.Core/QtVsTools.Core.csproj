@@ -9,6 +9,7 @@
   <Import Project="$(QtVsToolsDir)\targetframework.props" />
   <!-- The shared logging of the Qt extensions, compiled in as internal types -->
   <Import Project="$(QtVsToolsDir)..\Shared\Logging\Logging.props" />
+  <Import Project="$(QtVsToolsDir)..\Shared\Notifications\Notifications.props" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>

@@ -139,6 +139,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UserData", "UserData", "{6B
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Notifications", "Notifications", "{B45DB836-928E-4B0A-BA65-9289291F030E}"
 	ProjectSection(SolutionItems) = preProject
+		Shared\Notifications\InfoBar.cs = Shared\Notifications\InfoBar.cs
 		Shared\Notifications\InfoBarNotificationService.cs = Shared\Notifications\InfoBarNotificationService.cs
 		Shared\Notifications\NotificationAction.cs = Shared\Notifications\NotificationAction.cs
 		Shared\Notifications\NotificationCommandParameter.cs = Shared\Notifications\NotificationCommandParameter.cs

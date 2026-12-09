@@ -5,13 +5,11 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.Imaging;
 using Microsoft.VisualStudio.Imaging.Interop;
 using Microsoft.VisualStudio.Shell;
-using Microsoft.VisualStudio.Shell.Interop;
 
 namespace Qt.VisualStudio.Shared.Notifications
 {
@@ -35,8 +33,8 @@ namespace Qt.VisualStudio.Shared.Notifications
     }
 
     /// <summary>
-    /// Shows non-modal InfoBars in the main window of Visual Studio, each key at most once per
-    /// session, and logs every notification.
+    /// Shows InfoBars in the main window of Visual Studio from any thread, each key at most
+    /// once per session, and logs every notification.
     /// </summary>
     internal sealed class InfoBarNotificationService : IInfoBarNotificationService
     {
@@ -53,7 +51,7 @@ namespace Qt.VisualStudio.Shared.Notifications
         private sealed class NotificationState
         {
             public bool WasShown { get; set; }
-            public IVsInfoBarUIElement? ActiveInfoBar { get; set; }
+            public InfoBar? ActiveInfoBar { get; set; }
         }
 
         public Task ShowInfoAsync(string key, string message, CancellationToken ct) =>
@@ -93,7 +91,7 @@ namespace Qt.VisualStudio.Shared.Notifications
 
         public async Task DismissAsync(string key, CancellationToken ct)
         {
-            IVsInfoBarUIElement infoBar;
+            InfoBar infoBar;
             lock (notificationsLock) {
                 if (!notifications.TryGetValue(key, out var state) || state.ActiveInfoBar == null)
                     return;
@@ -106,7 +104,7 @@ namespace Qt.VisualStudio.Shared.Notifications
 
         public void DismissAndReset(string key)
         {
-            IVsInfoBarUIElement? infoBar;
+            InfoBar? infoBar;
             lock (notificationsLock) {
                 if (!notifications.TryGetValue(key, out var state))
                     return;
@@ -117,8 +115,7 @@ namespace Qt.VisualStudio.Shared.Notifications
                 _ = CloseAsync(key, infoBar, CancellationToken.None);
         }
 
-        private async Task CloseAsync(string key, IVsInfoBarUIElement infoBar,
-            CancellationToken ct)
+        private async Task CloseAsync(string key, InfoBar infoBar, CancellationToken ct)
         {
             try {
                 await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(ct);
@@ -144,118 +141,39 @@ namespace Qt.VisualStudio.Shared.Notifications
             }
         }
 
-        private async Task ShowInfoBarSafeAsync(string key, string message, ImageMoniker image,
+        private async Task ShowInfoBarSafeAsync(string key, string message, ImageMoniker icon,
             IEnumerable<NotificationAction> actions, CancellationToken ct)
         {
             try {
                 await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(ct);
 
-                if (Package.GetGlobalService(typeof(SVsShell)) is not IVsShell vsShell)
-                    return;
-
-                vsShell.GetProperty((int)__VSSPROPID7.VSSPROPID_MainWindowInfoBarHost,
-                    out var host);
-                if (host is not IVsInfoBarHost infoBarHost)
-                    return;
-
-                if (Package.GetGlobalService(typeof(SVsInfoBarUIFactory))
-                    is not IVsInfoBarUIFactory factory) {
-                    return;
-                }
-
-                var actionItems = actions.Select(action => new InfoBarButton(action.Text, action));
-                var model = new InfoBarModel(message, actionItems, image,
-                    isCloseButtonVisible: true);
-
-                var uiElement = factory.CreateInfoBar(model);
-                if (uiElement == null)
-                    return;
-
-                var events = new InfoBarEvents(log, key, RemoveActiveInfoBar);
-                uiElement.Advise(events, out var cookie);
-                events.Initialize(cookie);
-                bool wanted;
+                var infoBar = new InfoBar(icon, new InfoBarText[] { message }, actions, log);
                 lock (notificationsLock) {
                     // The key was reset since TryMarkNotified; its bar is not wanted.
-                    wanted = notifications.TryGetValue(key, out var state);
-                    if (wanted)
-                        state!.ActiveInfoBar = uiElement;
+                    if (!notifications.TryGetValue(key, out var state))
+                        return;
+                    state.ActiveInfoBar = infoBar;
                 }
-                if (!wanted) {
-                    uiElement.Unadvise(cookie);
-                    return;
-                }
-                infoBarHost.AddInfoBar(uiElement);
+                infoBar.Closed += (_, _) => RemoveActiveInfoBar(key, infoBar);
+                if (!infoBar.Show())
+                    RemoveActiveInfoBar(key, infoBar);
             } catch (OperationCanceledException) {
             } catch (Exception ex) {
                 log.Warning($"Notifications: failed to show InfoBar '{key}': {ex.Message}");
             }
         }
 
-        private void RemoveActiveInfoBar(string key, IVsInfoBarUIElement infoBarUiElement)
+        private void RemoveActiveInfoBar(string key, InfoBar infoBar)
         {
             lock (notificationsLock) {
                 if (!notifications.TryGetValue(key, out var state))
                     return;
-                if (!ReferenceEquals(state.ActiveInfoBar, infoBarUiElement))
+                if (!ReferenceEquals(state.ActiveInfoBar, infoBar))
                     return;
 
                 state.ActiveInfoBar = null;
                 if (!state.WasShown)
                     notifications.Remove(key);
-            }
-        }
-
-        private sealed class InfoBarEvents : IVsInfoBarUIEvents
-        {
-            private readonly IExtensionLog log;
-            private readonly string key;
-            private readonly Action<string, IVsInfoBarUIElement> onClosed;
-            private uint cookie;
-
-            public InfoBarEvents(IExtensionLog log, string key,
-                Action<string, IVsInfoBarUIElement> onClosed)
-            {
-                this.log = log;
-                this.key = key;
-                this.onClosed = onClosed;
-            }
-
-            public void Initialize(uint eventCookie)
-            {
-                cookie = eventCookie;
-            }
-
-            public void OnClosed(IVsInfoBarUIElement infoBarUiElement)
-            {
-                ThreadHelper.ThrowIfNotOnUIThread();
-                onClosed(key, infoBarUiElement);
-                if (cookie == 0)
-                    return;
-                infoBarUiElement.Unadvise(cookie);
-                cookie = 0;
-            }
-
-            public void OnActionItemClicked(IVsInfoBarUIElement infoBarUiElement,
-                IVsInfoBarActionItem actionItem)
-            {
-                ThreadHelper.ThrowIfNotOnUIThread();
-                if (actionItem.ActionContext is not NotificationAction action)
-                    return;
-
-                _ = ExecuteActionAsync(action, infoBarUiElement, CancellationToken.None);
-            }
-
-            private async Task ExecuteActionAsync(NotificationAction action,
-                IVsInfoBarUIElement infoBarUiElement, CancellationToken ct)
-            {
-                try {
-                    await action.ExecuteAsync(ct);
-                    await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(ct);
-                    infoBarUiElement.Close();
-                } catch (Exception ex) {
-                    log.Warning($"Notifications: action '{action.Text}' failed: {ex.Message}");
-                }
             }
         }
     }

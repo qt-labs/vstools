@@ -14,7 +14,7 @@ namespace QtVsTools.Core
     public static partial class Messages
     {
         /// <summary> The log file of Qt VS Tools; the output pane stays with Messages. </summary>
-        private static readonly ExtensionLog FileLog = new(new LogFile("qtvstools"));
+        internal static readonly ExtensionLog FileLog = new(new LogFile("qtvstools"));
 
         /// <summary>
         /// Applies the log verbosity option; the log of Qt VS Tools reads it on every entry.
