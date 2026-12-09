@@ -26,7 +26,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Commands
         public override async Task ExecuteCommandAsync(IClientContext context, CancellationToken ct)
         {
             var providerClsidType = Type.GetTypeFromCLSID(
-                new Guid(VsUserNotificationProvider.ProviderGuidString));
+                new Guid(BridgeNotificationProvider.ProviderGuidString));
             if (providerClsidType != null)
                 ServiceProvider.GlobalProvider.GetService(providerClsidType);
 
@@ -43,11 +43,11 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Commands
                 "Qt Bridge for C#",
                 "This notification validates VS Notifications toolwindow integration.",
                 new ToolWindowNotificationHandlers(
-                    OnClick: clickCt => toastNotifications.ShowAsync(
+                    onClick: clickCt => toastNotifications.ShowAsync(
                         "Qt Bridge for C#",
                         "The Qt Bridge toolwindow action was clicked.",
                         clickCt),
-                    OnDismiss: dismissCt => toastNotifications.ShowAsync(
+                    onDismiss: dismissCt => toastNotifications.ShowAsync(
                         "Qt Bridge for C#",
                         "The Qt Bridge toolwindow notification was dismissed.",
                         dismissCt)

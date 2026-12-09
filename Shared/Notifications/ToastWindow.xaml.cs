@@ -1,7 +1,12 @@
 // Copyright (C) 2026 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
+#nullable enable
+
+using System;
 using System.Runtime.InteropServices;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
@@ -11,16 +16,18 @@ using System.Windows.Threading;
 using Microsoft.VisualStudio;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Shell.Interop;
-using Qt.Bridge.CSharp.VisualStudio.Extension.Diagnostics;
 
-namespace Qt.Bridge.CSharp.VisualStudio.Extension.Notifications
+namespace Qt.VisualStudio.Shared.Notifications
 {
     internal sealed partial class ToastWindow
     {
         private const double RightMargin = 28;
         private const double BottomMargin = 44;
-        private static readonly Duration AnimationDuration = new(TimeSpan.FromMilliseconds(250));
-        private static readonly Duration FadeInDuration = new(TimeSpan.FromMilliseconds(200));
+        private static readonly TimeSpan MainWindowWaitTimeout = TimeSpan.FromSeconds(2);
+        private static readonly Duration AnimationDuration =
+            new Duration(TimeSpan.FromMilliseconds(250));
+        private static readonly Duration FadeInDuration =
+            new Duration(TimeSpan.FromMilliseconds(200));
 
         private readonly DispatcherTimer dismissTimer;
         private readonly IExtensionLog extensionLog;
@@ -81,12 +88,16 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Notifications
             Func<ToastCloseReason, CancellationToken, Task>? onClosed,
             TimeSpan displayDuration,
             IExtensionLog log,
-            CancellationToken ct)
+            CancellationToken ct,
+            bool waitForMainWindow)
         {
             await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(ct);
 
+            if (!waitForMainWindow && !IsMainWindowReady())
+                return false;
+
             var owner = GetVisibleVsMainWindow();
-            if (owner == null) {
+            if (owner == null && waitForMainWindow) {
                 await WaitForMainWindowVisibleAsync(ct);
                 await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(ct);
                 owner = GetVisibleVsMainWindow();
@@ -237,19 +248,26 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Notifications
 
             try {
                 ErrorHandler.ThrowOnFailure(vsShell.AdviseShellPropertyChanges(sink, out cookie));
-                using (ct.Register(() => wait.TrySetCanceled(ct)))
-                    await wait.Task;
+                await Task.WhenAny(wait.Task, Task.Delay(MainWindowWaitTimeout, ct));
+                ct.ThrowIfCancellationRequested();
             } finally {
                 if (cookie != 0)
                     vsShell.UnadviseShellPropertyChanges(cookie);
             }
         }
 
+        internal static bool IsMainWindowReady()
+        {
+            ThreadHelper.ThrowIfNotOnUIThread();
+            return Package.GetGlobalService(typeof(SVsShell)) is IVsShell shell
+                && IsShellReady(shell);
+        }
+
         private static bool IsShellReady(IVsShell vsShell)
         {
             ThreadHelper.ThrowIfNotOnUIThread();
 
-            return HasReadyMainWindow() && !IsShellModal(vsShell);
+            return !IsShellModal(vsShell) && HasReadyMainWindow();
         }
 
         private static bool HasReadyMainWindow()
@@ -397,10 +415,16 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Notifications
             => BeginCloseAnimation();
 
         [StructLayout(LayoutKind.Sequential)]
-        private struct NativePoint(int x, int y)
+        private struct NativePoint
         {
-            public int X = x;
-            public int Y = y;
+            public int X;
+            public int Y;
+
+            public NativePoint(int x, int y)
+            {
+                X = x;
+                Y = y;
+            }
         }
 
         private static class NativeMethods
@@ -420,11 +444,18 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Notifications
             public static extern int GetDpiForMonitor(IntPtr mon, int type, out uint x, out uint y);
         }
 
-        private sealed class MainWindowVisibilityEvents(
-            IVsShell vsShell,
-            TaskCompletionSource<object?> wait)
-            : IVsShellPropertyEvents
+        private sealed class MainWindowVisibilityEvents : IVsShellPropertyEvents
         {
+            private readonly IVsShell vsShell;
+            private readonly TaskCompletionSource<object?> wait;
+
+            public MainWindowVisibilityEvents(IVsShell vsShell,
+                TaskCompletionSource<object?> wait)
+            {
+                this.vsShell = vsShell;
+                this.wait = wait;
+            }
+
             public int OnShellPropertyChange(int propid, object var)
             {
                 ThreadHelper.ThrowIfNotOnUIThread();

@@ -3,7 +3,6 @@
 
 using Microsoft.VisualStudio.Shell;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Diagnostics;
-using Qt.Bridge.CSharp.VisualStudio.Extension.Notifications;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Settings;
 
 namespace Qt.Bridge.CSharp.VisualStudio.Extension.WhatsNew
@@ -12,6 +11,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.WhatsNew
     {
         private const string OpenWhatsNewActionId = "qtbridge.whatsNew.open";
         private const string DismissWhatsNewActionId = "qtbridge.whatsNew.dismiss";
+        private static readonly TimeSpan MainWindowCheckInterval = TimeSpan.FromMilliseconds(250);
 
         private readonly SettingsStore settingsStore;
         private readonly IToastNotificationService toastNotifications;
@@ -66,28 +66,57 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.WhatsNew
             if (string.Equals(lastSeenVersion, currentVersion, StringComparison.OrdinalIgnoreCase))
                 return;
 
-            settingsStore.LastSeenVersion = currentVersion;
-
             if (string.IsNullOrWhiteSpace(lastSeenVersion)) {
-                log.Info($"Qt Bridge What's New page first shown for version {currentVersion}.");
-                await Commands.WhatsNew.OpenWhatsNewPageAsync(ct);
+                await OpenFirstRunPageAsync(ct);
                 return;
             }
 
-            log.Info($"Qt Bridge update notification shown for version {currentVersion}.");
+            if (!ToastWindow.IsMainWindowReady()) {
+                log.Verbose("Qt Bridge What's New notification skipped during Visual Studio startup.");
+                return;
+            }
+
+            settingsStore.LastSeenVersion = currentVersion;
+            const string title = "Qt Bridge for C# was updated";
             await toastNotifications.ShowAsync(
-                "Qt Bridge for C# was updated",
+                title,
                 $"Version {currentVersion} is installed.",
                 ct,
                 primary: openWhatsNewReminderAction,
                 secondary: dismissWhatsNewReminderAction,
-                onClosed: OnUpdateToastClosedAsync);
+                onClosed: (reason, closedCt) => OnToastClosedAsync(title, reason, closedCt),
+                waitForMainWindow: false);
+        }
+
+        private async Task OpenFirstRunPageAsync(CancellationToken ct)
+        {
+            await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(ct);
+            while (!ToastWindow.IsMainWindowReady()) {
+                await Task.Delay(MainWindowCheckInterval, ct);
+                await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(ct);
+            }
+
+            ct.ThrowIfCancellationRequested();
+            // The user may have opened What's New from the menu while the main window was loading.
+            if (!string.IsNullOrWhiteSpace(settingsStore.LastSeenVersion))
+                return;
+
+            if (string.Equals(settingsStore.LastOpenedVersion, currentVersion,
+                StringComparison.OrdinalIgnoreCase)) {
+                settingsStore.LastSeenVersion = currentVersion;
+                return;
+            }
+
+            log.Info($"Opening Qt Bridge What's New after first installation of {currentVersion}.");
+            await Commands.WhatsNew.OpenWhatsNewPageAsync(ct);
         }
 
         public async Task AcknowledgeCurrentVersionAsync(CancellationToken ct)
         {
             var version = currentVersion ?? ExtensionVersionInfo.GetInstalledVersion();
             settingsStore.LastOpenedVersion = version;
+            if (string.IsNullOrWhiteSpace(settingsStore.LastSeenVersion))
+                settingsStore.LastSeenVersion = version;
 
             Guid? notificationId;
             lock (syncLock) {
@@ -99,17 +128,17 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.WhatsNew
                 await toolWindowNotifications.DismissAsync(id, ct);
         }
 
-        private Task OnUpdateToastClosedAsync(ToastCloseReason reason, CancellationToken ct)
+        private Task OnToastClosedAsync(string title, ToastCloseReason reason, CancellationToken ct)
         {
             return reason switch
             {
-                ToastCloseReason.TimedOut => ShowToolWindowReminderAsync(ct),
+                ToastCloseReason.TimedOut => ShowToolWindowReminderAsync(title, ct),
                 ToastCloseReason.Dismissed => LogToastDismissedAsync(),
                 _ => Task.CompletedTask
             };
         }
 
-        private async Task ShowToolWindowReminderAsync(CancellationToken ct)
+        private async Task ShowToolWindowReminderAsync(string title, CancellationToken ct)
         {
             if (toolWindowNotifications == null || string.IsNullOrWhiteSpace(currentVersion)) {
                 log.Verbose("Qt Bridge what's new reminder skipped because the tool window "
@@ -125,7 +154,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.WhatsNew
             log.Info("Qt Bridge What's New reminder promoted to the Notifications tool "
                 + $"window for version {currentVersion}.");
             var notificationId = await toolWindowNotifications.ShowAsync(
-                "Qt Bridge for C# was updated",
+                title,
                 $"Version {currentVersion} is installed. Learn what changed.",
                 whatsNewReminderActions,
                 ct);

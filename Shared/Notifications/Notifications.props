@@ -1,0 +1,18 @@
+<!--
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
+-->
+<Project>
+  <!--
+    Compiles the notifications into the importing project, as internal types of its own
+    assembly, like Logging.props. They need the Visual Studio SDK and WPF, so only Windows
+    builds get them. The files are hidden in the projects; VsTools.sln lists them below Shared.
+  -->
+  <ItemGroup Condition="'$(OS)' == 'Windows_NT'">
+    <Compile Include="$(MSBuildThisFileDirectory)*.cs" Visible="false" />
+    <Page Include="$(MSBuildThisFileDirectory)ToastWindow.xaml" Visible="false">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+</Project>

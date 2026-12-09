@@ -6,6 +6,7 @@
   <Import Project="version.props" />
   <Import Project="..\..\..\Shared\Version\Version.targets" />
   <Import Project="..\..\..\Shared\Logging\Logging.props" />
+  <Import Project="..\..\..\Shared\Notifications\Notifications.props" />
 
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
@@ -81,6 +82,7 @@
 
   <ItemGroup>
     <Using Include="Qt.VisualStudio.Shared" />
+    <Using Include="Qt.VisualStudio.Shared.Notifications" />
   </ItemGroup>
 
   <ItemGroup>

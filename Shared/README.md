@@ -21,6 +21,11 @@ own.
 - `UserData/UserData.props`: the per-user data directory of the extensions
   (`QtUserDataPaths`), `%LOCALAPPDATA%\QtProject\VisualStudio`, with the logs and a directory
   per extension; `Logging.props` imports it.
+- `Notifications/Notifications.props`: InfoBars in the main window, toasts, and entries in the
+  Visual Studio Notifications tool window; Windows builds only. For the tool window an
+  extension needs a `NotificationIdentity` of its own (provider service GUID, command set) and
+  a `ToolWindowNotificationHost`. The tool window has no public API, so this part uses
+  internal Visual Studio types by reflection.
 
 ## Tests
 

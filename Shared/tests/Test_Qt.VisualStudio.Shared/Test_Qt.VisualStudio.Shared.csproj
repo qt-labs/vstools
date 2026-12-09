@@ -31,4 +31,9 @@
 
   <Import Project="..\..\Logging\Logging.props" />
 
+  <!-- The notifications need the Visual Studio SDK, except the command parameter. -->
+  <ItemGroup>
+    <Compile Include="..\..\Notifications\NotificationCommandParameter.cs" Visible="false" />
+  </ItemGroup>
+
 </Project>

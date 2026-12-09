@@ -19,7 +19,7 @@ here through the DI container.
 ExtensionEntrypoint (DI root)
   │
   |- IExtensionLog (Shared/Logging)     <- BridgeLog: TraceSource, log file, output pane
-  |- Notifications/IInfoBarNotificationService <- rate-limited VS InfoBar messages
+  |- IInfoBarNotificationService (Shared/Notifications) <- rate-limited VS InfoBar messages
   |- Settings/QmlLanguageServer/IQmlLanguageServerSettingsProvider <- version-adaptive access
   │    |- UnifiedQmlLanguageServerSettingsProvider (VS 2026+: QtBridge.registration.json)
   │    |- VsSdkQmlLanguageServerSettingsProvider (VS 2022: QmlLanguageServerOptionsPage)
@@ -250,7 +250,8 @@ Exception details are appended to the message string in both outputs when presen
 
 ### `IInfoBarNotificationService` / `InfoBarNotificationService`
 
-A rate-limited InfoBar notification service. `ShowInfoAsync`, `ShowWarningAsync` and
+A rate-limited InfoBar notification service in `Shared/Notifications`, with the toast and
+the Notifications tool window services. `ShowInfoAsync`, `ShowWarningAsync` and
 `ShowErrorAsync` each accept a string `key` and a message. `InfoBarNotificationService` maintains
 a `HashSet<string>` of previously shown keys; if the same key is presented a second time,
 the InfoBar is not shown again for the lifetime of the extension session. This prevents the

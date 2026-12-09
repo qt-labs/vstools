@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
 
 using System.Runtime.InteropServices;
+using System.Windows.Threading;
 using Microsoft.VisualStudio;
-using Microsoft.VisualStudio.OLE.Interop;
 using Microsoft.VisualStudio.PlatformUI;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Shell.Interop;
@@ -31,13 +31,12 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
         IsInUnifiedSettings = true)]
     [ProvideService(typeof(IQmlBuildNotificationSettingsService), IsCacheable = true)]
     [ProvideService(typeof(IBridgeLogSettingsService), IsCacheable = true)]
-    [ProvideService(typeof(VsUserNotificationProvider), IsCacheable = true)]
+    [ProvideService(typeof(BridgeNotificationProvider), IsCacheable = true)]
     [ProvideSettingsManifest(PackageRelativeManifestFile = "QtBridge.registration.json")]
     [ProvideAutoLoad(VSConstants.UICONTEXT.ShellInitialized_string,
         PackageAutoLoadFlags.BackgroundLoad)]
     [PackageRegistration(UseManagedResourcesOnly = true, AllowsBackgroundLoading = true)]
     public sealed class ExtensionPackage : AsyncPackage
-        , IOleCommandTarget
     {
         internal const string PackageGuidString = "D4E5F6A7-B8C9-4D2E-8F1A-3B5C7D9E1F2A";
 
@@ -45,10 +44,9 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
 
         public static ExtensionPackage? Instance { get; private set; }
 
-        private VsUserNotificationProvider? userNotificationProvider;
-        private ToolWindowNotificationService? toolWindowNotificationSvc;
-        private uint toolWindowNotificationCommandTargetCookie;
-        internal IToolWindowNotificationService? ToolWindowNotifications => toolWindowNotificationSvc;
+        private ToolWindowNotificationHost? toolWindowNotificationHost;
+        internal IToolWindowNotificationService? ToolWindowNotifications =>
+            toolWindowNotificationHost?.Notifications;
         internal WhatsNewLifecycleService? WhatsNewLifecycle { get; private set; }
 
         protected override async Task InitializeAsync(
@@ -56,11 +54,13 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
             IProgress<ServiceProgressData> progress)
         {
             Instance = this;
+            toolWindowNotificationHost = new ToolWindowNotificationHost(this,
+                BridgeNotificationProvider.Identity, BridgeLog.Create());
             AddService(typeof(IQmlBuildNotificationSettingsService),
                 CreateQmlBuildNotificationExternalSettingsServiceAsync,
                 promote: true);
-            AddService(typeof(VsUserNotificationProvider),
-                CreateVsUserNotificationProviderAsync,
+            AddService(typeof(BridgeNotificationProvider),
+                (_, _, _) => Task.FromResult(toolWindowNotificationHost.CreateProviderService()),
                 promote: true);
             AddService(typeof(IBridgeLogSettingsService),
                 (_, _, _) => Task.FromResult<object?>(new BridgeLogSettingsService(this)),
@@ -72,8 +72,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
             QmlLanguageServerPage = (QmlLanguageServerOptionsPage)GetDialogPage(
                 typeof(QmlLanguageServerOptionsPage));
             VSColorTheme.ThemeChanged += OnVsThemeChanged;
-            await InitializeToolWindowNotificationCommandsAsync(cancellationToken);
-            await InitializeWhatsNewLifecycleAsync(cancellationToken);
+            QueueStartupNotifications(toolWindowNotificationHost);
         }
 
         protected override void Dispose(bool disposing)
@@ -89,8 +88,34 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
         private async Task DisposeAsync()
         {
             await JoinableTaskFactory.SwitchToMainThreadAsync();
-            UnregisterToolWindowNotificationCommandTarget();
+            toolWindowNotificationHost?.Dispose();
             VSColorTheme.ThemeChanged -= OnVsThemeChanged;
+        }
+
+        private void QueueStartupNotifications(ToolWindowNotificationHost host)
+        {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
+            // The package load must complete independently of notification UI and shell services.
+#pragma warning disable VSTHRD001 // Post after package initialization instead of switching inline.
+            _ = Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,
+                new Action(() =>
+                {
+                    if (DisposalToken.IsCancellationRequested)
+                        return;
+
+                    _ = JoinableTaskFactory.RunAsync(async () =>
+                    {
+                        try {
+                            await host.RegisterCommandTargetAsync(DisposalToken);
+                            await InitializeWhatsNewLifecycleAsync(DisposalToken);
+                        } catch (OperationCanceledException) when (DisposalToken.IsCancellationRequested) {
+                        } catch (Exception ex) {
+                            BridgeLog.Create().Error("Could not initialize startup notifications.", ex);
+                        }
+                    });
+                }));
+#pragma warning restore VSTHRD001
         }
 
         private async Task InitializeWhatsNewLifecycleAsync(CancellationToken cancellationToken)
@@ -99,7 +124,6 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
             var toastNotifications = new ToastNotificationService(
                 new InfoBarNotificationService(log),
                 log);
-            EnsureToolWindowNotifications(log);
             WhatsNewLifecycle = new WhatsNewLifecycleService(
                 new SettingsStore(this),
                 toastNotifications,
@@ -116,134 +140,6 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
         {
             var settings = new QmlBuildNotificationSettings(BridgeLog.Create());
             return Task.FromResult<object?>(new QmlBuildNotificationSettingsService(this, settings));
-        }
-
-        private Task<object?> CreateVsUserNotificationProviderAsync(
-            IAsyncServiceContainer container,
-            CancellationToken cancellationToken,
-            Type serviceType)
-        {
-            var log = BridgeLog.Create();
-            EnsureToolWindowNotifications(log);
-
-            try {
-                return Task.FromResult<object?>(
-                    VsUserNotificationProviderAdapterFactory.Create(userNotificationProvider!, log));
-            } catch (Exception ex) {
-                log.Error("Qt Bridge: failed to create Visual Studio user notification provider "
-                    + "adapter.", ex);
-                return Task.FromResult<object?>(null);
-            }
-        }
-
-        private void EnsureToolWindowNotifications(IExtensionLog log)
-        {
-            if (toolWindowNotificationSvc != null) {
-                userNotificationProvider ??= new VsUserNotificationProvider(toolWindowNotificationSvc);
-                return;
-            }
-
-            toolWindowNotificationSvc = new ToolWindowNotificationService(this, log);
-            userNotificationProvider = new VsUserNotificationProvider(toolWindowNotificationSvc);
-        }
-
-        private async Task InitializeToolWindowNotificationCommandsAsync(CancellationToken ct)
-        {
-            await JoinableTaskFactory.SwitchToMainThreadAsync(ct);
-
-            var log = BridgeLog.Create();
-            if (await GetServiceAsync(typeof(SVsRegisterPriorityCommandTarget))
-                is not IVsRegisterPriorityCommandTarget commandTargetRegistry) {
-                log.Warning("Qt Bridge: Visual Studio priority command target registry was not "
-                    + "available for tool window notification actions.");
-                return;
-            }
-
-            ErrorHandler.ThrowOnFailure(commandTargetRegistry.RegisterPriorityCommandTarget(
-                0,
-                this,
-                out toolWindowNotificationCommandTargetCookie));
-            log.Verbose("Qt Bridge tool window notification action command registered: "
-                + $"{ToolWindowNotificationCommands.CommandSet:D}:"
-                + $"{ToolWindowNotificationCommands.InvokeActionCommandId}.");
-        }
-
-        private void UnregisterToolWindowNotificationCommandTarget()
-        {
-            ThreadHelper.ThrowIfNotOnUIThread();
-
-            if (toolWindowNotificationCommandTargetCookie == 0)
-                return;
-
-            var log = BridgeLog.Create();
-            if (GetService(typeof(SVsRegisterPriorityCommandTarget))
-                is IVsRegisterPriorityCommandTarget commandTargetRegistry) {
-                ErrorHandler.ThrowOnFailure(commandTargetRegistry.UnregisterPriorityCommandTarget(
-                    toolWindowNotificationCommandTargetCookie));
-            } else {
-                log.Warning("Qt Bridge: Visual Studio priority command target registry was not "
-                    + "available while unregistering tool window notification actions.");
-            }
-            toolWindowNotificationCommandTargetCookie = 0;
-        }
-
-        int IOleCommandTarget.QueryStatus(
-            ref Guid pguidCmdGroup,
-            uint cCmds,
-            OLECMD[] prgCmds,
-            IntPtr pCmdText)
-        {
-            if (!IsToolWindowNotificationCommand(pguidCmdGroup, prgCmds, cCmds))
-                return (int)Microsoft.VisualStudio.OLE.Interop.Constants.OLECMDERR_E_UNKNOWNGROUP;
-
-            prgCmds[0].cmdf = (uint)(OLECMDF.OLECMDF_SUPPORTED | OLECMDF.OLECMDF_ENABLED);
-            return VSConstants.S_OK;
-        }
-
-        int IOleCommandTarget.Exec(
-            ref Guid pguidCmdGroup,
-            uint nCmdId,
-            uint nCmdexecopt,
-            IntPtr pvaIn,
-            IntPtr pvaOut)
-        {
-            if (pguidCmdGroup != ToolWindowNotificationCommands.CommandSet
-                || nCmdId != ToolWindowNotificationCommands.InvokeActionCommandId) {
-                return (int)Microsoft.VisualStudio.OLE.Interop.Constants.OLECMDERR_E_NOTSUPPORTED;
-            }
-
-            var commandParameter = pvaIn == IntPtr.Zero
-                ? null
-                : Marshal.GetObjectForNativeVariant(pvaIn)?.ToString();
-            ExecuteToolWindowNotificationCommand(commandParameter);
-            return VSConstants.S_OK;
-        }
-
-        private static bool IsToolWindowNotificationCommand(
-            Guid commandGroup,
-            IList<OLECMD> commands,
-            uint commandCount)
-        {
-            return commandGroup == ToolWindowNotificationCommands.CommandSet
-                && commandCount > 0
-                && commands.Count > 0
-                && commands[0].cmdID == ToolWindowNotificationCommands.InvokeActionCommandId;
-        }
-
-        private void ExecuteToolWindowNotificationCommand(string? commandParameter)
-        {
-            var log = BridgeLog.Create();
-            log.Info("Qt Bridge tool window notification action command invoked"
-                + (commandParameter == null ? " without a parameter." : "."));
-            _ = JoinableTaskFactory.RunAsync(async delegate
-            {
-                if (toolWindowNotificationSvc == null)
-                    return;
-
-                await toolWindowNotificationSvc.ExecuteCommandActionAsync(
-                    commandParameter,
-                    DisposalToken);
-            });
         }
 
         private void OnVsThemeChanged(ThemeChangedEventArgs e)
