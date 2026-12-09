@@ -254,6 +254,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.QmlLanguageServer
 
             Exception? fault = null;
             var msgBuffer = new LspByteBuffer();
+            var documentSync = new DocumentSyncFilter();
             try {
                 var reader = vsWritePipe.Reader;
                 var dest = process.StandardInput.BaseStream;
@@ -284,6 +285,12 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.QmlLanguageServer
 
                     while (msgBuffer.TryExtractMessage(out var message)) {
                         var method = LspByteBuffer.TryExtractMethod(message);
+                        if (documentSync.TryHoldBack(method, message, out var uri)) {
+                            TraceLspTraffic("VS -> QML LS (held back)", message, method);
+                            log.Verbose($"QML Language Server transport: held back {method} "
+                                + $"for {uri}, the document is still open.");
+                            continue;
+                        }
                         TraceLspTraffic("VS -> QML LS", message, method);
 
                         await dest.WriteAsync(message, 0, message.Length, ct);

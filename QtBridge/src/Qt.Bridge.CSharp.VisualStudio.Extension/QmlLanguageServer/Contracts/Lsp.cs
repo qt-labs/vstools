@@ -12,6 +12,33 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.QmlLanguageServer.Contracts
         public string? Method { get; set; }
     }
 
+    /// <summary>
+    /// The document part of <c>textDocument/didOpen</c>, <c>didChange</c> and <c>didClose</c>.
+    /// </summary>
+    [DataContract]
+    internal sealed class TextDocumentNotificationDto
+    {
+        [DataMember(Name = "params")]
+        public TextDocumentParamsDto? Params { get; set; }
+    }
+
+    [DataContract]
+    internal sealed class TextDocumentParamsDto
+    {
+        [DataMember(Name = "textDocument")]
+        public TextDocumentDto? TextDocument { get; set; }
+    }
+
+    [DataContract]
+    internal sealed class TextDocumentDto
+    {
+        [DataMember(Name = "uri")]
+        public string? Uri { get; set; }
+
+        [DataMember(Name = "version")]
+        public int? Version { get; set; }
+    }
+
     [DataContract]
     internal sealed class WorkspaceFoldersNotificationDto
     {
