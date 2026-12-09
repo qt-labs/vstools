@@ -8,6 +8,7 @@ using EnvDTE;
 using EnvDTE80;
 using Microsoft.VisualStudio;
 using Microsoft.VisualStudio.Shell;
+using Microsoft.VisualStudio.Threading;
 using Microsoft.VisualStudio.VCProjectEngine;
 
 using Tasks = System.Threading.Tasks;
@@ -117,8 +118,11 @@ namespace QtVsTools
         {
             if (QtVersionManager.GetVersions().Length == 0)
                 Notifications.NoQtVersion.Show();
-            if (QtOptionsPage.NotifyInstalled && TestVersionInstalled())
-                Notifications.NotifyInstall.Show();
+            if (QtOptionsPage.NotifyInstalled && TestVersionInstalled()) {
+                QtVsToolsPackage.Instance.JoinableTaskFactory.RunAsync(() =>
+                    Notifications.ShowInstalledAsync(QtVsToolsPackage.Instance.DisposalToken))
+                    .Task.Forget();
+            }
             if (QtOptionsPage.NotifySearchDevRelease)
                 Notifications.NotifySearchDevRelease.Show();
             if (QtOptionsPage.AutoActivatePane)

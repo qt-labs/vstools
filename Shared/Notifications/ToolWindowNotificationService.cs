@@ -31,9 +31,12 @@ namespace Qt.VisualStudio.Shared.Notifications
         /// Shows a durable notification in the Visual Studio Notifications tool window.
         /// Every action must have a non-empty <see cref="NotificationAction.ActionId"/>
         /// and must already have been registered with <see cref="RegisterDurableAction"/>.
+        /// With a <paramref name="notificationId"/>, the notification replaces an earlier one
+        /// with the same id, also one stored in an earlier session.
         /// </summary>
         Task<Guid?> ShowAsync(string title, string description,
-            IReadOnlyList<NotificationAction>? actions, CancellationToken ct);
+            IReadOnlyList<NotificationAction>? actions, CancellationToken ct,
+            Guid? notificationId = null);
 
         /// <summary>
         /// Shows a transient notification backed by in-memory callbacks for the current session.
@@ -80,21 +83,24 @@ namespace Qt.VisualStudio.Shared.Notifications
         internal NotificationIdentity Identity => identity;
 
         public async Task<Guid?> ShowAsync(string title, string description,
-            IReadOnlyList<NotificationAction>? actions, CancellationToken ct)
+            IReadOnlyList<NotificationAction>? actions, CancellationToken ct,
+            Guid? notificationId = null)
         {
             var notificationManager = await GetNotificationManagerAsync(ct);
             if (notificationManager == null)
                 return null;
 
             ValidateDurableActions(actions);
-            var notificationId = Guid.NewGuid();
+            var id = notificationId ?? Guid.NewGuid();
+            if (notificationId != null)
+                RemoveNotifications(notificationManager, id);
             try {
-                var notification = TryAddNotification(notificationManager, notificationId, title,
+                var notification = TryAddNotification(notificationManager, id, title,
                     description, actions);
 
                 log.Info("Notifications: tool window notification posted: "
-                    + $"{GetNotificationIdentifier(notification) ?? notificationId.ToString("D")}");
-                return notificationId;
+                    + $"{GetNotificationIdentifier(notification) ?? id.ToString("D")}");
+                return id;
             } catch (Exception ex) {
                 log.Warning("Notifications: failed to post a tool window notification: "
                     + ex.Message);
@@ -385,16 +391,22 @@ namespace Qt.VisualStudio.Shared.Notifications
                 return;
 
             var notificationManager = await GetNotificationManagerAsync(ct);
-            if (notificationManager == null)
-                return;
+            if (notificationManager != null)
+                RemoveNotifications(notificationManager, notificationId);
+        }
 
+        private void RemoveNotifications(object notificationManager, Guid notificationId)
+        {
             try {
                 var obj = InvokeInstanceMethod(notificationManager, "GetNotifications",
                     identity.ProviderId, notificationId);
                 if (obj is not IEnumerable notifications)
                     return;
 
+                var found = new List<object>();
                 foreach (var notification in notifications)
+                    found.Add(notification);
+                foreach (var notification in found)
                     InvokeInstanceMethod(notificationManager, "RemoveNotification", notification);
             } catch (Exception ex) {
                 log.Warning("Notifications: failed to remove a tool window notification: "

@@ -245,6 +245,7 @@
     </Compile>
     <Compile Include="VersionInformation.cs" />
     <Compile Include="VisualStudio\InfoBarMessage.cs" />
+    <Compile Include="VisualStudio\QtVsToolsNotificationProvider.cs" />
     <Compile Include="VisualStudio\UpdateSolutionEvents.cs" />
     <Compile Include="VisualStudio\VsEditor.cs" />
     <Compile Include="VisualStudio\StatusBar.cs" />

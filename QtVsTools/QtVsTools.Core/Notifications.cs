@@ -4,10 +4,13 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 using Microsoft.VisualStudio.Imaging;
 using Microsoft.VisualStudio.Imaging.Interop;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Shell.Interop;
+using Qt.VisualStudio.Shared.Notifications;
 
 namespace QtVsTools.Core
 {
@@ -23,11 +26,58 @@ namespace QtVsTools.Core
         public static NoQtVersion NoQtVersion
             => StaticLazy.Get(() => NoQtVersion, () => new NoQtVersion());
 
-        public static NotifyInstall NotifyInstall
-            => StaticLazy.Get(() => NotifyInstall, () => new NotifyInstall());
-
         public static NotifyMessage NotifyMessage
             => StaticLazy.Get(() => NotifyMessage, () => new NotifyMessage());
+
+        private const string ProductName = "Qt Visual Studio Tools";
+        private static readonly Guid InstalledNotificationId =
+            new("1399a94e-2ebc-4351-89f2-f24535134333");
+        private const string ReleaseNotesUrl =
+            "https://code.qt.io/cgit/qt-labs/vstools.git/tree/QtVsTools/Changelog";
+
+        private static readonly NotificationAction ReleaseNotes = new("Release Notes", _ =>
+        {
+            VsShellUtilities.OpenSystemBrowser(ReleaseNotesUrl);
+            return Task.CompletedTask;
+        }, "installed.releaseNotes", closesInfoBar: false);
+
+        private static readonly NotificationAction DontShowInstalled = new("Don't show again",
+            _ =>
+            {
+                QtOptionsPage.NotifyInstalled = false;
+                QtOptionsPage.SaveSettingsToStorageStatic();
+                return Task.CompletedTask;
+            }, "installed.dontShowAgain");
+
+        /// <summary>
+        /// The actions of durable tool window notifications, which the tool window can invoke
+        /// in later sessions.
+        /// </summary>
+        internal static NotificationAction[] DurableActions =>
+            new[] { ReleaseNotes, DontShowInstalled };
+
+        /// <summary>
+        /// Tells that this version was recently installed: a toast, and if it times out
+        /// unnoticed, an entry in the Visual Studio Notifications tool window.
+        /// </summary>
+        public static async Task ShowInstalledAsync(CancellationToken ct)
+        {
+            var log = Messages.FileLog;
+            var detail = $"Version {Version.USER_VERSION} was recently installed.";
+            log.Info($"Notification: {detail}");
+
+            var toast = new ToastNotificationService(new InfoBarNotificationService(log), log);
+            await toast.ShowAsync(ProductName, detail, ct, ReleaseNotes, DontShowInstalled,
+                async (reason, closedCt) =>
+                {
+                    if (reason != ToastCloseReason.TimedOut)
+                        return;
+                    if (QtVsToolsNotificationProvider.Notifications is { } notifications) {
+                        await notifications.ShowAsync(ProductName, detail, DurableActions,
+                            closedCt, InstalledNotificationId);
+                    }
+                });
+        }
     }
 
     public class NoQtVersion : InfoBarMessage
@@ -56,44 +106,6 @@ namespace QtVsTools.Core
                         return;
                     if (VsServiceProvider.Instance is AsyncPackage package)
                         package.ShowOptionPage(typeof(Options.QtVersionsPage));
-                }
-            }
-        };
-    }
-
-    public class NotifyInstall : InfoBarMessage
-    {
-        protected override ImageMoniker Icon => KnownMonikers.StatusInformation;
-
-        protected override TextSpan[] Text => new TextSpan[]
-        {
-            new() { Bold = true, Text = "Qt Visual Studio Tools" },
-            new TextSpacer(2),
-            Utils.EmDash,
-            new TextSpacer(2),
-            $"Version {Version.USER_VERSION} was recently installed."
-        };
-
-        protected override Hyperlink[] Hyperlinks => new Hyperlink[]
-        {
-            new()
-            {
-                Text = "Release Notes",
-                CloseInfoBar = false,
-                OnClicked= () =>
-                {
-                    VsShellUtilities.OpenSystemBrowser(
-                        "https://code.qt.io/cgit/qt-labs/vstools.git/tree/QtVsTools/Changelog");
-                }
-            },
-            new()
-            {
-                Text = "Don't show again",
-                CloseInfoBar = true,
-                OnClicked = () =>
-                {
-                    QtOptionsPage.NotifyInstalled = false;
-                    QtOptionsPage.SaveSettingsToStorageStatic();
                 }
             }
         };

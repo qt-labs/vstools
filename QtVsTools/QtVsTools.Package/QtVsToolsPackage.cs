@@ -94,6 +94,7 @@ namespace QtVsTools
     [ProvideService(typeof(Core.Options.IQtOptionsSettingsService), IsCacheable = true)]
     [ProvideService(typeof(Core.Options.IQtVersionsSettingsService), IsCacheable = true)]
     [ProvideService(typeof(TestAdapter.IQtTestPageSettingsService), IsCacheable = true)]
+    [ProvideService(typeof(QtVsToolsNotificationProvider), IsCacheable = true)]
     [ProvideSettingsManifest(PackageRelativeManifestFile = "QtVsTools.registration.json")]
 
     public sealed class QtVsToolsPackage : AsyncPackage, IVsServiceProvider
@@ -144,6 +145,10 @@ namespace QtVsTools
                     (_, _, _) => Task.FromResult<object>(
                         new TestAdapter.QtTestPageSettingsProvider()),
                     promote: true);
+                QtVsToolsNotificationProvider.Initialize(this);
+                AddService(typeof(QtVsToolsNotificationProvider),
+                    (_, _, _) => Task.FromResult(QtVsToolsNotificationProvider.CreateService()),
+                    promote: true);
                 await VsShell.InitializeAsync();
 
                 var packages = await GetServiceAsync<
@@ -175,6 +180,8 @@ namespace QtVsTools
                     debuggerEventsHandler = new DebuggerEvents(Dte);
                     service.AdviseDebuggerEvents(debuggerEventsHandler, out debuggerEventsCookie);
                 }
+
+                await QtVsToolsNotificationProvider.RegisterCommandTargetAsync(cancellationToken);
 
                 // TODO: At some point, maybe version 4.0 or later, we can remove this call again.
                 Utils.SetRegistryKeyOnce(Resources.SettingsRegistryPath, "QmlLsp_Enable", 1,
@@ -673,6 +680,8 @@ namespace QtVsTools
                     buildManager.UnadviseUpdateSolutionEvents(buildEventsCookie);
                     buildEventsCookie = 0;
                 }
+
+                QtVsToolsNotificationProvider.Shutdown();
             }
             base.Dispose(disposing);
         }
