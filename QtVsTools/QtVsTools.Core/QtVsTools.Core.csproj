@@ -159,6 +159,7 @@
     <Compile Include="UniformWrapPanel.cs" />
     <Compile Include="VisualStudio\DebuggerEvents.cs" />
     <Compile Include="VisualStudio\IdleTaskManager.cs" />
+    <Compile Include="Options\QtMsBuildEnvironment.cs" />
     <Compile Include="Options\QtOptionsPageSettings.cs" />
     <Compile Include="Options\QtOptionsSettingsProvider.cs" />
     <Compile Include="Options\QtVersionsSettingsProvider.cs" />

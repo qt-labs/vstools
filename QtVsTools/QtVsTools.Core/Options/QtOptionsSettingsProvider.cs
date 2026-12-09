@@ -42,7 +42,6 @@ namespace QtVsTools.Core.Options
         public const string CompilerProperty = "compiler";
         public const string IsDefaultProperty = "isDefault";
 
-        private const string QtMsBuildVariable = "QTMSBUILD";
         private const string DefaultLinuxCompiler = "g++";
 
         // The Qt versions in the form the settings page last stored them; see TryReadOther.
@@ -60,7 +59,7 @@ namespace QtVsTools.Core.Options
         {
             switch (moniker) {
             case QtMsBuildPathMoniker:
-                value = Environment.GetEnvironmentVariable(QtMsBuildVariable) ?? "";
+                value = QtMsBuildEnvironment.Path;
                 return true;
             case QtVersionsMoniker:
                 // The settings page compares the rows, in order and with the order of their
@@ -81,7 +80,10 @@ namespace QtVsTools.Core.Options
             error = null;
             switch (moniker) {
             case QtMsBuildPathMoniker:
-                return value is string;
+                if (value is not string path)
+                    return false;
+                error = QtMsBuildEnvironment.Validate(path);
+                return error == null;
             case QtVersionsMoniker:
                 if (!TryGetQtVersions(value, out var versions, out var defaultIndex)) {
                     error = "Invalid list of Qt versions.";
@@ -101,7 +103,7 @@ namespace QtVsTools.Core.Options
         {
             switch (moniker) {
             case QtMsBuildPathMoniker:
-                SetQtMsBuildPath(value as string);
+                QtMsBuildEnvironment.Set((string)value);
                 break;
             case QtVersionsMoniker:
                 if (!TryGetQtVersions(value, out var versions, out var defaultIndex))
@@ -453,18 +455,6 @@ namespace QtVsTools.Core.Options
                 QtVersionManager.SaveDefaultVersion(versions[defaultIndex].Name);
             else
                 QtVersionManager.RemoveDefaultVersion();
-        }
-
-        private static void SetQtMsBuildPath(string path)
-        {
-            if (string.IsNullOrEmpty(path)
-                || path == Environment.GetEnvironmentVariable(QtMsBuildVariable)) {
-                return;
-            }
-            Environment.SetEnvironmentVariable(QtMsBuildVariable, path,
-                EnvironmentVariableTarget.User);
-            Environment.SetEnvironmentVariable(QtMsBuildVariable, path,
-                EnvironmentVariableTarget.Process);
         }
 
         private static string GetString(IReadOnlyDictionary<string, object> row, string key) =>

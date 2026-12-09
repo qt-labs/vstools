@@ -150,7 +150,18 @@ namespace QtVsTools.Core.Options
         [Category("Qt/MSBuild")]
         [DisplayName("Path to Qt/MSBuild files")]
         [Description("Corresponds to the QTMSBUILD environment variable")]
-        public string QtMsBuildPath { get; set; }
+        public string QtMsBuildPath
+        {
+            get => qtMsBuildPath;
+            set
+            {
+                if (QtMsBuildEnvironment.Validate(value) is { } error)
+                    Messages.DisplayErrorMessage(error);
+                else
+                    qtMsBuildPath = value;
+            }
+        }
+        private string qtMsBuildPath;
 
         [Category("QML Debugging")]
         [DisplayName("Process debug events")]
@@ -496,7 +507,7 @@ namespace QtVsTools.Core.Options
                     .Select(x => new { Scope = x.FirstOrDefault(), Shortcut = x.LastOrDefault() })
                     .FirstOrDefault();
                 QtHelpKeyBinding = binding != null ? $"[{binding.Scope}] {binding.Shortcut}" : "";
-                QtMsBuildPath = Environment.GetEnvironmentVariable("QTMSBUILD");
+                qtMsBuildPath = QtMsBuildEnvironment.Path;
             } catch (Exception exception) {
                 exception.Log();
             }
@@ -505,13 +516,8 @@ namespace QtVsTools.Core.Options
         public override void SaveSettingsToStorage()
         {
             try {
-                if (!string.IsNullOrEmpty(QtMsBuildPath)
-                    && QtMsBuildPath != Environment.GetEnvironmentVariable("QTMSBUILD")) {
-                    Environment.SetEnvironmentVariable(
-                        "QTMSBUILD", QtMsBuildPath, EnvironmentVariableTarget.User);
-                    Environment.SetEnvironmentVariable(
-                        "QTMSBUILD", QtMsBuildPath, EnvironmentVariableTarget.Process);
-                }
+                if (!string.IsNullOrEmpty(qtMsBuildPath))
+                    QtMsBuildEnvironment.Set(qtMsBuildPath);
 
                 if (QmlLanguageServerLogSizeOption < 100)
                     QmlLanguageServerLogSizeOption = 100;

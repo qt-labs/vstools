@@ -244,6 +244,24 @@ namespace QtVsTools.Test.Core
             Assert.IsFalse(HaveSameQtVersions(page, ToContent(stored, 1)), "A path differs.");
         }
 
+        [TestMethod]
+        public void Test_ValidateQtMsBuildPath()
+        {
+            var folder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+            Directory.CreateDirectory(folder);
+            try {
+                Assert.IsNotNull(QtMsBuildEnvironment.Validate(folder), "No qt.targets.");
+                File.WriteAllText(Path.Combine(folder, "qt.targets"), "<Project />");
+                Assert.IsNull(QtMsBuildEnvironment.Validate(folder));
+
+                Assert.IsNotNull(QtMsBuildEnvironment.Validate(""));
+                Assert.IsNotNull(QtMsBuildEnvironment.Validate("QtMsBuild"));
+                Assert.IsNotNull(QtMsBuildEnvironment.Validate(Path.Combine(folder, "missing")));
+            } finally {
+                Directory.Delete(folder, true);
+            }
+        }
+
         private sealed class MemorySettings : SettingsBase<QtOptionsPage>
         {
             public readonly Dictionary<string, object> Registry;
