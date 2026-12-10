@@ -62,6 +62,51 @@
         </Setter.Value>
       </Setter>
     </Style>
+
+    <Style x:Key="ToastCloseButtonStyle" TargetType="{x:Type Button}">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Foreground"
+              Value="{DynamicResource {x:Static vsColors:EnvironmentColors.ToolWindowTextBrushKey}}" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="3">
+              <Path Data="M 0,0 L 8,8 M 8,0 L 0,8"
+                    Stroke="{TemplateBinding Foreground}"
+                    StrokeThickness="1.25"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center" />
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="IsKeyboardFocused" Value="True">
+          <Setter Property="BorderBrush"
+                  Value="{DynamicResource {x:Static vsColors:EnvironmentColors.ToolWindowButtonHoverActiveBorderBrushKey}}" />
+        </Trigger>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background"
+                  Value="{DynamicResource {x:Static vsColors:EnvironmentColors.ToolWindowButtonHoverActiveBrushKey}}" />
+          <Setter Property="Foreground"
+                  Value="{DynamicResource {x:Static vsColors:EnvironmentColors.ToolWindowButtonHoverActiveGlyphBrushKey}}" />
+          <Setter Property="BorderBrush"
+                  Value="{DynamicResource {x:Static vsColors:EnvironmentColors.ToolWindowButtonHoverActiveBorderBrushKey}}" />
+        </Trigger>
+        <Trigger Property="IsPressed" Value="True">
+          <Setter Property="Background"
+                  Value="{DynamicResource {x:Static vsColors:EnvironmentColors.ToolWindowButtonDownBrushKey}}" />
+          <Setter Property="Foreground"
+                  Value="{DynamicResource {x:Static vsColors:EnvironmentColors.ToolWindowButtonDownActiveGlyphBrushKey}}" />
+          <Setter Property="BorderBrush"
+                  Value="{DynamicResource {x:Static vsColors:EnvironmentColors.ToolWindowButtonDownBorderBrushKey}}" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
   </Window.Resources>
 
   <Border BorderThickness="1"
@@ -90,17 +135,14 @@
 
         <Button x:Name="CloseButton"
                 Grid.Column="1"
-                Content="x"
                 Width="20"
                 Height="20"
                 Margin="12,-2,0,0"
                 VerticalAlignment="Top"
-                FontSize="10"
                 Cursor="Hand"
-                Click="CloseButton_Click"
-                Background="Transparent"
-                BorderThickness="0"
-                Foreground="{DynamicResource {x:Static vsColors:EnvironmentColors.ToolWindowTextBrushKey}}" />
+                AutomationProperties.Name="Close"
+                Style="{StaticResource ToastCloseButtonStyle}"
+                Click="CloseButton_Click" />
       </Grid>
 
       <TextBlock x:Name="DetailText"
