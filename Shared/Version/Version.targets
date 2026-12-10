@@ -35,6 +35,14 @@
           IgnoreExitCode="true" ContinueOnError="true">
       <Output TaskParameter="ConsoleOutput" PropertyName="_QtCommitCount" />
     </Exec>
+    <!-- Git knows, also in a linked worktree, where .git is a file. -->
+    <Exec Condition="'$(_QtCommitCount)' != ''"
+          Command="git rev-parse --is-shallow-repository"
+          WorkingDirectory="$(_QtRepositoryRoot)" ConsoleToMSBuild="true" EchoOff="true"
+          StandardOutputImportance="low" StandardErrorImportance="low"
+          IgnoreExitCode="true" ContinueOnError="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="_QtShallowRepository" />
+    </Exec>
     <PropertyGroup>
       <QtProductBuild Condition="'$(QtProductBuild)' == ''
         AND $([System.Text.RegularExpressions.Regex]::IsMatch('$(_QtCommitCount)', '^\d+$'))"
@@ -42,5 +50,7 @@
       <QtProductBuild Condition="'$(QtProductBuild)' == ''">0</QtProductBuild>
       <Version>$(QtProductVersion).$(QtProductBuild)</Version>
     </PropertyGroup>
+    <Warning Condition="'$(_QtShallowRepository)' == 'true'"
+             Text="Shallow clone: the build number $(QtProductBuild) of version $(Version) counts only the fetched commits. Fetch the full history or set -p:QtProductBuild=&lt;n&gt;." />
   </Target>
 </Project>
