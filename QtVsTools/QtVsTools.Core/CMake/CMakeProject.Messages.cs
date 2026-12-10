@@ -41,8 +41,7 @@ namespace QtVsTools.Core.CMake
             };
         }
 
-        private static AlertIncompatibleProject IncompatibleProjectMessage => StaticLazy.Get(
-            () => IncompatibleProjectMessage, () => new AlertIncompatibleProject());
+        private static AlertIncompatibleProject IncompatibleProjectMessage { get; } = new();
 
         private async Task ShowIncompatibleProjectAsync()
         {
@@ -91,8 +90,7 @@ namespace QtVsTools.Core.CMake
             };
         }
 
-        private AskConversionConfirmation ConversionConfirmationMessage => Lazy.Get(
-            () => ConversionConfirmationMessage, () => new AskConversionConfirmation(this));
+        private AskConversionConfirmation ConversionConfirmationMessage { get; }
 
         private async Task ShowConversionConfirmationAsync()
         {
@@ -157,8 +155,7 @@ namespace QtVsTools.Core.CMake
             };
         }
 
-        private AlertPresetsModified PresetsModifiedMessage => Lazy.Get(
-            () => PresetsModifiedMessage, () => new AlertPresetsModified(this));
+        private AlertPresetsModified PresetsModifiedMessage { get; }
 
         private async Task ShowPresetsModifiedAsync()
         {

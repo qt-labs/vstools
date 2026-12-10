@@ -12,17 +12,14 @@ using Microsoft.VisualStudio.Shell.Interop;
 namespace QtVsTools.Core.Options
 {
     using Core;
-    using QtVsTools.Common;
     using VisualStudio;
     using static Common.Utils;
     using static HelperFunctions;
 
     public class QtVersionsPage : UIElementDialogPage
     {
-        private static LazyFactory Lazy { get; } = new();
-
-        private static QtVersionsTable VersionsTable => Lazy.Get(() =>
-            VersionsTable, () => new QtVersionsTable());
+        private static readonly Lazy<QtVersionsTable> versionsTable = new(() => new());
+        private static QtVersionsTable VersionsTable => versionsTable.Value;
 
         protected override UIElement Child => VersionsTable;
 

@@ -15,15 +15,12 @@ using Task = System.Threading.Tasks.Task;
 
 namespace QtVsTools.VisualStudio
 {
-    using Common;
-
     public static class VsShell
     {
-        static LazyFactory Lazy { get; } = new LazyFactory();
         static IComponentModel componentModel;
 
-        static IComponentModel ComponentModel => componentModel ?? Lazy.Get(() => ComponentModel,
-            () => VsServiceProvider.GetGlobalService<SComponentModel, IComponentModel>());
+        static IComponentModel ComponentModel => componentModel ??=
+            VsServiceProvider.GetGlobalService<SComponentModel, IComponentModel>();
 
         public static async Task InitializeAsync()
         {
@@ -40,8 +37,9 @@ namespace QtVsTools.VisualStudio
             return ComponentModel.GetService<I>();
         }
 
-        public static IVsFolderWorkspaceService FolderWorkspace => Lazy.Get(() => FolderWorkspace,
-            () => GetComponentService<IVsFolderWorkspaceService>());
+        static IVsFolderWorkspaceService folderWorkspace;
+        public static IVsFolderWorkspaceService FolderWorkspace => folderWorkspace ??=
+            GetComponentService<IVsFolderWorkspaceService>();
 
         public static string InstallRootDir
         {

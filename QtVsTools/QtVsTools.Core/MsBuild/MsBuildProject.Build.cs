@@ -45,12 +45,10 @@ namespace QtVsTools.Core.MsBuild
             [String("QtVsTools.QtMsBuild.QtProjectBuild.Target.SetOutdated")] SetOutdated
         }
 
-        private static PunisherQueue<QueueItem> BuildQueue => StaticLazy.Get(() =>
-            BuildQueue, () => new PunisherQueue<QueueItem>(
-                getItemKey: build => build.ConfiguredProject));
+        private static PunisherQueue<QueueItem> BuildQueue { get; } = new(
+            getItemKey: build => build.ConfiguredProject);
 
-        private static ConcurrentStopwatch RequestTimer => StaticLazy.Get(() =>
-            RequestTimer, () => new ConcurrentStopwatch());
+        private static ConcurrentStopwatch RequestTimer { get; } = new();
 
         private static JoinableTask BuildDispatcher { get; set; }
 

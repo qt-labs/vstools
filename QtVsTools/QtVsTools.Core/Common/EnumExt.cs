@@ -15,8 +15,6 @@ namespace QtVsTools.Common
     /// </summary>
     public static class EnumExt
     {
-        static LazyFactory StaticLazy { get; } = new();
-
         /// <summary>
         /// Wrapper for enum cast values.
         /// </summary>
@@ -182,11 +180,10 @@ namespace QtVsTools.Common
         /// <remarks>
         /// Future cast attribute types need to be added to this list.
         /// </remarks>
-        static IEnumerable<Type> CastAttribTypes => StaticLazy.Get(() =>
-            CastAttribTypes, () => new[]
-            {
-                typeof(StringAttribute)
-            });
+        static IEnumerable<Type> CastAttribTypes { get; } = new[]
+        {
+            typeof(StringAttribute)
+        };
 
     }
 }

@@ -16,18 +16,13 @@ namespace QtVsTools.Core
 {
     using Common;
     using Options;
-    using QtVsTools.Common;
     using VisualStudio;
 
     public static partial class Notifications
     {
-        static LazyFactory StaticLazy { get; } = new();
+        public static NoQtVersion NoQtVersion { get; } = new();
 
-        public static NoQtVersion NoQtVersion
-            => StaticLazy.Get(() => NoQtVersion, () => new NoQtVersion());
-
-        public static NotifyMessage NotifyMessage
-            => StaticLazy.Get(() => NotifyMessage, () => new NotifyMessage());
+        public static NotifyMessage NotifyMessage { get; } = new();
 
         private const string ProductName = "Qt Visual Studio Tools";
         private static readonly Guid InstalledNotificationId =

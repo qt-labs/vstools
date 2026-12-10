@@ -8,11 +8,11 @@ using Microsoft.Win32;
 namespace QtVsTools.Core.Options
 {
     using Common;
-    using QtVsTools.Common;
 
     public sealed class QtOptionsPageSettings : SettingsBase<QtOptionsPage>
     {
-        public static QtOptionsPageSettings Instance => StaticLazy.Get(() => Instance, () => new());
+        private static readonly Lazy<QtOptionsPageSettings> instance = new(() => new());
+        public static QtOptionsPageSettings Instance => instance.Value;
 
         public override void SaveSettings()
         {
@@ -61,7 +61,5 @@ namespace QtVsTools.Core.Options
         }
 
         private QtOptionsPageSettings() => Initialize();
-
-        private static LazyFactory StaticLazy { get; } = new();
     }
 }

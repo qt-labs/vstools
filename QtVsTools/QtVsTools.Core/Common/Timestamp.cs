@@ -5,12 +5,8 @@ using System.Diagnostics;
 
 namespace QtVsTools
 {
-    using Common;
-
     public class Timestamp : Concurrent<Timestamp>
     {
-        static LazyFactory StaticLazy { get; } = new();
-
         long LastTimestamp { get; set; }
         long GetStrictMonotonicTimestamp()
         {
@@ -22,8 +18,7 @@ namespace QtVsTools
             }
         }
 
-        static Timestamp Instance => StaticLazy.Get(() =>
-            Instance, () => new Timestamp());
+        static Timestamp Instance { get; } = new();
 
         public static long Next()
         {

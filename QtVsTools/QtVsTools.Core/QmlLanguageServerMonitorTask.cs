@@ -20,8 +20,7 @@ namespace QtVsTools.Core
     public static partial class Notifications
     {
         public static QmlLanguageServerUpdateInstalled NotifyQmlLanguageServerUpdateInstalled
-            => StaticLazy.Get(() => NotifyQmlLanguageServerUpdateInstalled,
-                () => new QmlLanguageServerUpdateInstalled());
+            { get; } = new();
     }
 
     public class QmlLanguageServerUpdateInstalled : InfoBarMessage

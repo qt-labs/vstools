@@ -12,20 +12,18 @@ using static System.Runtime.InteropServices.Architecture;
 
 namespace QtVsTools.Core.Common
 {
-    using QtVsTools.Common;
-
     public static partial class Utils
     {
-        private static LazyFactory Lazy { get; } = new();
-
         /// <summary>
         /// Gets the absolute directory path where the currently executing assembly is installed.
         /// </summary>
-        public static string PackageInstallPath => Lazy.Get(() => PackageInstallPath, () =>
+        public static string PackageInstallPath { get; } = GetPackageInstallPath();
+
+        private static string GetPackageInstallPath()
         {
             var uri = new Uri(System.Reflection.Assembly.GetExecutingAssembly().EscapedCodeBase);
             return Path.GetDirectoryName(Uri.UnescapeDataString(uri.AbsolutePath)) + @"\";
-        });
+        }
 
         /// <summary>
         /// Gets the architecture of Visual Studio, "x64" or "arm64".

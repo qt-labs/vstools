@@ -18,7 +18,6 @@ using JsonFormatting = Newtonsoft.Json.Formatting;
 namespace QtVsTools.Core.MsBuild
 {
     using Common;
-    using QtVsTools.Common;
     using static Common.Utils;
     using static MsBuildProjectReaderWriter;
 
@@ -76,22 +75,21 @@ namespace QtVsTools.Core.MsBuild
         }
 
         private ConversionReport()
-        { }
-
-        private LazyFactory Lazy { get; } = new();
+        {
+            document = new Lazy<FlowDocument>(() =>
+            {
+                try {
+                    return XamlReader.Parse(Xaml) as FlowDocument;
+                } catch (Exception) {
+                    return null;
+                }
+            });
+        }
 
         private string Xaml { get; set; }
 
-        public FlowDocument Document => Lazy.Get(() => Document, () =>
-        {
-            try {
-                if (XamlReader.Parse(Xaml) is FlowDocument doc)
-                    return doc;
-            } catch (Exception) {
-                return null;
-            }
-            return null;
-        });
+        private readonly Lazy<FlowDocument> document;
+        public FlowDocument Document => document.Value;
 
         private const string DefaultFont = "Segoe UI";
         private const string DefaultMonospacedFont = "Consolas";

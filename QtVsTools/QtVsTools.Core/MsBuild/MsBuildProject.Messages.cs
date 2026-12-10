@@ -90,8 +90,7 @@ namespace QtVsTools.Core.MsBuild
 
         private class UpdateProjectFormat : InfoBarMessage
         {
-            public static UpdateProjectFormat Message =>
-                StaticLazy.Get(() => Message, () => new UpdateProjectFormat());
+            public static UpdateProjectFormat Message { get; } = new();
 
             protected override ImageMoniker Icon => KnownMonikers.StatusWarning;
 
@@ -153,8 +152,7 @@ namespace QtVsTools.Core.MsBuild
 
         private class ProjectFormatUpdated : InfoBarMessage
         {
-            public static ProjectFormatUpdated Message =>
-                StaticLazy.Get(() => Message, () => new ProjectFormatUpdated());
+            public static ProjectFormatUpdated Message { get; } = new();
 
             public string ReportPath { get; set; }
 

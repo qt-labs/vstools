@@ -10,17 +10,17 @@ using Tasks = System.Threading.Tasks;
 
 namespace QtVsTools.VisualStudio
 {
-    using Common;
-
     public static class StatusBar
     {
-        private static LazyFactory Lazy { get; } = new();
-
-        private static IVsStatusbar Self => Lazy.Get(() => Self, () =>
+        private static IVsStatusbar self;
+        private static IVsStatusbar Self
         {
-            ThreadHelper.ThrowIfNotOnUIThread();
-            return VsServiceProvider.GetService<SVsStatusbar, IVsStatusbar>();
-        });
+            get
+            {
+                ThreadHelper.ThrowIfNotOnUIThread();
+                return self ??= VsServiceProvider.GetService<SVsStatusbar, IVsStatusbar>();
+            }
+        }
 
         private static uint Cookie { get; set; }
 

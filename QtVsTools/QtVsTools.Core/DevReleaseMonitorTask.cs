@@ -21,11 +21,9 @@ namespace QtVsTools.Core
 
     public static partial class Notifications
     {
-        public static SearchDevRelease NotifySearchDevRelease
-            => StaticLazy.Get(() => NotifySearchDevRelease, () => new SearchDevRelease());
+        public static SearchDevRelease NotifySearchDevRelease { get; } = new();
 
-        public static DownloadDevRelease NotifyShowDevReleaseDownload
-            => StaticLazy.Get(() => NotifyShowDevReleaseDownload, () => new DownloadDevRelease());
+        public static DownloadDevRelease NotifyShowDevReleaseDownload { get; } = new();
     }
 
     public class SearchDevRelease : InfoBarMessage

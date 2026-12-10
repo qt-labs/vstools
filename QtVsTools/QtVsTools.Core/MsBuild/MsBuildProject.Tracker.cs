@@ -21,8 +21,7 @@ namespace QtVsTools.Core.MsBuild
 
     public partial class MsBuildProject
     {
-        private static PunisherQueue<MsBuildProject> InitQueue => StaticLazy.Get(() =>
-            InitQueue, () => new PunisherQueue<MsBuildProject>());
+        private static PunisherQueue<MsBuildProject> InitQueue { get; } = new();
 
         private static ITaskHandler2 InitStatus { get; set; }
 

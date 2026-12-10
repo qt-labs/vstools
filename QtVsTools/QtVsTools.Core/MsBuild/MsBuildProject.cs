@@ -18,7 +18,6 @@ using Task = System.Threading.Tasks.Task;
 namespace QtVsTools.Core.MsBuild
 {
     using Options;
-    using QtVsTools.Common;
     using VisualStudio;
     using static Common.Utils;
 
@@ -29,14 +28,11 @@ namespace QtVsTools.Core.MsBuild
     /// </summary>
     public partial class MsBuildProject : Concurrent<MsBuildProject>
     {
-        private static LazyFactory StaticLazy { get; } = new();
+        private static ConcurrentDictionary<string, MsBuildProject> Instances { get; } = new();
 
-        private static ConcurrentDictionary<string, MsBuildProject> Instances => StaticLazy.Get(() =>
-            Instances, () => new ConcurrentDictionary<string, MsBuildProject>());
-
-        private static IVsTaskStatusCenterService StatusCenter => StaticLazy.Get(() =>
-            StatusCenter, VsServiceProvider
-            .GetService<SVsTaskStatusCenterService, IVsTaskStatusCenterService>);
+        private static IVsTaskStatusCenterService statusCenter;
+        private static IVsTaskStatusCenterService StatusCenter => statusCenter ??= VsServiceProvider
+            .GetService<SVsTaskStatusCenterService, IVsTaskStatusCenterService>();
 
         public static MsBuildProject GetOrAdd(VCProject vcProject)
         {

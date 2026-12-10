@@ -28,7 +28,6 @@ namespace QtVsTools.Core
 namespace QtVsTools.Core.CMake
 {
     using Common;
-    using QtVsTools.Common;
 
     public partial class CMakeProject : Concurrent<CMakeProject>
     {
@@ -73,9 +72,6 @@ namespace QtVsTools.Core.CMake
             await project.RefreshAsync();
         }
 
-        private static LazyFactory StaticLazy { get; } = new();
-        private LazyFactory Lazy { get; } = new();
-
         public IWorkspace Project { get; }
         private IIndexWorkspaceService3 Index { get; set; }
         private IFileWatcherService FileWatcher { get; set; }
@@ -84,14 +80,16 @@ namespace QtVsTools.Core.CMake
         private IPropertyEvaluatorService PropertyEvaluator { get; set; }
 
         private CMakeProject(IWorkspace projectFolder)
+            : this(projectFolder.Location)
         {
             Project = projectFolder;
-            RootPath = Project.Location;
         }
 
         private CMakeProject(string projectFolder)
         {
             RootPath = projectFolder;
+            ConversionConfirmationMessage = new AskConversionConfirmation(this);
+            PresetsModifiedMessage = new AlertPresetsModified(this);
         }
 
         private async Tasks.Task LoadAsync()
