@@ -67,8 +67,8 @@ From bash, call MSBuild by its path, for example:
 The results are `QtVsTools.Package\bin\Release\QtVsTools.vsix` and
 `QtMSBuild\bin\Release\QtMSBuild.zip`.
 
-`Directory.Build.rsp` makes these builds run in parallel with minimal output; add `-v:n` for
-more.
+`Directory.Build.rsp` in the repository root makes these builds run in parallel with minimal
+output; add `-v:n` for more.
 
 ### Version
 

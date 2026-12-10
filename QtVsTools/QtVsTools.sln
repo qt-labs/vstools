@@ -75,7 +75,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Configuration", "Configurat
 		.gitignore = .gitignore
 		Changelog = Changelog
 		Directory.Build.props = Directory.Build.props
-		Directory.Build.rsp = Directory.Build.rsp
 		EvalProps.cs = EvalProps.cs
 		EvalProps.targets = EvalProps.targets
 		GUIDELINES.using-directive.md = GUIDELINES.using-directive.md

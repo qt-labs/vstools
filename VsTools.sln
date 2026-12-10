@@ -77,7 +77,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Configuration", "Configurat
 		QtVsTools\.gitignore = QtVsTools\.gitignore
 		QtVsTools\Changelog = QtVsTools\Changelog
 		QtVsTools\Directory.Build.props = QtVsTools\Directory.Build.props
-		QtVsTools\Directory.Build.rsp = QtVsTools\Directory.Build.rsp
 		QtVsTools\EvalProps.cs = QtVsTools\EvalProps.cs
 		QtVsTools\EvalProps.targets = QtVsTools\EvalProps.targets
 		QtVsTools\GUIDELINES.using-directive.md = QtVsTools\GUIDELINES.using-directive.md
