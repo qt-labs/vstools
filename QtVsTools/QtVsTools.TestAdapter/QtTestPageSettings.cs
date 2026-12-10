@@ -7,7 +7,6 @@ using Microsoft.Win32;
 
 namespace QtVsTools.TestAdapter
 {
-    using Common;
     using Core;
     using QtVsTools.Core.Common;
 
@@ -15,7 +14,8 @@ namespace QtVsTools.TestAdapter
 
     public sealed class QtTestPageSettings : SettingsBase<QtTestPage>
     {
-        public static QtTestPageSettings Instance => StaticLazy.Get(() => Instance, () => new());
+        private static readonly Lazy<QtTestPageSettings> instance = new(() => new());
+        public static QtTestPageSettings Instance => instance.Value;
 
         public override void SaveSettings()
         {
@@ -62,7 +62,5 @@ namespace QtVsTools.TestAdapter
         }
 
         private QtTestPageSettings() => Initialize();
-
-        private static LazyFactory StaticLazy { get; } = new();
     }
 }
