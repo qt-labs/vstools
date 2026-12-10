@@ -32,6 +32,10 @@ namespace QtVsTools.Qml.Debug.V4
     /// </remarks>
     class DebugClient : Finalizable
     {
+        // TODO: Remove, together with its use in the launcher, once Qt QML Tools provides the
+        //       QML debug transport.
+        public static bool IsAvailable => false;
+
         public uint? ThreadId => null;
 
         public DebugClientState State => DebugClientState.Unavailable;

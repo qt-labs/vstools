@@ -378,6 +378,10 @@ namespace QtVsTools.Qml.Debug
             if (noDebug)
                 return NextHook?.OnLaunchDebugTargets(targetCount, targets, results) ?? S_OK;
 
+            // Do not block QML applications on a debugger that cannot connect.
+            if (!V4.DebugClient.IsAvailable)
+                return NextHook?.OnLaunchDebugTargets(targetCount, targets, results) ?? S_OK;
+
             if (QtOptionsPage.QmlDebuggerEnabled && env.TryGetValue("QML_DEBUG_ARGS",
                 out var qmlDebugArgs)) {
                 targets[0].bstrArg = $"{targets[0].bstrArg?.Trim()} {qmlDebugArgs.Trim()}".Trim();
