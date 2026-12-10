@@ -17,8 +17,21 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Diagnostics
     {
         private static readonly LogFile File = new("qtbridge");
 
+        private static readonly Lazy<IExtensionLog> Default = new(() => CreateLog(null, null));
+
+        /// <summary>
+        /// Creates a log; without arguments, returns the shared log without output channel.
+        /// </summary>
         public static IExtensionLog Create(VisualStudioExtensibility? extensibility = null,
             TraceSource? trace = null)
+        {
+            return extensibility == null && trace == null
+                ? Default.Value
+                : CreateLog(extensibility, trace);
+        }
+
+        private static IExtensionLog CreateLog(VisualStudioExtensibility? extensibility,
+            TraceSource? trace)
         {
             trace ??= new TraceSource("QtBridge");
             trace.Switch.Level = SourceLevels.Verbose;
