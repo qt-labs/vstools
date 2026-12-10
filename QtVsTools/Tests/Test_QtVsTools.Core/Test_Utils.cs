@@ -4,7 +4,6 @@
 using System;
 using System.Diagnostics;
 using System.Linq;
-using System.IO;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace QtVsTools.Test.Core
@@ -53,38 +52,5 @@ namespace QtVsTools.Test.Core
             Debug.WriteLine($"  * Worst case..{max * NanosecondsPerTick:F0} nsecs");
         }
 
-        [TestMethod]
-        public void Test_LogFile()
-        {
-            Assert.ThrowsExactly<ArgumentException>(() => new LogFile("<foo>", 0, 0));
-            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new LogFile("foo", 0, 20));
-            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new LogFile("foo", 10, 0));
-            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new LogFile("foo", 10, 20));
-
-            var logFilePath = @$"{Path.GetTempPath()}\logtest.txt";
-            if (File.Exists(logFilePath))
-                File.WriteAllBytes(logFilePath, Array.Empty<byte>());
-
-            const string sTx = "[";
-            const string eTx = "]\r\n";
-            static string LogTx(int i) => $"{sTx}Log entry #{i}{eTx}";
-
-            var log = new LogFile(logFilePath, 50, 40, sTx);
-
-            log.Write(LogTx(1));
-            Assert.AreEqual(LogTx(1), File.ReadAllText(logFilePath));
-
-            log.Write(LogTx(2));
-            Assert.AreEqual(LogTx(1) + LogTx(2), File.ReadAllText(logFilePath));
-
-            log.Write(LogTx(3));
-            Assert.AreEqual(LogTx(1) + LogTx(2) + LogTx(3), File.ReadAllText(logFilePath));
-
-            log.Write(LogTx(4));
-            Assert.AreEqual(LogTx(3) + LogTx(4), File.ReadAllText(logFilePath));
-
-            log.Write(LogTx(5));
-            Assert.AreEqual(LogTx(3) + LogTx(4) + LogTx(5), File.ReadAllText(logFilePath));
-        }
     }
 }

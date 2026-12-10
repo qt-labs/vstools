@@ -12,6 +12,7 @@ using Microsoft.VisualStudio.LanguageServer.Client;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Threading;
 using Newtonsoft.Json.Linq;
+using Qt.VisualStudio.Shared;
 using Task = System.Threading.Tasks.Task;
 using Tasks = System.Threading.Tasks;
 
@@ -30,8 +31,6 @@ namespace QtVsTools.Package.QML.Language
     public partial class QmlLanguageClient : Concurrent<QmlLanguageClient>
     {
         private LogFile Log { get; set; }
-        private static string Timestamp => $"{DateTime.Now:yyyy-MM-dd HH:mm:ss.fffffff}";
-        private static string LogFilePath { get; } = @$"{Path.GetTempPath()}\qmlls.log.txt";
 
         internal bool InitializeMessageSent { get; private set; }
         internal List<WorkspaceFolder> WorkspaceFolders { get; set; }
@@ -99,7 +98,7 @@ namespace QtVsTools.Package.QML.Language
                 stdOut.LoggingEnabled = QtOptionsPage.QmlLanguageServerLog;
 
                 if (stdIn.IsConnected && stdOut.IsConnected) {
-                    Log?.Write($"CLIENT CONNECTED [{Timestamp}]\r\n");
+                    Log?.Write("CLIENT CONNECTED", qmlLanguageServerPath);
                     return new Connection(stdOut, stdIn);
                 }
 
@@ -202,31 +201,31 @@ namespace QtVsTools.Package.QML.Language
 
         private void SetupLog()
         {
-            if (!QtOptionsPage.QmlLanguageServerLog) {
-                Log = null;
+            Log?.Dispose();
+            Log = null;
+            if (!QtOptionsPage.QmlLanguageServerLog)
                 return;
-            }
 
-            var logMaxSize = 1000 * QtOptionsPage.QmlLanguageServerLogSize switch
+            // The option limits all files of the log; each file takes up to half of it.
+            var logMaxSize = 1000L * QtOptionsPage.QmlLanguageServerLogSize switch
             {
                 >= 10 and <= 10000 => QtOptionsPage.QmlLanguageServerLogSize,
                 _ => 2500
             };
-            var logTruncSize = 2 * logMaxSize / 3;
-
-            Log = new LogFile(LogFilePath, logMaxSize, logTruncSize, "===");
+            Log = new LogFile("qtvstools.qmlls", maximumFileSize: logMaxSize / 2,
+                maximumTotalSize: logMaxSize);
         }
 
         private void OnStdInDataReceived(StreamDataEventArgs args)
         {
-            Log?.Write($"CLIENT --> SERVER [{Timestamp}], "
-                + $"{Encoding.UTF8.GetString(args.Data, 0, args.Data.Length)}\r\n===\r\n\r\n");
+            Log?.Write("CLIENT --> SERVER",
+                Encoding.UTF8.GetString(args.Data, 0, args.Data.Length));
         }
 
         private void OnStdOutDataReceived(StreamDataEventArgs args)
         {
-            Log?.Write($"SERVER --> CLIENT [{Timestamp}], "
-                + $"{Encoding.UTF8.GetString(args.Data, 0, args.Data.Length)}\r\n===\r\n\r\n");
+            Log?.Write("SERVER --> CLIENT",
+                Encoding.UTF8.GetString(args.Data, 0, args.Data.Length));
         }
 
         private static void OnErrorDataReceived(object sender, DataReceivedEventArgs eventArgs)

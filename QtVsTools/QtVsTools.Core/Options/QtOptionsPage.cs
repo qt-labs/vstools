@@ -355,7 +355,8 @@ namespace QtVsTools.Core.Options
 
         [Category("QML Language Server")]
         [DisplayName("Log")]
-        [Description("Write exchanged LSP messages to log file in %TEMP%.")]
+        [Description("Write exchanged LSP messages to qtvstools.qmlls-*.log in "
+            + @"%LOCALAPPDATA%\QtProject\VisualStudio\Logs.")]
         [TypeConverter(typeof(EnableDisableConverter))]
         public bool QmlLanguageServerLogOption
         {
@@ -369,7 +370,7 @@ namespace QtVsTools.Core.Options
 
         [Category("QML Language Server")]
         [DisplayName("Log Size")]
-        [Description("Maximum size (in KB) of QML LSP log file.")]
+        [Description("Maximum size (in KB) of all QML LSP log files.")]
         public int QmlLanguageServerLogSizeOption
         {
             get => QmlLanguageServerLogSize;
