@@ -56,7 +56,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Test_Concurrent.cs" />
     <Compile Include="Test_IdleTaskManager.cs" />
-    <Compile Include="Test_LazyFactory.cs" />
     <Compile Include="Test_ProjectImporter.cs" />
     <Compile Include="Test_QmlLanguageServerManager.cs" />
     <Compile Include="Test_QtOptionsPage.cs" />

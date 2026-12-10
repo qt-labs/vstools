@@ -120,7 +120,6 @@
     <Compile Include="Common\Json\Serializable.cs" />
     <Compile Include="Common\Json\SerializableEnum.cs" />
     <Compile Include="Common\Json\Serializer.cs" />
-    <Compile Include="Common\LazyFactory.cs" />
     <Compile Include="Common\NativeAPI.cs" />
     <Compile Include="Common\PriorityQueue.cs" />
     <Compile Include="Common\Prototyped.cs" />
