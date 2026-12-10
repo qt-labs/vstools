@@ -15,6 +15,9 @@ namespace QtVsTools.Test.QtMsBuild.Build
 {
     public class TempProject : Disposable
     {
+        public static string QtProjectV304 => Combine(Properties.QtVsToolsDir,
+            "Tests", "ProjectFormats", "304", "QtProjectV304.vcxproj");
+
         public string ProjectFileName { get; private set; } = GetRandomFileName();
         public string ProjectDir { get; } = Combine(GetTempPath(), GetRandomFileName());
         public string ProjectPath => Combine(ProjectDir, ProjectFileName);

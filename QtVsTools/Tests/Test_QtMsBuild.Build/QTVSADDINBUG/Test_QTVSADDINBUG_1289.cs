@@ -15,7 +15,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
         public void QtVsAddinBug1289()
         {
             using var temp = new TempProject();
-            temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
+            temp.Clone(TempProject.QtProjectV304);
 
             string qtInstallDir = MsBuild.GetProperty(
                 temp.ProjectDir,

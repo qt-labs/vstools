@@ -15,7 +15,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
         public void QtVsAddinBug1283()
         {
             using var temp = new TempProject();
-            temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
+            temp.Clone(TempProject.QtProjectV304);
 
             var srcHeader = File.ReadAllText(Path.Combine(temp.ProjectDir, "QtProjectV304.h"));
 

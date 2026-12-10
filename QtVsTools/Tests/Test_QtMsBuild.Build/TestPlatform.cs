@@ -25,11 +25,16 @@ namespace QtVsTools.Test.QtMsBuild.Build
 
         public static string Arg => $"-p:Platform={Name}";
 
+        // The platform in configurations ('Debug|x64') and in <Platform>x64</Platform>, but not in
+        // paths such as ...\Hostx64\x64\...
+        private static readonly Regex AuthoredPlatformRegex = new(
+            $@"(?<=\|){AuthoredPlatform}\b|(?<=<Platform>){AuthoredPlatform}(?=</Platform>)");
+
         public static string Retarget(string text)
         {
             if (text is null || Name == AuthoredPlatform)
                 return text;
-            return Regex.Replace(text, $@"\b{AuthoredPlatform}\b", Name);
+            return AuthoredPlatformRegex.Replace(text, Name);
         }
 
         public static bool IsProjectFile(string path)
@@ -59,8 +64,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
         {
             try {
                 using var temp = new TempProject();
-                temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj",
-                    retarget: false);
+                temp.Clone(TempProject.QtProjectV304, retarget: false);
                 // QtInstallDir does not depend on the platform; evaluate as authored.
                 var qtDir = MsBuild.GetProperty(temp.ProjectDir, temp.ProjectPath,
                     "QtInstallDir", $"-p:Platform={AuthoredPlatform}", "-p:Configuration=Debug");
@@ -72,7 +76,10 @@ namespace QtVsTools.Test.QtMsBuild.Build
                     .Where(match => match.Success)
                     .Select(match => match.Groups[1].Value)
                     .FirstOrDefault();
-            } catch {
+            } catch (Exception exception) {
+                // Building for the host instead of the Qt architecture fails only when linking.
+                Console.WriteLine($"TestPlatform: cannot read QT_ARCH, building for the host "
+                    + $"architecture: {exception.Message}");
                 return null;
             }
         }

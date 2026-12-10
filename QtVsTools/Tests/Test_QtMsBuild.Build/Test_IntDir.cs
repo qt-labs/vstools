@@ -15,7 +15,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
         public void IntDir()
         {
             using var temp = new TempProject();
-            temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
+            temp.Clone(TempProject.QtProjectV304);
             var xml = ProjectRootElement.Open(temp.ProjectPath);
             var props = xml.AddPropertyGroup();
             props.AddProperty("OldIntDir", "$(IntDir)");

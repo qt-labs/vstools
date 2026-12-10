@@ -14,7 +14,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
         public void StdAfx()
         {
             using var temp = new TempProject();
-            temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
+            temp.Clone(TempProject.QtProjectV304);
             var xml = ProjectRootElement.Open(temp.ProjectPath);
             Assert.IsNotNull(xml);
             var cppItemDef = xml.AddItemDefinitionGroup()

@@ -17,7 +17,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
         public void QtQmlStaticGatherQmlPaths()
         {
             using var temp = new TempProject();
-            temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
+            temp.Clone(TempProject.QtProjectV304);
 
             File.WriteAllText($@"{temp.ProjectDir}\QtProjectV304.qrc", @"
 <RCC>
@@ -61,7 +61,7 @@ namespace QtVsTools.Test.QtMsBuild.Build
         public void QtQmlStaticGenerateImportFile()
         {
             using var temp = new TempProject();
-            temp.Clone($@"{Properties.QtVsToolsDir}Tests\ProjectFormats\304\QtProjectV304.vcxproj");
+            temp.Clone(TempProject.QtProjectV304);
 
             File.WriteAllText($@"{temp.ProjectDir}\QtProjectV304.qrc", @"
 <RCC>
