@@ -77,7 +77,6 @@
   <ItemGroup>
     <T4Template Include="Properties\AssemblyInfo.cs">
       <OutputFile>Properties\AssemblyInfo.tt.cs</OutputFile>
-      <DependsOn>$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
     </T4Template>
     <Compile Include="Properties\AssemblyInfo.tt.cs">
       <AutoGen>True</AutoGen>
@@ -98,7 +97,6 @@
     </None>
     <T4Template Include="lib.vstemplate_TT">
       <OutputFile>lib.vstemplate</OutputFile>
-      <DependsOn>$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
     </T4Template>
     <VSTemplate Include="lib.vstemplate">
       <SubType>Designer</SubType>

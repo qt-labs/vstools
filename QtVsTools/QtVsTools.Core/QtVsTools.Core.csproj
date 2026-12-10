@@ -213,7 +213,6 @@
     <Compile Include="OutputWindowPane.cs" />
     <T4Template Include="Properties\AssemblyInfo.cs">
       <OutputFile>Properties\AssemblyInfo.tt.cs</OutputFile>
-      <DependsOn>$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
     </T4Template>
     <Compile Include="ProjectImport\ProjectImporter.cs" />
     <Compile Include="ProjectImport\QMakeWrapper.cs" />
@@ -234,7 +233,6 @@
     <Compile Include="MsBuild\VcPropertyStorageProvider.cs" />
     <T4Template Include="Version.cs">
       <OutputFile>Version.tt.cs</OutputFile>
-      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
     </T4Template>
     <Compile Include="Version.tt.cs">
       <AutoGen>True</AutoGen>

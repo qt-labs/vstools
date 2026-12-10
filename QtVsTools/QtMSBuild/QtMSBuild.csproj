@@ -85,7 +85,6 @@
     </Content>
     <T4Template Include="Properties\AssemblyInfo.cs">
       <OutputFile>Properties\AssemblyInfo.tt.cs</OutputFile>
-      <DependsOn>$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
     </T4Template>
     <Compile Include="ITaskLoggingHelper.cs" />
     <Compile Include="Properties\AssemblyInfo.tt.cs">
@@ -164,7 +163,6 @@
     </Content>
     <T4Template Include="QtMSBuild\moc\qtmoc_v3.xml_TT">
       <OutputFile>moc\qtmoc_v3.xml</OutputFile>
-      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
     </T4Template>
     <Content Include="QtMSBuild\moc\qtmoc_v3.xml">
@@ -176,7 +174,6 @@
     </Content>
     <T4Template Include="QtMSBuild\moc\qtmoc_cl.targets_TT">
       <OutputFile>moc\qtmoc_cl.targets</OutputFile>
-      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
     </T4Template>
     <Content Include="QtMSBuild\moc\qtmoc_cl.targets">
@@ -238,7 +235,6 @@
     </Content>
     <T4Template Include="QtMSBuild\rcc\qtrcc_v3.xml_TT">
       <OutputFile>rcc\qtrcc_v3.xml</OutputFile>
-      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
     </T4Template>
     <Content Include="QtMSBuild\rcc\qtrcc_v3.xml">
@@ -250,7 +246,6 @@
     </Content>
     <T4Template Include="QtMSBuild\rcc\qtrcc_cl.targets_TT">
       <OutputFile>rcc\qtrcc_cl.targets</OutputFile>
-      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
     </T4Template>
     <Content Include="QtMSBuild\rcc\qtrcc_cl.targets">
@@ -281,7 +276,6 @@
     </Content>
     <T4Template Include="QtMSBuild\repc\qtrepc_v3.xml_TT">
       <OutputFile>repc\qtrepc_v3.xml</OutputFile>
-      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
     </T4Template>
     <Content Include="QtMSBuild\repc\qtrepc_v3.xml">
@@ -293,7 +287,6 @@
     </Content>
     <T4Template Include="QtMSBuild\repc\qtrepc_cl.targets_TT">
       <OutputFile>repc\qtrepc_cl.targets</OutputFile>
-      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
     </T4Template>
     <Content Include="QtMSBuild\repc\qtrepc_cl.targets">
@@ -423,7 +416,6 @@
   <ItemGroup>
     <T4Template Include="QtMSBuild\qt_tasks.targets_TT">
       <OutputFile>qt_tasks.targets</OutputFile>
-      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
     </T4Template>
     <Content Include="QtMSBuild\qt_tasks.targets">
@@ -435,7 +427,6 @@
     <T4Template Include="$(QtVsToolsDir)\vstools.pri_TT">
       <Link>vstools.pri_TT</Link>
       <OutputFile>$(QtVsToolsDir)\vstools.pri</OutputFile>
-      <DependsOn>$(QtVsToolsDir)\version.targets;$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
       <SubType>Designer</SubType>
     </T4Template>
     <None Include="$(QtVsToolsDir)\vstools.pri">

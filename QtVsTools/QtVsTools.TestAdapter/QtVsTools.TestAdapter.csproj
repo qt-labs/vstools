@@ -109,7 +109,6 @@
     <Content Include="QtVsTools.TestAdapter.ico" />
     <T4Template Include="Properties\AssemblyInfo.cs">
       <OutputFile>Properties\AssemblyInfo.tt.cs</OutputFile>
-      <DependsOn>$(QtVsToolsDir)\version.tt;$(QtVsToolsDir)\common.tt</DependsOn>
     </T4Template>
     <Compile Include="Binary.cs" />
     <Compile Include="Logger.cs" />
