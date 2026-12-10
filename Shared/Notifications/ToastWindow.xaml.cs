@@ -71,6 +71,7 @@ namespace Qt.VisualStudio.Shared.Notifications
             };
 
             Loaded += OnLoaded;
+            SizeChanged += OnWindowSizeChanged;
             Closed += OnClosed;
             MouseEnter += (_, _) => dismissTimer.Stop();
             MouseLeave += (_, _) =>
@@ -112,6 +113,7 @@ namespace Qt.VisualStudio.Shared.Notifications
                 displayDuration, log);
             toast.AttachToOwner(owner);
             toast.Show();
+            log.Verbose($"Notifications: toast shown: {title}");
             return true;
         }
 
@@ -164,12 +166,12 @@ namespace Qt.VisualStudio.Shared.Notifications
             locationChangeDebounce.Stop();
 
             ownerLocationChangedHandler = OnOwnerLocationChanged;
-            ownerSizeChangedHandler = OnOwnerSizeChanged;
+            ownerSizeChangedHandler = OnWindowSizeChanged;
             ownerWindow.LocationChanged += ownerLocationChangedHandler;
             ownerWindow.SizeChanged += ownerSizeChangedHandler;
         }
 
-        private void OnOwnerSizeChanged(object sender, SizeChangedEventArgs e)
+        private void OnWindowSizeChanged(object sender, SizeChangedEventArgs e)
         {
             ThreadHelper.ThrowIfNotOnUIThread();
             PositionWindow();
@@ -193,41 +195,22 @@ namespace Qt.VisualStudio.Shared.Notifications
         {
             ThreadHelper.ThrowIfNotOnUIThread();
 
-            var mainWindow = Application.Current?.MainWindow;
-            if (mainWindow == null || !IsVsMainWindow(mainWindow))
-                return null;
-
-            var hwnd = new WindowInteropHelper(mainWindow).Handle;
-            if (!NativeMethods.IsWindow(hwnd) || !NativeMethods.IsWindowVisible(hwnd))
-                return null;
-
-            return mainWindow;
-        }
-
-        private static bool IsVsMainWindow(Window? mainWindow)
-        {
-            ThreadHelper.ThrowIfNotOnUIThread();
-
-            return mainWindow is { IsVisible: true }
-                && IsDteMainWindow(mainWindow)
-                && VisualTreeHelper.GetChildrenCount(mainWindow) >= 1;
-        }
-
-        private static bool IsDteMainWindow(Window mainWindow)
-        {
-            ThreadHelper.ThrowIfNotOnUIThread();
-
             try {
                 if (Package.GetGlobalService(typeof(EnvDTE.DTE)) is not EnvDTE.DTE dte)
-                    return false;
-                if (dte.MainWindow?.Visible != true)
-                    return false;
-                return new WindowInteropHelper(mainWindow).Handle == dte.MainWindow.HWnd;
-            } catch (Exception) {
-                return false;
+                    return null;
+                if (dte.MainWindow is not { Visible: true } mainWindow)
+                    return null;
+
+                var hwnd = mainWindow.HWnd;
+                if (!NativeMethods.IsWindow(hwnd) || !NativeMethods.IsWindowVisible(hwnd))
+                    return null;
+
+                return HwndSource.FromHwnd(hwnd)?.RootVisual is Window { IsVisible: true } owner
+                    && VisualTreeHelper.GetChildrenCount(owner) >= 1 ? owner : null;
+            } catch (COMException) {
+                return null;
             }
         }
-
         private static async Task WaitForMainWindowVisibleAsync(CancellationToken ct)
         {
             await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(ct);
@@ -301,45 +284,38 @@ namespace Qt.VisualStudio.Shared.Notifications
         {
             ThreadHelper.ThrowIfNotOnUIThread();
 
-            var owner = ownerWindow;
-            if (owner == null || !IsVsMainWindow(owner))
+            if (!IsLoaded || closing || ownerWindow is not { IsVisible: true } owner)
                 return;
 
-            var left = (int)owner.Left;
-            var top = (int)owner.Top;
-
-            var ownerWidth = (int)(owner.ActualWidth > 0 ? owner.ActualWidth : owner.Width);
-            var ownerHeight = (int)(owner.ActualHeight > 0 ? owner.ActualHeight : owner.Height);
-
-            if (SpansDpiBoundary(left, top, ownerWidth, ownerHeight)) {
-                if (IsVisible)
-                    Hide();
+            var ownerHandle = new WindowInteropHelper(owner).Handle;
+            var toastHandle = new WindowInteropHelper(this).Handle;
+            if (ownerHandle == IntPtr.Zero || toastHandle == IntPtr.Zero)
                 return;
-            }
 
-            var toastHeight = (int)(ActualHeight > 0 ? ActualHeight : Height);
+            var monitor = NativeMethods.MonitorFromWindow(ownerHandle,
+                NativeMethods.MonitorDefaultToNearest);
+            if (monitor == IntPtr.Zero)
+                return;
+            var info = new MonitorInfo { Size = Marshal.SizeOf<MonitorInfo>() };
+            if (!NativeMethods.GetMonitorInfo(monitor, ref info))
+                return;
+            if (!NativeMethods.GetWindowRect(ownerHandle, out var ownerBounds))
+                return;
 
-            Left = left + ownerWidth - (int)Width - (int)RightMargin;
-            Top = top + ownerHeight - toastHeight - (int)BottomMargin;
+            // Maximized window bounds can include resize borders outside the work area.
+            var bounds = info.WorkArea;
+            var dpi = VisualTreeHelper.GetDpi(owner);
+            var right = Math.Min(ownerBounds.Right, bounds.Right);
+            var bottom = Math.Min(ownerBounds.Bottom, bounds.Bottom);
+            var x = Math.Max(bounds.Left, right - (int)Math.Ceiling(
+                (ActualWidth + RightMargin) * dpi.DpiScaleX));
+            var y = Math.Max(bounds.Top, bottom - (int)Math.Ceiling(
+                (ActualHeight + BottomMargin) * dpi.DpiScaleY));
 
-            if (!IsVisible && !closing)
-                Show();
+            NativeMethods.SetWindowPos(toastHandle, IntPtr.Zero, x, y, 0, 0,
+                NativeMethods.SwpNoSize | NativeMethods.SwpNoZOrder | NativeMethods.SwpNoActivate);
         }
 
-        private static bool SpansDpiBoundary(int left, int top, int width, int height)
-        {
-            var topLeft = new NativePoint(left, top);
-            var bottomRight = new NativePoint(left + width, top + height);
-
-            var monitorTopLeft = NativeMethods.MonitorFromPoint(topLeft, 2u);
-            var monitorBottomRight = NativeMethods.MonitorFromPoint(bottomRight, 2u);
-            if (monitorTopLeft == monitorBottomRight)
-                return false;
-
-            NativeMethods.GetDpiForMonitor(monitorTopLeft, 0, out var dpiTl, out _);
-            NativeMethods.GetDpiForMonitor(monitorBottomRight, 0, out var dpiBr, out _);
-            return dpiTl != dpiBr;
-        }
 
         private void BeginCloseAnimation()
         {
@@ -415,20 +391,30 @@ namespace Qt.VisualStudio.Shared.Notifications
             => BeginCloseAnimation();
 
         [StructLayout(LayoutKind.Sequential)]
-        private struct NativePoint
+        private struct NativeRect
         {
-            public int X;
-            public int Y;
+            public int Left;
+            public int Top;
+            public int Right;
+            public int Bottom;
+        }
 
-            public NativePoint(int x, int y)
-            {
-                X = x;
-                Y = y;
-            }
+        [StructLayout(LayoutKind.Sequential)]
+        private struct MonitorInfo
+        {
+            public int Size;
+            public NativeRect MonitorArea;
+            public NativeRect WorkArea;
+            public uint Flags;
         }
 
         private static class NativeMethods
         {
+            public const uint MonitorDefaultToNearest = 2;
+            public const uint SwpNoSize = 0x0001;
+            public const uint SwpNoZOrder = 0x0004;
+            public const uint SwpNoActivate = 0x0010;
+
             [DllImport("user32.dll")]
             [return: MarshalAs(UnmanagedType.Bool)]
             public static extern bool IsWindow(IntPtr hWnd);
@@ -438,19 +424,29 @@ namespace Qt.VisualStudio.Shared.Notifications
             public static extern bool IsWindowVisible(IntPtr hWnd);
 
             [DllImport("user32.dll")]
-            public static extern IntPtr MonitorFromPoint(NativePoint pt, uint dwFlags);
+            public static extern IntPtr MonitorFromWindow(IntPtr hWnd, uint flags);
 
-            [DllImport("shcore.dll")]
-            public static extern int GetDpiForMonitor(IntPtr mon, int type, out uint x, out uint y);
+            [DllImport("user32.dll", EntryPoint = "GetMonitorInfoW")]
+            [return: MarshalAs(UnmanagedType.Bool)]
+            public static extern bool GetMonitorInfo(IntPtr monitor, ref MonitorInfo info);
+
+            [DllImport("user32.dll")]
+            [return: MarshalAs(UnmanagedType.Bool)]
+            public static extern bool GetWindowRect(IntPtr hWnd, out NativeRect bounds);
+
+            [DllImport("user32.dll")]
+            [return: MarshalAs(UnmanagedType.Bool)]
+            public static extern bool SetWindowPos(IntPtr hWnd, IntPtr insertAfter, int x, int y,
+                int width, int height, uint flags);
         }
+
 
         private sealed class MainWindowVisibilityEvents : IVsShellPropertyEvents
         {
             private readonly IVsShell vsShell;
             private readonly TaskCompletionSource<object?> wait;
 
-            public MainWindowVisibilityEvents(IVsShell vsShell,
-                TaskCompletionSource<object?> wait)
+            public MainWindowVisibilityEvents(IVsShell vsShell, TaskCompletionSource<object?> wait)
             {
                 this.vsShell = vsShell;
                 this.wait = wait;
