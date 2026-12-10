@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Copyright (C) 2026 The Qt Company Ltd.
+ SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+-->
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Extern href="stdidcmd.h"/>
+  <Extern href="vsshlids.h"/>
+  <Include href="VSGlobals.vsct"/>
+
+  <Commands package="Package">
+    <Menus>
+      <Menu guid="CommandSet" id="QtMainMenu" priority="0x0100" type="Menu">
+        <Parent guid="CommandSet" id="ExtensionMenuGroup"/>
+        <Strings>
+          <ButtonText>Qt VS Tools</ButtonText>
+        </Strings>
+      </Menu>
+    </Menus>
+    <Groups>
+      <Group guid="CommandSet" id="ExtensionMenuGroup" priority="0x0000">
+        <Parent guid="VSMainMenu" id="Extensions"/>
+      </Group>
+      <Group guid="CommandSet" id="VersionGroup" priority="0x0000">
+        <Parent guid="CommandSet" id="QtMainMenu"/>
+      </Group>
+      <Group guid="CommandSet" id="InstallGroup" priority="0x0100">
+        <Parent guid="CommandSet" id="QtMainMenu"/>
+      </Group>
+    </Groups>
+    <Buttons>
+      <Button guid="CommandSet" id="Version" priority="0x0100" type="Button">
+        <Parent guid="CommandSet" id="VersionGroup"/>
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <CommandFlag>DefaultDisabled</CommandFlag>
+        <CommandFlag>NoCustomize</CommandFlag>
+        <Strings>
+          <ButtonText>Qt Visual Studio Tools version 3.99.0</ButtonText>
+        </Strings>
+      </Button>
+      <Button guid="CommandSet" id="InstallUnifiedPackage" priority="0x0100" type="Button">
+        <Parent guid="CommandSet" id="InstallGroup"/>
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <Strings>
+          <ButtonText>Install Qt Visual Studio Tools (unified)...</ButtonText>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+
+  <Symbols>
+    <GuidSymbol name="Package" value="{af5925a1-2ba9-4ed1-b78b-3d1a7ab54983}"/>
+    <GuidSymbol name="CommandSet" value="{250475de-2ee5-43fe-bc69-d909fe69ef65}">
+      <IDSymbol name="ExtensionMenuGroup" value="0x1000"/>
+      <IDSymbol name="QtMainMenu" value="0x1001"/>
+      <IDSymbol name="VersionGroup" value="0x1002"/>
+      <IDSymbol name="InstallGroup" value="0x1003"/>
+      <IDSymbol name="InstallUnifiedPackage" value="0x0100"/>
+      <IDSymbol name="Version" value="0x0101"/>
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>
