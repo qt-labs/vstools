@@ -25,7 +25,6 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Commands
 
         public override async Task ExecuteCommandAsync(IClientContext context, CancellationToken ct)
         {
-#if WINDOWS_DESKTOP
             var providerClsidType = Type.GetTypeFromCLSID(
                 new Guid(VsUserNotificationProvider.ProviderGuidString));
             if (providerClsidType != null)
@@ -62,7 +61,6 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Commands
                     PromptOptions.OK,
                     ct);
             }
-#endif
         }
     }
 }

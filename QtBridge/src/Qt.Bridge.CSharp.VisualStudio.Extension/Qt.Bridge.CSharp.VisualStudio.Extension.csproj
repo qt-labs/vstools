@@ -8,24 +8,25 @@
   <Import Project="..\..\..\Shared\Logging\Logging.props" />
 
   <PropertyGroup>
-    <IsWindowsBuild>$([MSBuild]::IsOsPlatform('Windows'))</IsWindowsBuild>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <VsixDeployOnDebug>true</VsixDeployOnDebug>
+    <TargetVsixContainerName>Qt.Bridge.CSharp.vsix</TargetVsixContainerName>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>12</LangVersion>
     <VssdkCompatibleExtension>true</VssdkCompatibleExtension>
     <NoWarn>$(NoWarn);VSEXTPREVIEW_LSP;VSEXTPREVIEW_SETTINGS</NoWarn>
-    <GeneratePkgDefFile>false</GeneratePkgDefFile>
-    <RegisterWithCodebase>false</RegisterWithCodebase>
     <!--
       The new extensibility Build SDK disables pkgdef generation by default; re-enable it so
       [PackageRegistration]/[ProvideOptionPage] attributes produce a .pkgdef in the VSIX.
     -->
-    <GeneratePkgDefFile Condition="'$(IsWindowsBuild)' == 'true'">true</GeneratePkgDefFile>
+    <GeneratePkgDefFile>true</GeneratePkgDefFile>
     <!--
       RegisterWithCodebase emits a CodeBase entry so VS can locate the assembly when loading
       ExtensionPackage.
     -->
-    <RegisterWithCodebase Condition="'$(IsWindowsBuild)' == 'true'">true</RegisterWithCodebase>
+    <RegisterWithCodebase>true</RegisterWithCodebase>
 
     <!--
       The templates package embedded in the VSIX. Without a path, the build packs the
@@ -40,35 +41,14 @@
       >0.5.0</QtBridgeTemplatesVersion>
   </PropertyGroup>
 
-  <Choose>
-    <When Condition="'$(IsWindowsBuild)' == 'true'">
-      <PropertyGroup>
-        <TargetFramework>net472</TargetFramework>
-        <GeneratePkgDefFile>true</GeneratePkgDefFile>
-        <RegisterWithCodebase>true</RegisterWithCodebase>
-        <UseWPF>true</UseWPF>
-        <VsixDeployOnDebug>true</VsixDeployOnDebug>
-        <TargetVsixContainerName>Qt.Bridge.CSharp.vsix</TargetVsixContainerName>
-        <DefineConstants>$(DefineConstants);WINDOWS_DESKTOP</DefineConstants>
-      </PropertyGroup>
-
-      <ItemGroup>
-        <PackageReference Include="Microsoft.VisualStudio.Extensibility.Sdk" Version="17.14.40608" PrivateAssets="all" />
-        <PackageReference Include="Microsoft.VisualStudio.Extensibility.Build" Version="17.14.40608" PrivateAssets="all" />
-        <PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.14.40265" ExcludeAssets="runtime" />
-        <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.14.2142" PrivateAssets="all" />
-        <PackageReference Include="System.Threading.Channels" Version="8.0.0" />
-        <Reference Include="Microsoft.VisualStudio.Utilities" />
-      </ItemGroup>
-    </When>
-
-    <Otherwise>
-      <PropertyGroup>
-        <TargetFramework>net8.0</TargetFramework>
-        <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-      </PropertyGroup>
-    </Otherwise>
-  </Choose>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Extensibility.Sdk" Version="17.14.40608" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.VisualStudio.Extensibility.Build" Version="17.14.40608" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.14.40265" ExcludeAssets="runtime" />
+    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.14.2142" PrivateAssets="all" />
+    <PackageReference Include="System.Threading.Channels" Version="8.0.0" />
+    <Reference Include="Microsoft.VisualStudio.Utilities" />
+  </ItemGroup>
 
   <ItemGroup>
     <None Remove=".vsextension\string-resources.json" />
@@ -123,7 +103,7 @@
                       Overwrite="true" WriteOnlyWhenDifferent="true" />
   </Target>
 
-  <ItemGroup Condition="'$(IsWindowsBuild)' == 'true' AND '$(QtBridgeTemplatesPackagePath)' == ''
+  <ItemGroup Condition="'$(QtBridgeTemplatesPackagePath)' == ''
       AND !Exists('$(QtBridgeTemplatesProjectPath)')">
     <PackageDownload Include="QtGroup.Qt.Bridge.CSharp.Templates"
       Version="[$(QtBridgeTemplatesVersion)]" />
@@ -131,7 +111,7 @@
 
   <Target Name="UseDownloadedQtBridgeTemplatesPackage"
           BeforeTargets="PreCreateVsixContainer"
-          Condition="'$(IsWindowsBuild)' == 'true' AND '$(QtBridgeTemplatesPackagePath)' == ''
+          Condition="'$(QtBridgeTemplatesPackagePath)' == ''
             AND !Exists('$(QtBridgeTemplatesProjectPath)')">
     <PropertyGroup>
       <QtBridgeTemplatesPackagePath
@@ -142,7 +122,7 @@
   <!-- Packs into a directory of its own, so that it holds exactly one package. -->
   <Target Name="EnsureQtBridgeTemplatesPackage"
           BeforeTargets="PreCreateVsixContainer"
-          Condition="'$(IsWindowsBuild)' == 'true' AND '$(QtBridgeTemplatesPackagePath)' == ''
+          Condition="'$(QtBridgeTemplatesPackagePath)' == ''
             AND Exists('$(QtBridgeTemplatesProjectPath)')">
     <PropertyGroup>
       <_QtTemplatesPackDir>$(MSBuildThisFileDirectory)$(IntermediateOutputPath)templates\</_QtTemplatesPackDir>
@@ -160,8 +140,7 @@
   </Target>
 
   <Target Name="PreCreateVsixContainer"
-          BeforeTargets="GetVsixSourceItems"
-          Condition="'$(IsWindowsBuild)' == 'true'">
+          BeforeTargets="GetVsixSourceItems">
     <Error Text="No template package found at '$(QtBridgeTemplatesPackagePath)'."
       Condition="!Exists('$(QtBridgeTemplatesPackagePath)')" />
     <ItemGroup>
@@ -172,8 +151,7 @@
   </Target>
 
   <Target Name="UpdateVsixManifestVersion"
-          AfterTargets="DetokenizeVsixManifestFile"
-          Condition="'$(IsWindowsBuild)' == 'true'">
+          AfterTargets="DetokenizeVsixManifestFile">
     <XmlPoke XmlInputPath="$(IntermediateVsixManifest)"
              Query="/vs:PackageManifest/vs:Metadata/vs:Identity/@Version"
              Namespaces="&lt;Namespace Prefix='vs' Uri='http://schemas.microsoft.com/developer/vsx-schema/2011' /&gt;"
@@ -200,12 +178,5 @@
   </ItemGroup>
 
   <Import Project="build\PatchSettingsRegistration.targets" />
-
-  <Target Name="ReportNonWindowsStubBuild"
-          BeforeTargets="CoreCompile"
-          Condition="'$(IsWindowsBuild)' != 'true'">
-    <Message Importance="High"
-             Text="$(MSBuildProjectName): building placeholder assembly on non-Windows host; VSIX packaging is disabled." />
-  </Target>
 
 </Project>

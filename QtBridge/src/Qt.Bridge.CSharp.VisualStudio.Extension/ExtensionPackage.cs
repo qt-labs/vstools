@@ -10,9 +10,7 @@ using Microsoft.VisualStudio.Shell.Interop;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Diagnostics;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Notifications;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Settings;
-#if WINDOWS_DESKTOP
 using Qt.Bridge.CSharp.VisualStudio.Extension.Settings.Notifications;
-#endif
 using Qt.Bridge.CSharp.VisualStudio.Extension.Settings.QmlLanguageServer;
 using Qt.Bridge.CSharp.VisualStudio.Extension.WhatsNew;
 
@@ -24,21 +22,17 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
     [ProvideOptionPage(typeof(QmlLanguageServerOptionsPage), "Qt Bridge for C#",
         "QML Language Server", 0, 0, true, SupportsProfiles = true,
         IsInUnifiedSettings = true)]
-#if WINDOWS_DESKTOP
     [ProvideOptionPage(typeof(NotificationOptionsPage), "Qt Bridge for C#",
         "Notifications", 0, 0, true, SupportsProfiles = false,
         IsInUnifiedSettings = true)]
     [ProvideService(typeof(IQmlBuildNotificationSettingsService), IsCacheable = true)]
     [ProvideService(typeof(VsUserNotificationProvider), IsCacheable = true)]
-#endif
     [ProvideSettingsManifest(PackageRelativeManifestFile = "QtBridge.registration.json")]
     [ProvideAutoLoad(VSConstants.UICONTEXT.ShellInitialized_string,
         PackageAutoLoadFlags.BackgroundLoad)]
     [PackageRegistration(UseManagedResourcesOnly = true, AllowsBackgroundLoading = true)]
     public sealed class ExtensionPackage : AsyncPackage
-#if WINDOWS_DESKTOP
         , IOleCommandTarget
-#endif
     {
         internal const string PackageGuidString = "D4E5F6A7-B8C9-4D2E-8F1A-3B5C7D9E1F2A";
 
@@ -46,12 +40,10 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
 
         public static ExtensionPackage? Instance { get; private set; }
 
-#if WINDOWS_DESKTOP
         private VsUserNotificationProvider? userNotificationProvider;
         private ToolWindowNotificationService? toolWindowNotificationSvc;
         private uint toolWindowNotificationCommandTargetCookie;
         internal IToolWindowNotificationService? ToolWindowNotifications => toolWindowNotificationSvc;
-#endif
         internal WhatsNewLifecycleService? WhatsNewLifecycle { get; private set; }
 
         protected override async Task InitializeAsync(
@@ -59,23 +51,19 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
             IProgress<ServiceProgressData> progress)
         {
             Instance = this;
-#if WINDOWS_DESKTOP
             AddService(typeof(IQmlBuildNotificationSettingsService),
                 CreateQmlBuildNotificationExternalSettingsServiceAsync,
                 promote: true);
             AddService(typeof(VsUserNotificationProvider),
                 CreateVsUserNotificationProviderAsync,
                 promote: true);
-#endif
             await base.InitializeAsync(cancellationToken, progress);
             await JoinableTaskFactory.SwitchToMainThreadAsync(cancellationToken);
 
             QmlLanguageServerPage = (QmlLanguageServerOptionsPage)GetDialogPage(
                 typeof(QmlLanguageServerOptionsPage));
             VSColorTheme.ThemeChanged += OnVsThemeChanged;
-#if WINDOWS_DESKTOP
             await InitializeToolWindowNotificationCommandsAsync(cancellationToken);
-#endif
             await InitializeWhatsNewLifecycleAsync(cancellationToken);
         }
 
@@ -92,15 +80,12 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
         private async Task DisposeAsync()
         {
             await JoinableTaskFactory.SwitchToMainThreadAsync();
-#if WINDOWS_DESKTOP
             UnregisterToolWindowNotificationCommandTarget();
-#endif
             VSColorTheme.ThemeChanged -= OnVsThemeChanged;
         }
 
         private async Task InitializeWhatsNewLifecycleAsync(CancellationToken cancellationToken)
         {
-#if WINDOWS_DESKTOP
             var log = BridgeLog.Create();
             var toastNotifications = new ToastNotificationService(
                 new InfoBarNotificationService(log),
@@ -113,12 +98,8 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
                 log);
 
             await WhatsNewLifecycle.InitializeAsync(cancellationToken);
-#else
-            await Task.CompletedTask;
-#endif
         }
 
-#if WINDOWS_DESKTOP
         private Task<object?> CreateQmlBuildNotificationExternalSettingsServiceAsync(
             IAsyncServiceContainer container,
             CancellationToken cancellationToken,
@@ -255,7 +236,6 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
                     DisposalToken);
             });
         }
-#endif
 
         private void OnVsThemeChanged(ThemeChangedEventArgs e)
         {

@@ -40,7 +40,6 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Notifications
             NotificationAction? secondary,
             Func<ToastCloseReason, CancellationToken, Task>? onClosed)
         {
-#if WINDOWS_DESKTOP
             try {
                 await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(ct);
                 return await ToastWindow.TryShowAsync(title, detail, primary, secondary, onClosed,
@@ -49,10 +48,6 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.Notifications
                 log.Warning($"Toast notification failed: {ex.Message}");
                 return false;
             }
-#else
-            await Task.CompletedTask;
-            return false;
-#endif
         }
     }
 }

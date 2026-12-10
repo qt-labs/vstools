@@ -6,9 +6,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <IsWindows Condition="'$(IsWindows)' == ''">$([MSBuild]::IsOsPlatform('Windows'))</IsWindows>
-    <TargetFramework Condition="'$(IsWindows)' == 'True'">net472</TargetFramework>
-    <TargetFramework Condition="'$(IsWindows)' != 'True'">net8.0</TargetFramework>
+    <TargetFramework>net48</TargetFramework>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -20,15 +18,8 @@
     <PackageReference Include="MSTest" Version="3.10.4" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(IsWindows)' == 'True'">
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Qt.Bridge.CSharp.VisualStudio.Extension\Qt.Bridge.CSharp.VisualStudio.Extension.csproj" />
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(IsWindows)' != 'True'">
-    <Compile Remove="Test_LoggingOptions.cs" />
-    <Compile Remove="Test_QmlBuildNotificationSettings.cs" />
-    <Compile Remove="Test_EvaluatedProject.cs" />
-    <Compile Remove="Test_SemanticTokenCapabilitiesFilter.cs" />
   </ItemGroup>
 
   <ItemGroup>
