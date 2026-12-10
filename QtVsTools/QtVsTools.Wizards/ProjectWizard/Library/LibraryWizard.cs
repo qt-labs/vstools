@@ -24,17 +24,17 @@ namespace QtVsTools.Wizards.ProjectWizard
             [String("cmake_static")] CMakeStatic
         }
 
-        protected override WizardData WizardData => Lazy.Get(() =>
-            WizardData, () => new WizardData
-            {
-                DefaultModules = new List<string> { "QtCore" }
-            });
+        protected override WizardData WizardData { get; } = new WizardData
+        {
+            DefaultModules = new List<string> { "QtCore" }
+        };
 
         readonly List<string> LibExtraDefines = new();
         protected override IEnumerable<string> ExtraDefines => LibExtraDefines;
 
-        protected override WizardWindow WizardWindow => Lazy.Get(() =>
-            WizardWindow, () => new WizardWindow(title: "Qt Class Library Wizard")
+        private WizardWindow wizardWindow;
+        protected override WizardWindow WizardWindow => wizardWindow ??=
+            new WizardWindow(title: "Qt Class Library Wizard")
             {
                 new WizardIntroPage {
                     Data = WizardData,
@@ -69,7 +69,7 @@ namespace QtVsTools.Wizards.ProjectWizard
                     FinishButtonEnabled = true,
                     CancelButtonEnabled = true
                 }
-            });
+            };
 
         protected override void BeforeWizardRun()
         {

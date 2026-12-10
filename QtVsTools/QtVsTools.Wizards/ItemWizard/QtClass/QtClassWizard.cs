@@ -39,17 +39,17 @@ namespace QtVsTools.Wizards.ItemWizard
             [String("namespaceend")] NamespaceEnd
         }
 
-        protected override WizardData WizardData => Lazy.Get(() =>
-            WizardData, () => new WizardData
-            {
-                InsertQObjectMacro = true,
-                LowerCaseFileNames = false,
-                UsePrecompiledHeader = false,
-                DefaultModules = new List<string> { "core" }
-            });
+        protected override WizardData WizardData { get; } = new WizardData
+        {
+            InsertQObjectMacro = true,
+            LowerCaseFileNames = false,
+            UsePrecompiledHeader = false,
+            DefaultModules = new List<string> { "core" }
+        };
 
-        protected override WizardWindow WizardWindow => Lazy.Get(() =>
-            WizardWindow, () => new WizardWindow(title: "Qt Class Wizard")
+        private WizardWindow wizardWindow;
+        protected override WizardWindow WizardWindow => wizardWindow ??=
+            new WizardWindow(title: "Qt Class Wizard")
             {
                 new WizardIntroPage
                 {
@@ -73,7 +73,7 @@ namespace QtVsTools.Wizards.ItemWizard
                     FinishButtonEnabled = true,
                     CancelButtonEnabled = true
                 }
-            });
+            };
 
         protected override void BeforeWizardRun()
         {

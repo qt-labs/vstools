@@ -19,7 +19,6 @@ namespace QtVsTools.Wizards.ProjectWizard
     using Common;
     using Core;
     using Core.MsBuild;
-    using QtVsTools.Common;
     using QtVsTools.Core.Common;
     using VisualStudio;
 
@@ -56,8 +55,6 @@ namespace QtVsTools.Wizards.ProjectWizard
 
     public abstract partial class ProjectTemplateWizard : IWizard
     {
-        protected LazyFactory Lazy { get; } = new();
-
         private readonly WhereConfig WhereConfig_SelectAll = x => true;
 
         protected struct ItemProperty
@@ -120,22 +117,20 @@ namespace QtVsTools.Wizards.ProjectWizard
         private Dictionary<string, string> ParameterValues { get; set; }
         protected DTE Dte { get; private set; }
 
-        protected virtual ItemDef PrecompiledHeader => Lazy.Get(() =>
-            PrecompiledHeader, () => new ItemDef
-            {
-                ItemType = "ClInclude",
-                Include = "stdafx.h",
-                Filter = "Header Files"
-            });
+        protected virtual ItemDef PrecompiledHeader { get; } = new ItemDef
+        {
+            ItemType = "ClInclude",
+            Include = "stdafx.h",
+            Filter = "Header Files"
+        };
 
-        protected virtual ItemDef PrecompiledHeaderSource => Lazy.Get(() =>
-            PrecompiledHeaderSource, () => new ItemDef
-            {
-                ItemType = "ClCompile",
-                Include = "stdafx.cpp",
-                Properties = new ItemProperty("PrecompiledHeader", "Create"),
-                Filter = "Source Files"
-            });
+        protected virtual ItemDef PrecompiledHeaderSource { get; } = new ItemDef
+        {
+            ItemType = "ClCompile",
+            Include = "stdafx.cpp",
+            Properties = new ItemProperty("PrecompiledHeader", "Create"),
+            Filter = "Source Files"
+        };
 
         protected class TemplateParameters
         {
@@ -191,8 +186,9 @@ namespace QtVsTools.Wizards.ProjectWizard
             [String("safeitemname")] SafeItemName
         }
 
-        protected TemplateParameters Parameter => Lazy.Get(() =>
-            Parameter, () => new TemplateParameters { Template = this });
+        private TemplateParameters parameter;
+        protected TemplateParameters Parameter => parameter ??=
+            new TemplateParameters { Template = this };
 
         public virtual void ProjectItemFinishedGenerating(ProjectItem projectItem) { }
         public virtual void BeforeOpeningFile(ProjectItem projectItem) { }

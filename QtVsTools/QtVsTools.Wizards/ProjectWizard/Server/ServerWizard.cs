@@ -26,14 +26,14 @@ namespace QtVsTools.Wizards.ProjectWizard
             [String("ui_hdr")] UiHeaderName
         }
 
-        protected override WizardData WizardData => Lazy.Get(() =>
-            WizardData, () => new WizardData
-            {
-                DefaultModules = new List<string> { "QtCore", "QtGui", "QtWidgets", "QtAxServer" }
-            });
+        protected override WizardData WizardData { get; } = new WizardData
+        {
+            DefaultModules = new List<string> { "QtCore", "QtGui", "QtWidgets", "QtAxServer" }
+        };
 
-        protected override WizardWindow WizardWindow => Lazy.Get(() =>
-            WizardWindow, () => new WizardWindow(title: "Qt ActiveQt Server Wizard")
+        private WizardWindow wizardWindow;
+        protected override WizardWindow WizardWindow => wizardWindow ??=
+            new WizardWindow(title: "Qt ActiveQt Server Wizard")
             {
                 new WizardIntroPage {
                     Data = WizardData,
@@ -70,7 +70,7 @@ namespace QtVsTools.Wizards.ProjectWizard
                     FinishButtonEnabled = true,
                     CancelButtonEnabled = true
                 }
-            });
+            };
 
         string ValidateConfigsForActiveQtServer(IEnumerable<IWizardConfiguration> configs)
         {

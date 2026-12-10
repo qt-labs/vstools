@@ -36,14 +36,14 @@ namespace QtVsTools.Wizards.ItemWizard
             [String("cultureinfoname")] CultureInfoName
         }
 
-        protected override WizardData WizardData => Lazy.Get(() =>
-            WizardData, () => new TsWizardData
-            {
-                DefaultModules = new List<string> { "core" }
-            });
+        protected override WizardData WizardData { get; } = new TsWizardData
+        {
+            DefaultModules = new List<string> { "core" }
+        };
 
-        protected override WizardWindow WizardWindow => Lazy.Get(() =>
-            WizardWindow, () => new WizardWindow(title: "Qt Translation File Wizard")
+        private WizardWindow wizardWindow;
+        protected override WizardWindow WizardWindow => wizardWindow ??=
+            new WizardWindow(title: "Qt Translation File Wizard")
             {
                 new TranslationPage
                 {
@@ -56,7 +56,7 @@ namespace QtVsTools.Wizards.ItemWizard
                     FinishButtonEnabled = true,
                     CancelButtonEnabled = true
                 }
-            });
+            };
 
         protected override void BeforeWizardRun()
         {

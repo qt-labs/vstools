@@ -28,16 +28,16 @@ namespace QtVsTools.Wizards.ProjectWizard
             [String("plugin_json")] JsonFileName
         }
 
-        protected override WizardData WizardData => Lazy.Get(() =>
-            WizardData, () => new WizardData
-            {
-                DefaultModules = new List<string> {
-                    "QtCore", "QtGui", "QtWidgets", "QtDesigner"
-                }
-            });
+        protected override WizardData WizardData { get; } = new WizardData
+        {
+            DefaultModules = new List<string> {
+                "QtCore", "QtGui", "QtWidgets", "QtDesigner"
+            }
+        };
 
-        protected override WizardWindow WizardWindow => Lazy.Get(() =>
-            WizardWindow, () => new WizardWindow(title: "Qt Designer Custom Widget Wizard")
+        private WizardWindow wizardWindow;
+        protected override WizardWindow WizardWindow => wizardWindow ??=
+            new WizardWindow(title: "Qt Designer Custom Widget Wizard")
             {
                 new WizardIntroPage {
                     Data = WizardData,
@@ -73,8 +73,7 @@ namespace QtVsTools.Wizards.ProjectWizard
                     FinishButtonEnabled = true,
                     CancelButtonEnabled = true
                 }
-            }
-        );
+            };
 
         string ValidateConfigsForDesignerWidget(IEnumerable<IWizardConfiguration> configs)
         {

@@ -12,14 +12,14 @@ namespace QtVsTools.Wizards.ProjectWizard
     {
         protected override Options TemplateType => Options.Application | Options.ConsoleSystem;
 
-        protected override WizardData WizardData => Lazy.Get(() =>
-            WizardData, () => new WizardData
-            {
-                DefaultModules = new List<string> { "QtCore" }
-            });
+        protected override WizardData WizardData { get; } = new WizardData
+        {
+            DefaultModules = new List<string> { "QtCore" }
+        };
 
-        protected override WizardWindow WizardWindow => Lazy.Get(() =>
-            WizardWindow, () => new WizardWindow(title: "Qt Empty Application Wizard")
+        private WizardWindow wizardWindow;
+        protected override WizardWindow WizardWindow => wizardWindow ??=
+            new WizardWindow(title: "Qt Empty Application Wizard")
             {
                 new WizardIntroPage {
                     Data = WizardData,
@@ -44,6 +44,6 @@ namespace QtVsTools.Wizards.ProjectWizard
                     CancelButtonEnabled = true,
                     PchSupportVisible = Visibility.Collapsed
                 }
-            });
+            };
     }
 }

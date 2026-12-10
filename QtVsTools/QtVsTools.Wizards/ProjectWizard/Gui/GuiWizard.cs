@@ -49,14 +49,14 @@ namespace QtVsTools.Wizards.ProjectWizard
             [String("namespaceend")] NamespaceEnd
         }
 
-        protected override WizardData WizardData => Lazy.Get(() =>
-            WizardData, () => new WizardData
-            {
-                DefaultModules = new List<string> { "QtCore", "QtGui", "QtWidgets" }
-            });
+        protected override WizardData WizardData { get; } = new WizardData
+        {
+            DefaultModules = new List<string> { "QtCore", "QtGui", "QtWidgets" }
+        };
 
-        protected override WizardWindow WizardWindow => Lazy.Get(() =>
-            WizardWindow, () => new WizardWindow(title: "Qt Widgets Application Wizard")
+        private WizardWindow wizardWindow;
+        protected override WizardWindow WizardWindow => wizardWindow ??=
+            new WizardWindow(title: "Qt Widgets Application Wizard")
             {
                 new WizardIntroPage
                 {
@@ -95,7 +95,7 @@ namespace QtVsTools.Wizards.ProjectWizard
                     FinishButtonEnabled = true,
                     CancelButtonEnabled = true
                 }
-            });
+            };
 
         readonly List<ItemDef> GuiExtraItems;
         protected override IEnumerable<ItemDef> ExtraItems => GuiExtraItems;

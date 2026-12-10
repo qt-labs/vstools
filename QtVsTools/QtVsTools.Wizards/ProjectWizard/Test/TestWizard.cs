@@ -34,14 +34,14 @@ namespace QtVsTools.Wizards.ProjectWizard
 
         protected override Options TemplateType => Options.Application | Options.ConsoleSystem;
 
-        protected override WizardData WizardData => Lazy.Get(() =>
-            WizardData, () => new WizardData
-            {
-                DefaultModules = new List<string> { "QtCore", "QtTest" }
-            });
+        protected override WizardData WizardData { get; } = new WizardData
+        {
+            DefaultModules = new List<string> { "QtCore", "QtTest" }
+        };
 
-        protected override WizardWindow WizardWindow => Lazy.Get(() =>
-            WizardWindow, () => new WizardWindow(title: "Qt Test Application Wizard")
+        private WizardWindow wizardWindow;
+        protected override WizardWindow WizardWindow => wizardWindow ??=
+            new WizardWindow(title: "Qt Test Application Wizard")
             {
                 new WizardIntroPage {
                     Data = WizardData,
@@ -74,7 +74,7 @@ namespace QtVsTools.Wizards.ProjectWizard
                     FinishButtonEnabled = true,
                     CancelButtonEnabled = true
                 }
-            });
+            };
 
         private static string ValidateConfigs(IEnumerable<IWizardConfiguration> configs)
         {
