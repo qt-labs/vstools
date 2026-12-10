@@ -1,6 +1,7 @@
 // Copyright (C) 2025 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 
+using System.IO;
 using Microsoft.VisualStudio;
 using Microsoft.VisualStudio.Imaging;
 using Microsoft.VisualStudio.Imaging.Interop;
@@ -19,13 +20,7 @@ namespace QtVsTools.Core.MsBuild
     {
         private class UpdateQtInstallation : InfoBarMessage
         {
-            private UpdateQtInstallation(MsBuildProject project = null) => Project = project;
-
-            private static UpdateQtInstallation MessageImpl =>
-                StaticLazy.Get(() => MessageImpl, () => null);
-
-            public static UpdateQtInstallation Message(MsBuildProject project = null) =>
-                StaticLazy.Get(() => MessageImpl, () => new UpdateQtInstallation(project));
+            public UpdateQtInstallation(MsBuildProject project) => Project = project;
 
             protected override ImageMoniker Icon => KnownMonikers.StatusWarning;
 
@@ -35,8 +30,8 @@ namespace QtVsTools.Core.MsBuild
                 new TextSpacer(2),
                 Utils.EmDash,
                 new TextSpacer(2),
-                "The project's 'Qt Installation' property is not set correctly. Please specify a "
-                    + "valid Qt version or path."
+                $"The 'Qt Installation' property of project '{ProjectName}' is not set "
+                    + "correctly. Please specify a valid Qt version or path."
             };
 
             protected override Hyperlink[] Hyperlinks => new Hyperlink[]
@@ -70,7 +65,10 @@ namespace QtVsTools.Core.MsBuild
             };
 
             private MsBuildProject Project { get; }
+            private string ProjectName => Path.GetFileNameWithoutExtension(Project.VcProjectPath);
         }
+
+        private UpdateQtInstallation updateQtInstallationMessage;
 
         public static void ShowUpdateQtInstallationMessage(MsBuildProject project)
         {
@@ -80,8 +78,14 @@ namespace QtVsTools.Core.MsBuild
 
         public static async Task ShowUpdateQtInstallationMessageAsync(MsBuildProject project)
         {
-            if (QtOptionsPage.UpdateQtInstallation)
-                await VsShell.UiThreadAsync(UpdateQtInstallation.Message(project).Show);
+            if (!QtOptionsPage.UpdateQtInstallation)
+                return;
+            await VsShell.UiThreadAsync(() =>
+            {
+                ThreadHelper.ThrowIfNotOnUIThread();
+                project.updateQtInstallationMessage ??= new UpdateQtInstallation(project);
+                project.updateQtInstallationMessage.Show();
+            });
         }
 
         private class UpdateProjectFormat : InfoBarMessage
