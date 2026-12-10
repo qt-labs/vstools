@@ -2,717 +2,275 @@
 <html lang="en" data-theme="THEME">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Qt Bridge for C# - What's New</title>
   <style>
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; padding: 0; }
-
-    body {
-      background: #ffffff;
-      color: #132238;
-      font-family: "Segoe UI", Arial, sans-serif;
-      font-size: 13px;
-      line-height: 1.6;
-      overflow-x: hidden;
-      overflow-y: auto;
+    :root {
+      color-scheme: light;
+      --background: #ffffff;
+      --surface: #f5f7fb;
+      --card: #ffffff;
+      --text: #132238;
+      --muted: #4e5f78;
+      --border: #dde5ee;
+      --link: #12834b;
+      --on-link: #ffffff;
     }
 
-    a {
-      color: #12834b;
-      text-decoration: none;
-    }
-
-    a:hover { text-decoration: underline; }
-
-    code, pre {
-      font-family: Consolas, "Courier New", monospace;
-    }
-
-    html[data-theme="dark"] body {
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #11161e;
+      --surface: #0f1117;
+      --card: #171c25;
+      --text: #edf2fb;
+      --muted: #a6b3c8;
+      --border: #263243;
+      --link: #1ec974;
+      --on-link: #07130d;
       background: #11161e;
       color: #edf2fb;
     }
 
-    html[data-theme="dark"] a {
-      color: #1ec974;
-    }
+    * { box-sizing: border-box; }
 
-    #shell {
-      display: table;
-      width: 100%;
-      height: 100%;
-      table-layout: fixed;
-    }
-
-    #nav {
-      display: table-cell;
-      width: 220px;
-      padding: 26px 14px 30px;
-      vertical-align: top;
-      background: #f5f7fb;
-      border-right: 1px solid #dde5ee;
-    }
-
-    html[data-theme="dark"] #nav {
-      background: #0f1117;
-      border-right-color: #263243;
-    }
-
-    #content {
-      display: table-cell;
-      vertical-align: top;
-    }
-
-    #main {
-      max-width: 1100px;
-      padding: 34px 32px 48px;
-    }
-
-    .nav-brand {
-      padding: 0 10px 8px;
-    }
-
-    .qt-page-kicker {
-      color: #12834b;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    html[data-theme="dark"] .qt-page-kicker {
-      color: #1ec974;
-    }
-
-    .nav-title {
-      margin-top: 8px;
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.2;
-      color: #09102b;
-    }
-
-    html[data-theme="dark"] .nav-title {
-      color: #edf2fb;
-    }
-
-    .nav-links {
-      margin: 14px 0 0;
-    }
-
-    #nav a {
-      display: block;
-      margin-bottom: 6px;
-      padding: 9px 11px;
-      color: #4e5f78;
-      font-weight: 600;
-    }
-
-    #nav a:hover {
+    html {
+      background: #ffffff;
       color: #132238;
-      text-decoration: underline;
+      font: 14px/1.6 "Segoe UI", Arial, sans-serif;
     }
 
-    #nav a.active,
-    #nav a.active:hover {
-      color: #12834b;
-      text-decoration: underline;
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
     }
 
-    html[data-theme="dark"] #nav a {
-      color: #a6b3c8;
+    a { color: inherit; color: var(--link); }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+    nav {
+      padding: 18px 22px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
     }
 
-    html[data-theme="dark"] #nav a:hover {
-      color: #edf2fb;
-      text-decoration: underline;
+    nav strong { display: block; font-size: 19px; }
+    nav a { display: inline-block; margin: 4px 12px 4px 0; text-decoration: none; }
+    nav a:focus-visible {
+      outline: none;
+      border-radius: 3px;
+      background: var(--card);
+      color: var(--text);
     }
+    nav a[aria-current="page"] { font-weight: 700; }
 
-    html[data-theme="dark"] #nav a.active,
-    html[data-theme="dark"] #nav a.active:hover {
-      color: #1ec974;
-      text-decoration: underline;
-    }
-
-    .nav-sep {
-      height: 1px;
-      margin: 16px 10px;
-      background: #dde5ee;
-    }
-
-    html[data-theme="dark"] .nav-sep {
-      background: #263243;
-    }
-
-    h1 {
-      margin: 10px 0 16px;
-      font-size: 28px;
-      line-height: 1.2;
-      color: #09102b;
-    }
-
-    html[data-theme="dark"] h1 {
-      color: #edf2fb;
-    }
-
-    h2 {
-      margin: 0 0 14px;
-      font-size: 19px;
-      line-height: 1.3;
-      color: #09102b;
-    }
-
-    html[data-theme="dark"] h2 {
-      color: #edf2fb;
-    }
-
-    h3 {
-      margin: 0 0 8px;
-      font-size: 15px;
-      line-height: 1.35;
-      color: #09102b;
-    }
-
-    html[data-theme="dark"] h3 {
-      color: #edf2fb;
-    }
-
+    main { min-width: 0; max-width: 1100px; padding: 20px 24px 40px; }
+    section { margin-top: 28px; }
+    h1 { margin: 6px 0 12px; font-size: 28px; line-height: 1.2; }
+    h2 { margin: 0 0 12px; font-size: 19px; }
+    h3 { margin: 0 0 8px; font-size: 15px; }
     p { margin: 0 0 12px; }
+    .kicker { color: var(--link); font-weight: 700; }
+    .lead { font-size: 16px; }
+    .muted { color: var(--muted); }
 
-    .lead {
-      max-width: 1100px;
-      font-size: 16px;
-      line-height: 1.65;
-    }
-
-    .intro-copy,
-    .docs-hint,
-    .status-copy,
-    .doc-card p,
-    .note-list {
-      color: #4e5f78;
-    }
-
-    html[data-theme="dark"] .intro-copy,
-    html[data-theme="dark"] .docs-hint,
-    html[data-theme="dark"] .status-copy,
-    html[data-theme="dark"] .doc-card p,
-    html[data-theme="dark"] .note-list {
-      color: #a6b3c8;
-    }
-
-    .section {
-      margin-top: 34px;
-    }
-
-    .panel,
-    .code-panel,
-    .doc-card,
-    .docs-flow-card {
-      border: 1px solid #dde5ee;
+    .panel {
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid #8794a5;
+      border-color: var(--border);
       border-radius: 6px;
-      background: #ffffff;
+      background: var(--card);
     }
 
-    html[data-theme="dark"] .panel,
-    html[data-theme="dark"] .code-panel,
-    html[data-theme="dark"] .doc-card,
-    html[data-theme="dark"] .docs-flow-card {
-      border-color: #263243;
-      background: #171c25;
-    }
+    .status { width: 100%; border-collapse: collapse; }
+    .status th, .status td { padding: 8px 0; text-align: left; vertical-align: top; }
+    .status tr + tr { border-top: 1px solid var(--border); }
+    .status td { padding-left: 12px; color: var(--link); font-weight: 600; }
+    .status th span { display: block; color: var(--muted); font-weight: 400; }
 
-    .status-panel {
-      padding: 16px 18px;
-    }
-
-    .status-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .status-table td {
-      padding: 11px 0;
-      vertical-align: top;
-    }
-
-    .status-table tr + tr td {
-      border-top: 1px solid #edf1f6;
-    }
-
-    html[data-theme="dark"] .status-table tr + tr td {
-      border-top-color: #202a38;
-    }
-
-    .status-icon {
+    .actions a {
       display: inline-block;
-      width: 18px;
-      margin-right: 8px;
-      color: #12834b;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    html[data-theme="dark"] .status-icon {
-      color: #1ec974;
-    }
-
-    .status-name {
-      font-weight: 700;
-      color: #09102b;
-    }
-
-    html[data-theme="dark"] .status-name {
-      color: #edf2fb;
-    }
-
-    .status-copy {
-      display: block;
-      padding-left: 26px;
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    .status-ready {
-      width: 130px;
-      color: #12834b;
-      font-size: 12px;
-      font-weight: 700;
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    html[data-theme="dark"] .status-ready {
-      color: #1ec974;
-    }
-
-    .actions {
-      margin-bottom: 10px;
-    }
-
-    .btn {
-      display: inline-block;
-      margin: 0 10px 8px 0;
-      padding: 8px 14px;
-      border: 1px solid #dde5ee;
+      margin: 0 8px 8px 0;
+      padding: 7px 12px;
+      border: 1px solid currentColor;
       border-radius: 4px;
-      background: #ffffff;
-      color: #132238;
-      font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       text-decoration: none;
     }
 
-    .btn.primary {
-      background: #12834b;
-      border-color: #12834b;
-      color: #ffffff;
+    .actions .primary {
+      background: var(--link);
+      border-color: var(--link);
+      color: var(--on-link);
     }
 
-    .btn.ghost {
-      background: #ffffff;
-      border-color: #dde5ee;
-      color: #12834b;
+    .flow, .code-grid, .reading {
+      display: grid;
+      gap: 12px;
     }
 
-    .btn:hover {
-      text-decoration: underline;
-      border-color: #9fd8bc;
-    }
+    .flow { margin: 0; padding: 0; list-style: none; }
+    .flow strong { display: block; }
+    .code-grid > *, .reading > *, .flow > * { margin-bottom: 10px; }
+    .reading a { display: block; text-decoration: none; }
+    .reading a:hover { border-color: var(--link); }
+    .reading h3 { color: var(--text); }
 
-    html[data-theme="dark"] .btn {
-      background: #171c25;
-      border-color: #263243;
-      color: #edf2fb;
-    }
-
-    html[data-theme="dark"] .btn.primary {
-      background: #1ec974;
-      border-color: #1ec974;
-      color: #07130d;
-    }
-
-    html[data-theme="dark"] .btn.ghost {
-      color: #1ec974;
-    }
-
-    .docs-flow-diagram {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-    }
-
-    .docs-flow-block {
-      display: table-cell;
-      vertical-align: top;
-      width: 20.5%;
-      font-size: 13px;
-    }
-
-    .docs-flow-arrow {
-      display: table-cell;
-      width: 6%;
-      vertical-align: middle;
-      color: #12834b;
-      font-size: 22px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    html[data-theme="dark"] .docs-flow-arrow {
-      color: #1ec974;
-    }
-
-    .docs-flow-card {
-      min-height: 108px;
-      padding: 14px;
-    }
-
-    .docs-flow-card-bridge {
-      border-color: #9fd8bc;
-    }
-
-    html[data-theme="dark"] .docs-flow-card-bridge {
-      border-color: #1ec974;
-    }
-
-    .docs-flow-card strong {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 15px;
-    }
-
-    .docs-flow-card span {
-      display: block;
-      color: #4e5f78;
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    html[data-theme="dark"] .docs-flow-card span {
-      color: #a6b3c8;
-    }
-
-    .split {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      border-collapse: separate;
-    }
-
-    .code-col {
-      display: table-cell;
-      width: 50%;
-      height: 1px;
-      padding-right: 8px;
-      padding-left: 8px;
-      vertical-align: top;
-      font-size: 13px;
-    }
-
-    .code-col.first {
-      padding-left: 0;
-    }
-
-    .code-col.last {
-      padding-right: 0;
-    }
-
-    .code-panel {
-      height: 100%;
-      padding: 14px;
-    }
-
+    pre, code { font-family: Consolas, "Courier New", monospace; }
     pre {
       margin: 0;
-      padding: 12px 13px;
-      border: 1px solid #e5ebf2;
-      border-radius: 4px;
-      background: #f7f9fc;
-      color: #132238;
-      font-size: 12px;
-      line-height: 1.55;
-      min-height: 470px;
+      padding: 10px;
       overflow-x: auto;
-      white-space: pre;
-    }
-
-    html[data-theme="dark"] pre {
-      border-color: #263243;
-      background: #0f1117;
-      color: #edf2fb;
-    }
-
-    .note-list {
-      margin: 14px 0 0;
-      padding-left: 18px;
-      font-size: 13px;
-    }
-
-    .note-list li {
-      margin-bottom: 5px;
-    }
-
-    .card-grid {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      border-collapse: separate;
-    }
-
-    .card-col {
-      display: table-cell;
-      width: 33.333%;
-      height: 1px;
-      padding-right: 9px;
-      padding-left: 9px;
-      vertical-align: top;
-      font-size: 13px;
-    }
-
-    .card-col.first {
-      padding-left: 0;
-    }
-
-    .card-col.last {
-      padding-right: 0;
-    }
-
-    .doc-card {
-      display: table;
-      height: 100%;
-      min-height: 164px;
-      width: 100%;
-      color: #132238;
-    }
-
-    .doc-card:hover {
-      border-color: #9fd8bc;
-      text-decoration: none;
-    }
-
-    html[data-theme="dark"] .doc-card {
-      color: #edf2fb;
-    }
-
-    html[data-theme="dark"] .doc-card:hover {
-      border-color: #1ec974;
-    }
-
-    .doc-card-inner {
-      display: table-row;
-    }
-
-    .doc-card-body {
-      display: table-cell;
-      height: 100%;
-      padding: 16px;
-      vertical-align: top;
-    }
-
-    .doc-card-linkrow {
-      display: table-row;
-    }
-
-    .doc-card-linkcell {
-      display: table-cell;
-      padding: 0 16px 16px;
-      vertical-align: bottom;
-    }
-
-    .card-link {
-      display: inline-block;
-      color: #12834b;
+      border-radius: 4px;
+      background: var(--surface);
       font-size: 12px;
-      font-weight: 700;
     }
 
-    html[data-theme="dark"] .card-link {
-      color: #1ec974;
+    .footer-links { margin-top: 16px; }
+    .footer-links a { display: inline-block; margin-right: 14px; text-decoration: none; }
+
+    @supports (display: grid) {
+      .code-grid > *, .reading > *, .flow > * { margin-bottom: 0; }
     }
 
-    .beta-panel {
-      padding: 16px 18px;
+    @media (min-width: 600px) {
+      .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .reading { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
     }
 
-    .ext-links {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid #dde5ee;
+    @media (min-width: 820px) {
+      body { display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+      nav { border-bottom: 0; border-right: 1px solid var(--border); }
+      nav a { display: block; margin: 7px 0; }
+      nav .settings { margin-top: 20px; }
+      main { padding: 30px 32px 48px; }
     }
 
-    html[data-theme="dark"] .ext-links {
-      border-top-color: #263243;
+    @media (min-width: 920px) {
+      .code-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    .ext-links a {
-      display: inline-block;
-      margin: 0 16px 8px 0;
-      font-size: 12px;
-      font-weight: 600;
+    @supports (display: grid) {
+      @media (min-width: 1050px) {
+        .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+        .flow li { position: relative; }
+        .flow li:not(:last-child)::after {
+          position: absolute;
+          top: 50%;
+          right: -17px;
+          transform: translateY(-50%);
+          content: "\2192";
+          color: var(--link);
+        }
+      }
     }
   </style>
 </head>
 <body>
-  <div id="shell">
-    <div id="nav">
-      <div class="nav-brand">
-        <div class="nav-title">What's New</div>
+  <nav aria-label="What's New">
+    <strong>What's New</strong>
+    <a href="#" aria-current="page">Overview</a>
+    <a href="https://www.qt.io/blog/tag/qt-bridges">What's New</a>
+    <a href="https://github.com/qt/qtbridge-csharp-examples/tree/main">Examples</a>
+    <a href="https://doc-snapshots.qt.io/qtbridge-csharp/index.html">User Guide</a>
+    <a href="https://doc-snapshots.qt.io/qtbridge-csharp/api-reference.html">API Reference</a>
+    <a href="https://doc.qt.io/qt-6/qmlreference.html">QML Reference</a>
+    <a class="settings" href="qtbridge://open-settings">Open Settings...</a>
+  </nav>
+
+  <main>
+    <div class="kicker">Visual Studio Extension</div>
+    <h1>Qt Bridge for C# is ready in Visual Studio</h1>
+    <p class="lead">
+      Qt Bridge for C# lets .NET developers keep application logic in familiar C# while QML
+      describes the user interface rendered by Qt Quick.
+    </p>
+    <p class="muted">
+      The Visual Studio extension adds project and item templates, and it can provide QML
+      diagnostics, completion, semantic editor support, and project-aware imports. Basic QML
+      syntax highlighting and completion are available as soon as you open a <code>.qml</code>
+      file. Full bridge-aware support becomes available after the first successful build.
+    </p>
+
+    <section>
+      <h2>Setup status</h2>
+      <div class="panel">
+        <table class="status">
+          <tbody>
+            <tr>
+              <th scope="row">Project and item templates
+                <span>Create a new Qt Bridge project or add QML files from Visual Studio.</span>
+              </th>
+              <td>Ready</td>
+            </tr>
+            <tr>
+              <th scope="row">Basic QML editing support
+                <span>Syntax highlighting and completion for QML and Qt Quick types work as soon
+                  as you open a QML file.</span>
+              </th>
+              <td>Ready</td>
+            </tr>
+            <tr>
+              <th scope="row">Bridge-aware QML support
+                <span>Diagnostics, completion, semantic support, and project-aware imports for
+                  your C# types appear after the first successful build.</span>
+              </th>
+              <td>After first build</td>
+            </tr>
+            <tr>
+              <th scope="row">Output and logging hooks
+                <span>Use the Qt Bridge for C# output pane and optional logging when you need to
+                  investigate language-server issues.</span>
+              </th>
+              <td>Available</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+    </section>
 
-      <div class="nav-links">
-        <a href="#" class="active">Overview</a>
-        <a href="https://www.qt.io/blog/tag/qt-bridges">What's New</a>
-        <a href="https://github.com/qt/qtbridge-csharp-examples/tree/main">Examples</a>
-        <a href="https://doc-snapshots.qt.io/qtbridge-csharp/index.html">User Guide</a>
-        <a href="https://doc-snapshots.qt.io/qtbridge-csharp/api-reference.html">API Reference</a>
-        <a href="https://doc.qt.io/qt-6/qmlreference.html">QML Reference</a>
+    <section>
+      <h2>Start here</h2>
+      <div class="actions">
+        <a class="primary" href="qtbridge://create-project">Create project</a>
+        <a href="https://github.com/qt/qtbridge-csharp-examples/tree/main">Explore examples</a>
+        <a href="https://doc-snapshots.qt.io/qtbridge-csharp/index.html">Read the User Guide</a>
       </div>
+      <p class="muted">
+        In the new project dialog, filter by <strong>C#</strong>, <strong>Windows</strong>,
+        and <strong>Qt Bridge for C#</strong> or <strong>Qt</strong> to find the Qt Bridge
+        for C# application template.
+      </p>
+      <p class="muted">
+        In <strong>Add New Item</strong>, select the <strong>QML File</strong> item template.
+        The template now uses the item name directly, matching <code>dotnet new qml -n Name</code>
+        naming from the CLI workflow.
+      </p>
+    </section>
 
-      <div class="nav-sep"></div>
+    <section>
+      <h2>How it fits together</h2>
+      <p class="muted">
+        A Qt Bridge for C# application has two main sides: QML describes the interface that Qt
+        Quick renders, while C# holds your application logic, state, models, bridge attributes,
+        and resources.
+      </p>
+      <ol class="flow" aria-label="Qt Bridge for C# application architecture">
+        <li class="panel"><strong>C#</strong> Application logic, models, and resources.</li>
+        <li class="panel"><strong>Qt Bridge for C#</strong> Exposes selected C# types and metadata to QML.</li>
+        <li class="panel"><strong>QML</strong> Declarative user interface layer.</li>
+        <li class="panel"><strong>Qt Quick</strong> Renders the interface and runs the UI behavior.</li>
+      </ol>
+    </section>
 
-      <div class="nav-links">
-        <a href="qtbridge://open-settings">Open Settings...</a>
-      </div>
-    </div>
-
-    <div id="content">
-      <div id="main">
-        <div class="qt-page-kicker">Visual Studio Extension</div>
-        <h1>Qt Bridge for C# is ready in Visual Studio</h1>
-        <p class="lead">
-          Qt Bridge for C# lets .NET developers keep application logic in familiar C# while QML
-          describes the user interface rendered by Qt Quick.
-        </p>
-        <p class="intro-copy">
-          The Visual Studio extension adds project and item templates, and it can provide QML
-          diagnostics, completion, semantic editor support, and project-aware imports. Basic QML
-          syntax highlighting and completion are available as soon as you open a <code>.qml</code>
-          file. Full bridge-aware support becomes available after the first successful build.
-        </p>
-
-        <div class="section">
-          <h2>Setup status</h2>
-          <div class="panel status-panel">
-            <table class="status-table">
-              <tr>
-                <td>
-                  <span class="status-icon">&#10003;</span>
-                  <span class="status-name">Project and item templates</span>
-                  <span class="status-copy">
-                    Create a new Qt Bridge project or add QML files from Visual Studio.
-                  </span>
-                </td>
-                <td class="status-ready">Ready</td>
-              </tr>
-              <tr>
-                <td>
-                  <span class="status-icon">&#10003;</span>
-                  <span class="status-name">Basic QML editing support</span>
-                  <span class="status-copy">
-                    Syntax highlighting and completion for QML and Qt Quick types work as soon as
-                    you open a QML file.
-                  </span>
-                </td>
-                <td class="status-ready">Ready</td>
-              </tr>
-              <tr>
-                <td>
-                  <span class="status-icon">&#10003;</span>
-                  <span class="status-name">Bridge-aware QML support</span>
-                  <span class="status-copy">
-                    Diagnostics, completion, semantic support, and project-aware imports for your
-                    C# types appear after the first successful build.
-                  </span>
-                </td>
-                <td class="status-ready">After first build</td>
-              </tr>
-              <tr>
-                <td>
-                  <span class="status-icon">&#10003;</span>
-                  <span class="status-name">Output and logging hooks</span>
-                  <span class="status-copy">
-                    Use the Qt Bridge for C# output pane and optional logging when you need to
-                    investigate language-server issues.
-                  </span>
-                </td>
-                <td class="status-ready">Available</td>
-              </tr>
-            </table>
-          </div>
-        </div>
-
-        <div class="section">
-          <h2>Start here</h2>
-          <div class="actions">
-            <a class="btn primary" href="qtbridge://create-project">Create project</a>
-            <a class="btn ghost" href="https://github.com/qt/qtbridge-csharp-examples/tree/main">
-              Explore examples
-            </a>
-            <a class="btn ghost"
-              href="https://doc-snapshots.qt.io/qtbridge-csharp/index.html">
-              Read the User Guide
-            </a>
-          </div>
-          <p class="docs-hint">
-            In the new project dialog, filter by <strong>C#</strong>, <strong>Windows</strong>,
-            and <strong>Qt Bridge for C#</strong> or <strong>Qt</strong> to find the Qt Bridge
-            for C# application template.
-          </p>
-          <p class="docs-hint">
-            In <strong>Add New Item</strong>, select the <strong>QML File</strong> item template.
-            The template now uses the item name directly, matching <code>dotnet new qml -n Name</code>
-            naming from the CLI workflow.
-          </p>
-        </div>
-
-        <div class="section">
-          <h2>How it fits together</h2>
-          <p class="intro-copy">
-            A Qt Bridge for C# application has two main sides: QML describes the interface that Qt
-            Quick renders, while C# holds your application logic, state, models, bridge attributes,
-            and resources.
-          </p>
-          <div class="docs-flow-diagram" aria-label="Qt Bridge for C# application architecture">
-            <div class="docs-flow-block">
-              <div class="docs-flow-card">
-                <strong>C#</strong>
-                <span>Application logic, models, and resources.</span>
-              </div>
-            </div>
-            <div class="docs-flow-arrow" aria-hidden="true">&#8594;</div>
-            <div class="docs-flow-block">
-              <div class="docs-flow-card docs-flow-card-bridge">
-                <strong>Qt Bridge for C#</strong>
-                <span>Exposes selected C# types and metadata to QML.</span>
-              </div>
-            </div>
-            <div class="docs-flow-arrow" aria-hidden="true">&#8594;</div>
-            <div class="docs-flow-block">
-              <div class="docs-flow-card">
-                <strong>QML</strong>
-                <span>Declarative user interface layer.</span>
-              </div>
-            </div>
-            <div class="docs-flow-arrow" aria-hidden="true">&#8594;</div>
-            <div class="docs-flow-block">
-              <div class="docs-flow-card">
-                <strong>Qt Quick</strong>
-                <span>Renders the interface and runs the UI behavior.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <h2>C# and QML in one project</h2>
-          <div class="split">
-            <div class="code-col first">
-              <div class="code-panel">
-                <h3>Main.qml</h3>
-<pre>import QtQuick
+    <section>
+      <h2>C# and QML in one project</h2>
+      <div class="code-grid">
+        <div class="panel">
+          <h3>Main.qml</h3>
+          <pre>import QtQuick
 import QtQuick.Controls
 
 ApplicationWindow {
@@ -736,12 +294,10 @@ ApplicationWindow {
         }
     }
 }</pre>
-              </div>
-            </div>
-            <div class="code-col last">
-              <div class="code-panel">
-                <h3>Counter.cs</h3>
-<pre>public class Counter : INotifyPropertyChanged
+        </div>
+        <div class="panel">
+          <h3>Counter.cs</h3>
+          <pre>public class Counter : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -760,111 +316,60 @@ ApplicationWindow {
 
     public void Increment() => Value++;
 }</pre>
-              </div>
-            </div>
-          </div>
-          <ul class="note-list">
-            <li>
-              QML sees C# member names in <code>camelCase</code>, so <code>Value</code> becomes
-              <code>value</code>.</li>
-            <li><code>INotifyPropertyChanged</code> keeps QML bindings live when your C# state changes.
-            </li>
-            <li>
-              The template sample code uses the same end-to-end idea so you can inspect it immediately
-              after project creation.</li>
-          </ul>
-        </div>
-
-        <div class="section">
-          <h2>Next reading</h2>
-          <div class="card-grid">
-            <div class="card-col first">
-              <a class="doc-card"
-                 href="https://doc-snapshots.qt.io/qtbridge-csharp/getting-started-windows-visual-studio.html">
-                <div class="doc-card-inner">
-                  <div class="doc-card-body">
-                    <h3>Windows and Visual Studio</h3>
-                    <p>
-                      Use the most integrated Qt Bridge for C# workflow on Windows, from project
-                      creation through first build and first run.
-                    </p>
-                  </div>
-                </div>
-                <div class="doc-card-linkrow">
-                  <div class="doc-card-linkcell">
-                    <span class="card-link">Open the Visual Studio guide &#8594;</span>
-                  </div>
-                </div>
-              </a>
-            </div>
-            <div class="card-col">
-              <a class="doc-card"
-                  href="https://doc-snapshots.qt.io/qtbridge-csharp/visual-studio-workflow.html">
-                <div class="doc-card-inner">
-                  <div class="doc-card-body">
-                    <h3>Editing QML in Visual Studio</h3>
-                    <p>
-                      See how diagnostics, completion, semantic support, imports, and first-build
-                      metadata work inside the Visual Studio editor.
-                    </p>
-                  </div>
-                </div>
-                <div class="doc-card-linkrow">
-                  <div class="doc-card-linkcell">
-                    <span class="card-link">Open the editor workflow guide &#8594;</span>
-                  </div>
-                </div>
-              </a>
-            </div>
-            <div class="card-col last">
-              <a class="doc-card"
-                  href="https://doc-snapshots.qt.io/qtbridge-csharp/api-reference.html">
-                <div class="doc-card-inner">
-                  <div class="doc-card-body">
-                    <h3>API Reference</h3>
-                    <p>
-                      Browse namespaces, attributes, model helpers, resources, and the bridge-specific
-                      APIs behind the documented workflows.
-                    </p>
-                  </div>
-                </div>
-                <div class="doc-card-linkrow">
-                  <div class="doc-card-linkcell">
-                    <span class="card-link">Browse the API reference &#8594;</span>
-                  </div>
-                </div>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <h2>Current product status</h2>
-          <div class="panel beta-panel">
-            <p>
-              Qt Bridge for C# is currently in beta. APIs, workflows, project templates, and
-              documentation may evolve as feedback arrives from early adopters.
-            </p>
-            <p>
-              The Windows and Visual Studio workflow is the most integrated path today. If you are
-              planning around beta expectations, licensing, or current workflow maturity, review the
-              release status page alongside the main documentation.
-            </p>
-          </div>
-
-          <div class="ext-links">
-            <a href="https://doc-snapshots.qt.io/qtbridge-csharp/index.html">User Guide &#8599;</a>
-            <a href="https://doc-snapshots.qt.io/qtbridge-csharp/api-reference.html">
-              API Reference &#8599;
-            </a>
-            <a href="https://doc.qt.io/qt-6/qmlreference.html">QML Reference &#8599;</a>
-            <a href="https://qt-project.atlassian.net/jira/software/c/projects/QTBRIDGES/issues">
-              Issues and Feedback &#8599;
-            </a>
-          </div>
         </div>
       </div>
-    </div>
-  </div>
+      <ul class="muted">
+        <li>QML sees C# member names in <code>camelCase</code>, so <code>Value</code> becomes
+          <code>value</code>.</li>
+        <li><code>INotifyPropertyChanged</code> keeps QML bindings live when your C# state changes.</li>
+        <li>The template sample code uses the same end-to-end idea so you can inspect it immediately
+          after project creation.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Next reading</h2>
+      <div class="reading">
+        <a class="panel"
+           href="https://doc-snapshots.qt.io/qtbridge-csharp/getting-started-windows-visual-studio.html">
+          <h3>Windows and Visual Studio</h3>
+          <p class="muted">Use the most integrated Qt Bridge for C# workflow on Windows, from project
+            creation through first build and first run.</p>
+          <span>Open the Visual Studio guide &#8594;</span>
+        </a>
+        <a class="panel" href="https://doc-snapshots.qt.io/qtbridge-csharp/visual-studio-workflow.html">
+          <h3>Editing QML in Visual Studio</h3>
+          <p class="muted">See how diagnostics, completion, semantic support, imports, and first-build
+            metadata work inside the Visual Studio editor.</p>
+          <span>Open the editor workflow guide &#8594;</span>
+        </a>
+        <a class="panel" href="https://doc-snapshots.qt.io/qtbridge-csharp/api-reference.html">
+          <h3>API Reference</h3>
+          <p class="muted">Browse namespaces, attributes, model helpers, resources, and the
+            bridge-specific APIs behind the documented workflows.</p>
+          <span>Browse the API reference &#8594;</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Current product status</h2>
+      <div class="panel">
+        <p>Qt Bridge for C# is currently in beta. APIs, workflows, project templates, and
+          documentation may evolve as feedback arrives from early adopters.</p>
+        <p>The Windows and Visual Studio workflow is the most integrated path today. If you are
+          planning around beta expectations, licensing, or current workflow maturity, review the
+          release status page alongside the main documentation.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://doc-snapshots.qt.io/qtbridge-csharp/index.html">User Guide &#8599;</a>
+        <a href="https://doc-snapshots.qt.io/qtbridge-csharp/api-reference.html">API Reference &#8599;</a>
+        <a href="https://doc.qt.io/qt-6/qmlreference.html">QML Reference &#8599;</a>
+        <a href="https://qt-project.atlassian.net/jira/software/c/projects/QTBRIDGES/issues">
+          Issues and Feedback &#8599;
+        </a>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

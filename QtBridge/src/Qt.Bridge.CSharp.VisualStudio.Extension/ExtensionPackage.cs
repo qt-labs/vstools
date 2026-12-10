@@ -20,6 +20,8 @@ using Task = System.Threading.Tasks.Task;
 namespace Qt.Bridge.CSharp.VisualStudio.Extension
 {
     [Guid(PackageGuidString)]
+    [ProvideToolWindow(typeof(Commands.WhatsNewWindow), Transient = true,
+        Style = VsDockStyle.MDI, DocumentLikeTool = true)]
     [ProvideOptionPage(typeof(QmlLanguageServerOptionsPage), "Qt Bridge for C#",
         "QML Language Server", 0, 0, true, SupportsProfiles = true,
         IsInUnifiedSettings = true)]
