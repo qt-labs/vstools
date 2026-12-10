@@ -9,4 +9,6 @@
     <Nullable>enable</Nullable>
     <LangVersion>12</LangVersion>
   </PropertyGroup>
+
+  <Import Project="..\..\..\Shared\UserData\UserData.props" />
 </Project>

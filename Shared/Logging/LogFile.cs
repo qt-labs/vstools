@@ -57,9 +57,7 @@ namespace Qt.VisualStudio.Shared
                 var configured = Environment.GetEnvironmentVariable("QT_VS_LOG_DIR");
                 return !string.IsNullOrWhiteSpace(configured)
                     ? configured!
-                    : Path.Combine(Environment.GetFolderPath(
-                        Environment.SpecialFolder.LocalApplicationData),
-                        "QtProject", "VisualStudio", "Logs");
+                    : QtUserDataPaths.LogsDirectory;
             }
         }
 

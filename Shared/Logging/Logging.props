@@ -11,4 +11,6 @@
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)*.cs" Visible="false" />
   </ItemGroup>
+  <Import Project="$(MSBuildThisFileDirectory)..\UserData\UserData.props"
+          Condition="'$(QtSharedUserDataProps)' != 'true'" />
 </Project>

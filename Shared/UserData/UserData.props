@@ -1,0 +1,17 @@
+<!--
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
+-->
+<Project>
+  <!--
+    Compiles the paths of the per-user data into the importing project, as internal types of its
+    own assembly, like the logging. The files are hidden in the projects; VsTools.sln lists them
+    below Shared.
+  -->
+  <PropertyGroup>
+    <QtSharedUserDataProps>true</QtSharedUserDataProps>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)*.cs" Visible="false" />
+  </ItemGroup>
+</Project>
