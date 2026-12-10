@@ -56,7 +56,9 @@ jobs:
             fail_export 'The issue needs a title and a description.'
           fi
 
-          has_label() { tr ',' '\n' <<< "$LABELS" | grep -qx "$1"; }
+          # Without pipes: under pipefail, grep -q or head exiting early can fail the pipeline.
+          IFS=',' read -ra labels <<< "$LABELS"
+          has_label() { [[ ",$LABELS," == *",$1,"* ]]; }
           if has_label qt-bridge && has_label qt-vs-tools; then
             fail_export 'The issue has both product labels; keep either `qt-bridge` or `qt-vs-tools`.'
           elif has_label qt-bridge; then
@@ -74,7 +76,13 @@ jobs:
           fi
 
           # A "version:<x.y.z>" label set by the triager takes precedence over the issue form.
-          affects_version=$(tr ',' '\n' <<< "$LABELS" | sed -n 's/^version://p' | head -n1)
+          affects_version=
+          for label in "${labels[@]}"; do
+            if [[ "$label" == version:* ]]; then
+              affects_version=${label#version:}
+              break
+            fi
+          done
           if [[ -z "$affects_version" ]]; then
             affects_version=$(awk -v heading="### $product version" '
               $0 == heading { in_version=1; next }
