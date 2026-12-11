@@ -28,19 +28,10 @@ namespace QtVsTools.Core.Common
         });
 
         /// <summary>
-        /// Gets the architecture of Visual Studio, "x64" or "arm64". An extension package only
-        /// installs into the Visual Studio architecture it was built for, so this is also the
-        /// architecture of the installed extension.
+        /// Gets the architecture of Visual Studio, "x64" or "arm64".
         /// </summary>
         public static string Architecture =>
             RuntimeInformation.ProcessArchitecture == Arm64 ? "arm64" : "x64";
-
-        /// <summary>
-        /// Gets the product line and architecture of the extension, as used in the names of the
-        /// deployed packages (see scripts\vstools\deploy.cmd). Fixed to 2022, cause one extension
-        /// built for VS 2022 covers VS 2022 and VS 2026.
-        /// </summary>
-        public static string VersionAndArchitecture => $"2022-{Architecture}";
 
         public static string Unquote(string path)
         {

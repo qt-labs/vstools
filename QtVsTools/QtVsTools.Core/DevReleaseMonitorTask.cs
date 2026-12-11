@@ -163,7 +163,7 @@ namespace QtVsTools.Core
         {
             await StatusBar.SetTextAsync($"Downloading Qt VS Tools {devVersion}...");
 
-            var package = $"qt-vsaddin-msvc{Utils.VersionAndArchitecture}-{devVersion}.vsix";
+            var package = $"qt-vsaddin-msvc2022-{devVersion}.vsix";
             var targetPath = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
                 "Downloads", package);
@@ -230,7 +230,7 @@ namespace QtVsTools.Core
                     return;
 
                 responseData = await response.Content.ReadAsStringAsync();
-                var matches = Regex.Matches(responseData, @"<a href=""qt-vsaddin-[a-zA-Z0-9-]+-"
+                var matches = Regex.Matches(responseData, @"<a href=""qt-vsaddin-msvc2022-"
                     + @"(?<version>\d+\.\d+\.\d+)" // capture the main version
                     + @"(?:-(?<revision>rev\.\d+))?" // optionally capture the revision part
                     + @"\.vsix(?:[\""?])");
