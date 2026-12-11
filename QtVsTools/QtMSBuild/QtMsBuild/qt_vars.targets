@@ -423,12 +423,15 @@
       <QMakeError>true</QMakeError>
     </PropertyGroup>
 
-    <!--// Get qmake console output -->
+    <!--// Get qmake console output; only read when it is shown, a process that inherited the
+        // redirected output handle from qmake can still hold the file open -->
     <ItemGroup>
       <QMakeError Include="($(QtToolsPath)/qmake)"/>
       <QMakeError Include="%24PWD=$(QtVarsWorkDir)"/>
     </ItemGroup>
     <ReadLinesFromFile
+        Condition="'$(QMakeError)' == 'true' OR '$(QtVarsDebug)' == 'true'"
+        ContinueOnError="true"
         File="$(QtVarsWorkDir)\qtvars.log">
       <Output TaskParameter="Lines" ItemName="QMakeError"/>
     </ReadLinesFromFile>
