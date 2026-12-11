@@ -83,7 +83,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Configuration", "Configurat
 		QtVsTools\LICENSE.GPL3-EXCEPT = QtVsTools\LICENSE.GPL3-EXCEPT
 		QtVsTools\README.md = QtVsTools\README.md
 		QtVsTools\references.props = QtVsTools\references.props
-		QtVsTools\targetframework.props = QtVsTools\targetframework.props
 		QtVsTools\version.props = QtVsTools\version.props
 		QtVsTools\version.targets = QtVsTools\version.targets
 		QtVsTools\vstools.pro = QtVsTools\vstools.pro

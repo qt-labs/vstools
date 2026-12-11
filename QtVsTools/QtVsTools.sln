@@ -81,7 +81,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Configuration", "Configurat
 		LICENSE.GPL3-EXCEPT = LICENSE.GPL3-EXCEPT
 		README.md = README.md
 		references.props = references.props
-		targetframework.props = targetframework.props
 		version.props = version.props
 		version.targets = version.targets
 		vstools.pro = vstools.pro
