@@ -3,273 +3,27 @@
  Copyright (C) 2026 The Qt Company Ltd.
  SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 -->
-<Project ToolsVersion="$(VisualStudioVersion)" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
-  <!-- Sets property TargetFrameworkVersion and LangVersion -->
-  <Import Project="$(QtVsToolsDir)\targetframework.props" />
-  <!-- The shared logging of the Qt extensions, compiled in as internal types -->
+<Project>
+  <!-- The SDK imports are explicit, so that transform.targets comes after Sdk.targets. -->
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <Import Project="$(QtVsToolsDir)..\Shared\Build\Extension.props" />
+  <!-- The shared code of the Qt extensions, compiled in as internal types -->
   <Import Project="$(QtVsToolsDir)..\Shared\Logging\Logging.props" />
   <Import Project="$(QtVsToolsDir)..\Shared\Notifications\Notifications.props" />
+
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <SchemaVersion>2.0</SchemaVersion>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <UseWPF>true</UseWPF>
     <RootNamespace>QtVsTools.Core</RootNamespace>
     <AssemblyName>QtVsTools.Core</AssemblyName>
-    <ProjectGuid>{2621AD55-C4E9-4884-81E9-DA0D00B4C6E5}</ProjectGuid>
-    <FileAlignment>512</FileAlignment>
-    <Deterministic>true</Deterministic>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup>
     <ApplicationIcon>QtVsTools.Core.ico</ApplicationIcon>
+    <!-- The text template Properties\AssemblyInfo.cs writes the assembly attributes. -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
-  <!--
-  /////////////////////////////////////////////////////////////////////////////////////////////////
-  // Global references
-  // -->
+
   <ItemGroup>
-    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
-    <Reference Include="PresentationCore" />
-    <Reference Include="PresentationFramework" />
-    <Reference Include="System" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Runtime.Serialization" />
-    <Reference Include="System.Xaml" />
-    <Reference Include="System.Xml" />
-    <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Windows.Forms" />
-    <Reference Include="WindowsBase" />
-  </ItemGroup>
-  <!--
-  /////////////////////////////////////////////////////////////////////////////////////////////////
-  // General package references
-  // -->
-  <Import Project="$(QtVsToolsDir)\references.props" />
-  <ItemGroup>
-    <PackageReference Include="$(Name_Microsoft_VSSDK_BuildTools)" Version="$(Version_Microsoft_VSSDK_BuildTools)" />
-    <PackageReference Include="$(Name_Microsoft_VisualStudio_SDK)" Version="$(Version_Microsoft_VisualStudio_SDK)" ExcludeAssets="runtime" />
-    <PackageReference Include="$(Name_Microsoft_VisualStudio_ProjectSystem)" Version="$(Version_Microsoft_VisualStudio_ProjectSystem)" />
-    <PackageReference Include="$(Name_Microsoft_Build)" Version="$(Version_Microsoft_Build)" />
-    <PackageReference Include="$(Name_Newtonsoft_Json)" Version="$(Version_Newtonsoft_Json)" />
-    <PackageReference Include="$(Name_Microsoft_VisualStudio_Composition)" Version="$(Version_Microsoft_VisualStudio_Composition)" />
-    <PackageReference Include="$(Name_Microsoft_VisualStudio_Workspace)" Version="$(Version_Microsoft_VisualStudio_Workspace)" />
-    <PackageReference Include="$(Name_Microsoft_VisualStudio_Workspace_VSIntegration)" Version="$(Version_Microsoft_VisualStudio_Workspace_VSIntegration)" />
-    <PackageReference Include="$(Name_DiffPlex)" Version="$(Version_DiffPlex)" />
-    <PackageReference Include="$(Name_Microsoft_ApplicationInsights)" Version="$(Version_Microsoft_ApplicationInsights)" />
-  </ItemGroup>
-  <!--
-  /////////////////////////////////////////////////////////////////////////////////////////////////
-  // Package references
-  // -->
-  <ItemGroup>
-    <PackageReference Include="$(Name_Microsoft_VisualStudio_Threading_Analyzers)" Version="$(Version_Microsoft_VisualStudio_Threading_Analyzers)">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
-    </PackageReference>
-    <PackageReference Include="$(Name_Microsoft_VisualStudio_SDK_Analyzers)" Version="$(Version_Microsoft_VisualStudio_SDK_Analyzers)">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
-    </PackageReference>
-  </ItemGroup>
-  <!--
-  /////////////////////////////////////////////////////////////////////////////////////////////////
-  // Solution project references
-  // -->
-  <!--
-  /////////////////////////////////////////////////////////////////////////////////////////////////
-  // Project items
-  // -->
-  <ItemGroup>
-    <Compile Include="BuildConfig.cs" />
-    <Compile Include="CMake\CMakeProject.BuildConfiguration.cs" />
-    <Compile Include="CMake\CMakeProject.Debug.cs" />
-    <Compile Include="CMake\CMakeProject.Presets.cs" />
-    <Compile Include="CMake\CMakeProject.Records.cs" />
-    <Compile Include="CMake\CMakeProject.Events.cs" />
-    <Compile Include="CMake\CMakeProject.Format.cs" />
-    <Compile Include="CMake\CMakeProject.Messages.cs" />
-    <Compile Include="CMake\CMakeProject.cs" />
-    <Compile Include="CMake\CMakeProject.Integrity.cs" />
-    <Compile Include="CMake\CMakeProject.Variables.cs" />
-    <Compile Include="CommandLineParser.cs" />
-    <Compile Include="Common\Concurrent.cs" />
-    <Compile Include="Common\ConcurrentStopwatch.cs" />
-    <Compile Include="Common\Converters.cs" />
-    <Compile Include="Common\Disposable.cs" />
-    <Compile Include="Common\EnumExt.cs" />
-    <Compile Include="Common\Json\DeferredObject.cs" />
-    <Compile Include="Common\Json\Serializable.cs" />
-    <Compile Include="Common\Json\SerializableEnum.cs" />
-    <Compile Include="Common\Json\Serializer.cs" />
-    <Compile Include="Common\NativeAPI.cs" />
-    <Compile Include="Common\PriorityQueue.cs" />
-    <Compile Include="Common\Prototyped.cs" />
-    <Compile Include="Common\PunisherQueue.cs" />
-    <Compile Include="Common\TextParsers.cs" />
-    <Compile Include="Common\Timestamp.cs" />
-    <Compile Include="Common\Utils.EnvParser.cs" />
-    <Compile Include="Common\Utils.cs" />
-    <Compile Include="Common\Utils.IO.cs" />
-    <Compile Include="Common\Utils.StreamData.cs" />
-    <Compile Include="Common\Utils.StreamMonitor.cs" />
-    <Compile Include="Common\Utils.Registry.cs" />
-    <Compile Include="Common\Utils.Zip.cs" />
-    <Compile Include="Common\VsTemplate.cs" />
-    <Compile Include="CompilerToolWrapper.cs" />
-    <Compile Include="CxxStream.cs" />
-    <Compile Include="DevReleaseMonitorTask.cs" />
-    <Compile Include="FakeFilter.cs" />
-    <Compile Include="FilesToList.cs" />
-    <Compile Include="Common\SettingsAttribute.cs" />
-    <Compile Include="MsBuild\idc\MsBuildProjectReaderWriter.Idc.cs" />
-    <Compile Include="MsBuild\moc\MsBuildProjectReaderWriter.Moc.cs" />
-    <Compile Include="MsBuild\moc\MsBuildProjectReaderWriter.Moc.Helpers.cs" />
-    <Compile Include="MsBuild\qmltyperegistrar\MsBuildProjectReaderWriter.QmlTypeRegistrar.cs" />
-    <Compile Include="MsBuild\moc\MsBuildProjectReaderWriter.Moc.Predefs.cs" />
-    <Compile Include="MsBuild\MsBuildProjectReaderWriter.Helpers.cs" />
-    <Compile Include="MsBuild\repc\MsBuildProjectReaderWriter.Repc.cs" />
-    <Compile Include="MsBuild\rcc\MsBuildProjectReaderWriter.Rcc.cs" />
-    <Compile Include="MsBuild\translation\MsBuildProjectReaderWriter.Translation.cs" />
-    <Compile Include="MsBuild\uic\MsBuildProjectReaderWriter.Uic.cs" />
-    <Compile Include="Options\QtOptionsPage.Notifications.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="QmlLanguageServerMonitorTask.cs" />
-    <Compile Include="NatvisHelper.cs" />
-    <Compile Include="ProjectConfigurationEventArgs.cs" />
-    <Compile Include="UniformWrapPanel.cs" />
-    <Compile Include="VisualStudio\DebuggerEvents.cs" />
-    <Compile Include="VisualStudio\IdleTaskManager.cs" />
-    <Compile Include="Options\QtMsBuildEnvironment.cs" />
-    <Compile Include="Options\QtOptionsPageSettings.cs" />
-    <Compile Include="Options\QtOptionsSettingsProvider.cs" />
-    <Compile Include="Options\QtVersionsSettingsProvider.cs" />
-    <Compile Include="Options\RegistrySettingsProvider.cs" />
-    <Compile Include="Common\SettingsBase.cs" />
-    <Compile Include="FileDownloader.cs" />
-    <Compile Include="QmlLanguageServerManager.cs" />
-    <Compile Include="QtBuildTool.cs" />
-    <Compile Include="QtPaths.cs" />
-    <Compile Include="QtPathsQuery.cs" />
-    <Compile Include="QtBuildToolQuery.cs" />
-    <Compile Include="QtQueryInfo.cs" />
-    <Compile Include="SubprocessTracker.cs" />
-    <Compile Include="VcFilterExtensions.cs" />
-    <Compile Include="MsBuild\MsBuildProjectReaderWriter.V2.cs" />
-    <Compile Include="MsBuild\MsBuildProjectReaderWriter.V3.cs" />
-    <Compile Include="MsBuild\ConversionReport.cs" />
-    <Compile Include="MsBuild\IPropertyStorageProvider.cs" />
-    <Compile Include="MsBuild\IVsMacroExpander.cs" />
-    <Compile Include="MsBuild\translation\QtLRelease.cs" />
-    <Compile Include="MsBuild\moc\QtMoc.cs" />
-    <Compile Include="MsBuild\qmltyperegistrar\QtQmlTypeRegistrar.cs" />
-    <Compile Include="MsBuild\QtModulesPopup.xaml.cs">
-      <DependentUpon>QtModulesPopup.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="MsBuild\MsBuildProjectContainer.cs" />
-    <Compile Include="MsBuild\MsBuildProjectConverter.cs" />
-    <Compile Include="MsBuild\MsBuildProject.cs" />
-    <Compile Include="MsBuild\MsBuildProject.Messages.cs" />
-    <Compile Include="MsBuild\MsBuildProject.Build.cs" />
-    <Compile Include="MsBuild\MsBuildProject.IntelliSense.cs" />
-    <Compile Include="MsBuild\MsBuildProjectLogger.cs" />
-    <Compile Include="MsBuild\MsBuildProject.Tracker.cs" />
-    <Compile Include="MsBuild\rcc\QtRcc.cs" />
-    <Compile Include="MsBuild\repc\QtRepc.cs" />
-    <Compile Include="MsBuild\QtTool.cs" />
-    <Compile Include="MsBuild\uic\QtUic.cs" />
-    <Compile Include="Notifications.cs" />
-    <Compile Include="Options\QtOptionsPage.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Options\QtVersion.cs" />
-    <Compile Include="Options\QtVersionsPage.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Options\QtVersionsTable.cs">
-      <DependentUpon>QtVersionsTable.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="MsBuild\MsBuildProjectFormat.cs" />
-    <Compile Include="HelperFunctions.cs" />
-    <Compile Include="Messages.ExceptionLog.cs" />
-    <Compile Include="Messages.cs" />
-    <Compile Include="MsBuild\MsBuildProjectReaderWriter.cs" />
-    <Compile Include="OutputWindowPane.cs" />
-    <T4Template Include="Properties\AssemblyInfo.cs">
-      <OutputFile>Properties\AssemblyInfo.tt.cs</OutputFile>
-    </T4Template>
-    <Compile Include="ProjectImport\ProjectImporter.cs" />
-    <Compile Include="ProjectImport\QMakeWrapper.cs" />
-    <Compile Include="Properties\AssemblyInfo.tt.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>AssemblyInfo.cs</DependentUpon>
-    </Compile>
-    <Compile Include="QMake.cs" />
-    <Compile Include="QMakeConf.cs" />
-    <Compile Include="QMakeImport.cs" />
-    <Compile Include="QMakeQuery.cs" />
-    <Compile Include="QtConfig.cs" />
-    <Compile Include="QtModule.cs" />
-    <Compile Include="QtModules.cs" />
-    <Compile Include="QtVersionManager.cs" />
-    <Compile Include="Resources.cs" />
-    <Compile Include="MsBuild\VcPropertyStorageProvider.cs" />
-    <T4Template Include="Version.cs">
-      <OutputFile>Version.tt.cs</OutputFile>
-    </T4Template>
-    <Compile Include="Version.tt.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Version.cs</DependentUpon>
-    </Compile>
-    <Compile Include="VersionInformation.cs" />
-    <Compile Include="VisualStudio\InfoBarMessage.cs" />
-    <Compile Include="VisualStudio\QtVsToolsNotificationProvider.cs" />
-    <Compile Include="VisualStudio\UpdateSolutionEvents.cs" />
-    <Compile Include="VisualStudio\VsEditor.cs" />
-    <Compile Include="VisualStudio\StatusBar.cs" />
-    <Compile Include="VisualStudio\VsSearch.cs" />
-    <Compile Include="VisualStudio\VsServiceProvider.cs" />
-    <Compile Include="VisualStudio\VsShell.cs" />
-    <Compile Include="Telemetry.cs" />
-    <Compile Include="WaitDialog.cs" />
-    <Content Include="QtVsTools.Core.ico" />
-    <EmbeddedResource Include="Resources\delete.png" />
-    <EmbeddedResource Include="Resources\delete_d.png" />
-    <EmbeddedResource Include="Resources\newitem.png" />
-    <EmbeddedResource Include="Resources\newitem_d.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Page Include="MsBuild\QtModulesPopup.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Options\QtVersionsTable.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
     <COMReference Include="Shell32">
       <Guid>{50A7E9B0-70EF-11D1-B75A-00A0C90564FE}</Guid>
       <VersionMajor>1</VersionMajor>
@@ -280,6 +34,57 @@
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </COMReference>
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+
+  <Import Project="$(QtVsToolsDir)\references.props" />
+  <ItemGroup>
+    <PackageReference Include="$(Name_Microsoft_VisualStudio_SDK)" Version="$(Version_Microsoft_VisualStudio_SDK)" ExcludeAssets="runtime" />
+    <PackageReference Include="$(Name_Microsoft_VisualStudio_ProjectSystem)" Version="$(Version_Microsoft_VisualStudio_ProjectSystem)" />
+    <PackageReference Include="$(Name_Microsoft_Build)" Version="$(Version_Microsoft_Build)" />
+    <PackageReference Include="$(Name_Newtonsoft_Json)" Version="$(Version_Newtonsoft_Json)" />
+    <PackageReference Include="$(Name_Microsoft_VisualStudio_Composition)" Version="$(Version_Microsoft_VisualStudio_Composition)" />
+    <PackageReference Include="$(Name_Microsoft_VisualStudio_Workspace)" Version="$(Version_Microsoft_VisualStudio_Workspace)" />
+    <PackageReference Include="$(Name_Microsoft_VisualStudio_Workspace_VSIntegration)" Version="$(Version_Microsoft_VisualStudio_Workspace_VSIntegration)" />
+    <PackageReference Include="$(Name_DiffPlex)" Version="$(Version_DiffPlex)" />
+    <PackageReference Include="$(Name_Microsoft_ApplicationInsights)" Version="$(Version_Microsoft_ApplicationInsights)" />
+    <PackageReference Include="$(Name_Microsoft_VisualStudio_Threading_Analyzers)" Version="$(Version_Microsoft_VisualStudio_Threading_Analyzers)">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="$(Name_Microsoft_VisualStudio_SDK_Analyzers)" Version="$(Version_Microsoft_VisualStudio_SDK_Analyzers)">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Options\QtOptionsPage.cs;Options\QtOptionsPage.Notifications.cs;Options\QtVersionsPage.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Options\QtVersionsTable.cs">
+      <DependentUpon>QtVersionsTable.xaml</DependentUpon>
+    </Compile>
+    <!-- The templates are not C#; their output exists only after the transformation. -->
+    <Compile Remove="Properties\AssemblyInfo.cs;Properties\AssemblyInfo.tt.cs;Version.cs;Version.tt.cs" />
+    <T4Template Include="Properties\AssemblyInfo.cs">
+      <OutputFile>Properties\AssemblyInfo.tt.cs</OutputFile>
+    </T4Template>
+    <Compile Include="Properties\AssemblyInfo.tt.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AssemblyInfo.cs</DependentUpon>
+    </Compile>
+    <T4Template Include="Version.cs">
+      <OutputFile>Version.tt.cs</OutputFile>
+    </T4Template>
+    <Compile Include="Version.tt.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Version.cs</DependentUpon>
+    </Compile>
+    <None Remove="Resources\*.png" />
+    <EmbeddedResource Include="Resources\delete.png;Resources\delete_d.png;Resources\newitem.png;Resources\newitem_d.png" />
+  </ItemGroup>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <Import Project="$(QtVsToolsDir)\transform.targets" />
 </Project>
