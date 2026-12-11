@@ -27,7 +27,7 @@ Build the VSIX:
     dotnet build src/Qt.Bridge.CSharp.VisualStudio.Extension/Qt.Bridge.CSharp.VisualStudio.Extension.csproj -c Release -p:Platform=AnyCPU
 
 The result is
-`src/Qt.Bridge.CSharp.VisualStudio.Extension/bin/Release/net472/Qt.Bridge.CSharp.vsix`.
+`src/Qt.Bridge.CSharp.VisualStudio.Extension/bin/Release/Qt.Bridge.CSharp.vsix`.
 
 Run the tests:
 

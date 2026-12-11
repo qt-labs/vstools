@@ -37,6 +37,8 @@ nCrunchTemp_*
 [Xx]64/
 [Xx]86/
 [Bb]uild/
+# The shared build settings of the Qt extensions, sources, not output.
+!/Shared/Build/
 bld/
 [Bb]in/
 [Oo]bj/

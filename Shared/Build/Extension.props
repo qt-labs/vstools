@@ -1,0 +1,25 @@
+<!--
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
+-->
+<Project>
+  <!--
+    The build settings of the projects that go into a Qt extension: the C# version, the target
+    framework, without a framework folder in the output path, and the SDK package versions.
+    Import it before the project sets its own values; a project that needs another C# version
+    or target framework sets it after the import.
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)Versions.props"
+          Condition="'$(QtVersionsPropsImported)' != 'true'" />
+
+  <PropertyGroup>
+    <LangVersion>12</LangVersion>
+    <TargetFramework>net48</TargetFramework>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <!-- Items see the final properties, so a project that keeps C# 5 does not get it. -->
+  <ItemGroup Condition="'$(LangVersion)' != '5'">
+    <Compile Include="$(MSBuildThisFileDirectory)IsExternalInit.cs" Visible="false" />
+  </ItemGroup>
+</Project>

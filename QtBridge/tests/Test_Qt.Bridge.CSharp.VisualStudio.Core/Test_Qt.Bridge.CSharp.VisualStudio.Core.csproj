@@ -5,9 +5,10 @@
 
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <Import Project="..\..\..\Shared\Build\Extension.props" />
+
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
-    <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RollForward>Major</RollForward>

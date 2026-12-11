@@ -1,0 +1,17 @@
+<!--
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
+-->
+<Project>
+  <!--
+    The versions of the Visual Studio SDK packages that all Qt extensions build against. Sets
+    properties only, so any project can import it, whatever C# version it needs. Import it with
+    Condition="'$(QtVersionsPropsImported)' != 'true'", since several files import it.
+  -->
+  <PropertyGroup>
+    <QtVersionsPropsImported>true</QtVersionsPropsImported>
+    <QtVsSdkVersion>17.14.40265</QtVsSdkVersion>
+    <QtVsSdkBuildToolsVersion>17.14.2142</QtVsSdkBuildToolsVersion>
+    <QtVsExtensibilityVersion>17.14.40608</QtVsExtensibilityVersion>
+  </PropertyGroup>
+</Project>

@@ -5,10 +5,11 @@
 -->
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <Import Project="$(QtVsToolsDir)..\Shared\Build\Extension.props" />
+
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <Platforms>AnyCPU</Platforms>
-    <LangVersion>9.0</LangVersion>
 
     <RootNamespace>QtVsTools.Qrc</RootNamespace>
     <AssemblyName>QtVsTools.Qrc</AssemblyName>
@@ -17,8 +18,6 @@
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <!-- We want to be explicit about the included files -->
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
 
   <ItemGroup>

@@ -5,8 +5,10 @@
 -->
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
 
+  <!-- The C# version and the target framework that all Qt extensions use. -->
+  <Import Project="$(QtVsToolsDir)..\Shared\Build\Extension.props" />
+
   <PropertyGroup>
-    <LangVersion>9.0</LangVersion>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
   </PropertyGroup>
 

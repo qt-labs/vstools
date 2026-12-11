@@ -4,6 +4,9 @@
  SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 -->
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- The SDK versions that all Qt extensions share. -->
+  <Import Project="$(QtVsToolsDir)..\Shared\Build\Versions.props"
+          Condition="'$(QtVersionsPropsImported)' != 'true'" />
   <!--
   /////////////////////////////////////////////////////////////////////////////////////////////////
   // Package References names/version
@@ -48,7 +51,7 @@
     <Name_Microsoft_VisualStudio_SDK
       >Microsoft.VisualStudio.SDK</Name_Microsoft_VisualStudio_SDK>
     <Version_Microsoft_VisualStudio_SDK
-      >17.14.40265</Version_Microsoft_VisualStudio_SDK>
+      >$(QtVsSdkVersion)</Version_Microsoft_VisualStudio_SDK>
   </PropertyGroup>
 
   <!-- Microsoft.VisualStudio.Shell.15.0 -->
@@ -88,7 +91,7 @@
     <Name_Microsoft_VSSDK_BuildTools
       >Microsoft.VSSDK.BuildTools</Name_Microsoft_VSSDK_BuildTools>
     <Version_Microsoft_VSSDK_BuildTools
-      >17.14.2142</Version_Microsoft_VSSDK_BuildTools>
+      >$(QtVsSdkBuildToolsVersion)</Version_Microsoft_VSSDK_BuildTools>
   </PropertyGroup>
 
   <!-- Community.VisualStudio.SourceGenerators -->

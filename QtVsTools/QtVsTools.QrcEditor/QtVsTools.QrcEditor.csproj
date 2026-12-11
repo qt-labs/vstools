@@ -5,12 +5,12 @@
 -->
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <Import Project="$(QtVsToolsDir)..\Shared\Build\Extension.props" />
+
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net48</TargetFramework>
     <UseWPF>true</UseWPF>
     <Platforms>AnyCPU</Platforms>
-    <LangVersion>9.0</LangVersion>
 
     <RootNamespace>QtVsTools.QrcEditor</RootNamespace>
     <!-- The extension starts the editor as QrcEditor.exe -->
@@ -21,8 +21,6 @@
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <!-- We want to be explicit about the included files -->
     <EnableDefaultItems>false</EnableDefaultItems>
-
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
 
   <ItemGroup>

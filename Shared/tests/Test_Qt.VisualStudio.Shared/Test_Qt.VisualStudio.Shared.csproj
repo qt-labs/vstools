@@ -5,10 +5,11 @@
 
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <Import Project="..\..\Build\Extension.props" />
+
   <PropertyGroup>
     <IsWindows Condition="'$(IsWindows)' == ''">$([MSBuild]::IsOsPlatform('Windows'))</IsWindows>
     <TargetFramework>net8.0</TargetFramework>
-    <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RollForward>Major</RollForward>

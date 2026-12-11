@@ -12,6 +12,12 @@ own.
 
 ## Parts
 
+- `Build/Extension.props`: the build settings of the projects of an extension: C# 12, .NET
+  Framework 4.8 without a framework folder in the output path, and a polyfill that C# 12 needs
+  there. A project that needs another C# version or target framework sets it after the import;
+  Qt/MSBuild stays on C# 5, since MSBuild compiles its tasks. `Build/Versions.props`, which
+  `Extension.props` imports, holds only the versions of the Visual Studio SDK packages, for
+  projects that keep their own C# version.
 - `Version/Version.targets`: the version of an extension, see [Version](Version/README.md).
 - `Logging/Logging.props`: the log of an extension (`ExtensionLog`): a trace source, one log
   file per extension and process in `%QT_VS_LOG_DIR%` or
