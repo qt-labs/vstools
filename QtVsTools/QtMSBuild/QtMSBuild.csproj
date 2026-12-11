@@ -21,7 +21,7 @@
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
-    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
@@ -444,9 +444,7 @@
   // Create .zip package
   // -->
   <Target Name="ZipBuild" AfterTargets="Build">
-    <Delete Files="$(OutputPath)\QtMSBuild.zip"/>
-    <ZipDirectory
-      SourceDirectory="$(OutputPath)\QtMSBuild"
-      DestinationFile="$(OutputPath)\QtMSBuild.zip"/>
+    <Delete Files="$(OutputPath)\QtMSBuild.zip" />
+    <ZipDirectory SourceDirectory="$(OutputPath)\QtMSBuild" DestinationFile="$(OutputPath)\QtMSBuild.zip" />
   </Target>
 </Project>

@@ -4,8 +4,7 @@
  SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 -->
 <Project ToolsVersion="$(VisualStudioVersion)" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildThisFileDirectory)..\version.targets"
-          Condition="'$(QtVsToolsVersionTargets)' != 'true'" />
+  <Import Project="$(MSBuildThisFileDirectory)..\version.targets" Condition="'$(QtVsToolsVersionTargets)' != 'true'" />
   <PropertyGroup>
     <MinimumVisualStudioVersion>$(VisualStudioVersion)</MinimumVisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
@@ -502,15 +501,12 @@
   // 3.x assemblies and native library for its architecture (devenv.exe.config).
   // -->
   <PropertyGroup>
-    <SQLiteNativePkgDir
-      >$(NuGetPackageRoot)sqlitepclraw.lib.e_sqlite3\$(Version_SQLitePCLRaw_bundle_e_sqlite3)</SQLiteNativePkgDir>
+    <SQLiteNativePkgDir>$(NuGetPackageRoot)sqlitepclraw.lib.e_sqlite3\$(Version_SQLitePCLRaw_bundle_e_sqlite3)</SQLiteNativePkgDir>
   </PropertyGroup>
   <Target Name="SQLiteNativeLibs" BeforeTargets="AssignTargetPaths">
-    <Error Condition="!Exists('$(SQLiteNativePkgDir)\runtimes\win-arm64\native\e_sqlite3.dll')"
-      Text="SQLite native library not found in '$(SQLiteNativePkgDir)'." />
+    <Error Condition="!Exists('$(SQLiteNativePkgDir)\runtimes\win-arm64\native\e_sqlite3.dll')" Text="SQLite native library not found in '$(SQLiteNativePkgDir)'." />
     <ItemGroup>
-      <Content Remove="@(Content)"
-        Condition="'%(Content.Filename)%(Content.Extension)' == 'e_sqlite3.dll'" />
+      <Content Remove="@(Content)" Condition="'%(Content.Filename)%(Content.Extension)' == 'e_sqlite3.dll'" />
       <Content Include="$(SQLiteNativePkgDir)\runtimes\win-x64\native\e_sqlite3.dll">
         <Link>runtimes\win-x64\native\e_sqlite3.dll</Link>
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
