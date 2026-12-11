@@ -12,6 +12,9 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.WhatsNew
         private const string OpenWhatsNewActionId = "qtbridge.whatsNew.open";
         private const string DismissWhatsNewActionId = "qtbridge.whatsNew.dismiss";
         private static readonly TimeSpan MainWindowCheckInterval = TimeSpan.FromMilliseconds(250);
+        // Fixed, so that a reminder replaces the one of an earlier version or session.
+        private static readonly Guid ReminderNotificationId =
+            new("f89787a6-f4c9-43e9-9b83-1e34fd528008");
 
         private readonly SettingsStore settingsStore;
         private readonly IToastNotificationService toastNotifications;
@@ -23,7 +26,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.WhatsNew
         private readonly IReadOnlyList<NotificationAction> whatsNewReminderActions;
 
         private string? currentVersion;
-        private Guid? activeToolWindowNotificationId;
+        private bool reminderShown;
 
         public WhatsNewLifecycleService(
             SettingsStore stateStore,
@@ -118,14 +121,12 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.WhatsNew
             if (string.IsNullOrWhiteSpace(settingsStore.LastSeenVersion))
                 settingsStore.LastSeenVersion = version;
 
-            Guid? notificationId;
             lock (syncLock) {
-                notificationId = activeToolWindowNotificationId;
-                activeToolWindowNotificationId = null;
+                reminderShown = false;
             }
 
-            if (notificationId is { } id && toolWindowNotifications != null)
-                await toolWindowNotifications.DismissAsync(id, ct);
+            if (toolWindowNotifications != null)
+                await toolWindowNotifications.DismissAsync(ReminderNotificationId, ct);
         }
 
         private Task OnToastClosedAsync(string title, ToastCloseReason reason, CancellationToken ct)
@@ -147,7 +148,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.WhatsNew
             }
 
             lock (syncLock) {
-                if (activeToolWindowNotificationId != null)
+                if (reminderShown)
                     return;
             }
 
@@ -157,13 +158,14 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.WhatsNew
                 title,
                 $"Version {currentVersion} is installed. Learn what changed.",
                 whatsNewReminderActions,
-                ct);
+                ct,
+                ReminderNotificationId);
 
-            if (notificationId is not { } id)
+            if (notificationId == null)
                 return;
 
             lock (syncLock) {
-                activeToolWindowNotificationId = id;
+                reminderShown = true;
             }
         }
 
@@ -173,7 +175,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension.WhatsNew
         private Task DismissWhatsNewReminderAsync(CancellationToken ct)
         {
             lock (syncLock) {
-                activeToolWindowNotificationId = null;
+                reminderShown = false;
             }
 
             if (!string.IsNullOrWhiteSpace(currentVersion)) {
