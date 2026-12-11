@@ -15,8 +15,6 @@
     string[] VsProducts = new[]
     {
         "Microsoft.VisualStudio.Pro",
-        "Microsoft.VisualStudio.Premium",
-        "Microsoft.VisualStudio.Ultimate",
         "Microsoft.VisualStudio.Community",
         "Microsoft.VisualStudio.Enterprise"
     };
@@ -31,7 +29,7 @@
       Id="QtVsTools.8e827d74-6fc4-40a6-a3aa-faf19652b3b8"
       Version="<#=QT_VS_TOOLS_VERSION_MANIFEST#>"
       Language="en-US"
-      Publisher="The Qt Company Ltd." />
+      Publisher="Qt Group" />
     <DisplayName>Qt Visual Studio Tools</DisplayName>
     <Description xml:space="preserve">This official Qt Group extension, Qt Visual Studio Tools, integrates Qt development tools into Microsoft Visual Studio <#=VsDisplayName #>, enabling developers to use their familiar Windows environment without worrying about Qt-related build steps or tools.</Description>
     <#=XML_COMMENT_BEGIN#> END Generated Text -->
@@ -53,7 +51,7 @@
     <#}#><#=XML_COMMENT_BEGIN#> END Generated Text -->
   </Installation>
   <Dependencies>
-    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" d:Source="Manual" Version="[4.5,)" />
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" d:Source="Manual" Version="[4.8,)" />
   </Dependencies>
   <Prerequisites>
     <!-- BEGIN Generated Text <#=XML_COMMENT_END#>
