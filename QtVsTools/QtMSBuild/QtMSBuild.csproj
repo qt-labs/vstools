@@ -3,79 +3,33 @@
  Copyright (C) 2026 The Qt Company Ltd.
  SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 -->
-<Project ToolsVersion="$(VisualStudioVersion)" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
-  <!-- Sets property TargetFrameworkVersion and LangVersion -->
-  <Import Project="$(QtVsToolsDir)\targetframework.props" />
+<Project>
+  <!-- The SDK imports are explicit, so that transform.targets comes after Sdk.targets. -->
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <Import Project="$(QtVsToolsDir)..\Shared\Build\Extension.props" />
+
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <SchemaVersion>2.0</SchemaVersion>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
-    <!-- override since MSBuild accepts only syntax that is included in C# 5.0 or lower -->
+    <!-- Overrides Extension.props: MSBuild accepts only syntax up to C# 5.0 in the tasks. -->
     <LangVersion>5</LangVersion>
     <RootNamespace>QtMSBuild</RootNamespace>
     <AssemblyName>QtMSBuild</AssemblyName>
-    <ProjectGuid>{A618D28B-9352-44F4-AA71-609BF68BF871}</ProjectGuid>
-    <FileAlignment>512</FileAlignment>
-    <Deterministic>true</Deterministic>
+    <!-- The text template Properties\AssemblyInfo.cs writes the assembly attributes. -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <!--
-  /////////////////////////////////////////////////////////////////////////////////////////////////
-  // Global references
-  // -->
+
   <ItemGroup>
-    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
-    <Reference Include="System" />
-    <Reference Include="System.Xml" />
-    <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Runtime" />
-  </ItemGroup>
-  <ItemGroup>
     <Reference Include="$(VCTargetsPath)\Application Type\Linux\1.0\Microsoft.Build.Linux.Tasks.dll" />
     <Reference Include="$(VCTargetsPath)\Application Type\Linux\1.0\liblinux.dll" />
   </ItemGroup>
-  <!--
-  /////////////////////////////////////////////////////////////////////////////////////////////////
-  // General package references
-  // -->
+
   <Import Project="$(QtVsToolsDir)\references.props" />
   <ItemGroup>
-    <PackageReference Include="$(Name_Microsoft_VSSDK_BuildTools)" Version="$(Version_Microsoft_VSSDK_BuildTools)" />
     <PackageReference Include="$(Name_Microsoft_VisualStudio_SDK)" Version="$(Version_Microsoft_VisualStudio_SDK)" ExcludeAssets="runtime" />
     <PackageReference Include="$(Name_Microsoft_Build)" Version="$(Version_Microsoft_Build)" />
     <PackageReference Include="$(Name_Microsoft_Build_Tasks_Core)" Version="$(Version_Microsoft_Build)" />
   </ItemGroup>
-  <!--
-  /////////////////////////////////////////////////////////////////////////////////////////////////
-  // Package references
-  // -->
-  <!--
-  /////////////////////////////////////////////////////////////////////////////////////////////////
-  // Solution project references
-  // -->
-  <!--
-  /////////////////////////////////////////////////////////////////////////////////////////////////
-  // Project items
-  // -->
+
   <ItemGroup>
     <Content Include="QtMSBuild\vs-debugtools\natvis\qt5.natvis">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -86,7 +40,8 @@
     <T4Template Include="Properties\AssemblyInfo.cs">
       <OutputFile>Properties\AssemblyInfo.tt.cs</OutputFile>
     </T4Template>
-    <Compile Include="ITaskLoggingHelper.cs" />
+    <!-- The template is not C#; its output exists only after the transformation. -->
+    <Compile Remove="Properties\AssemblyInfo.cs;Properties\AssemblyInfo.tt.cs" />
     <Compile Include="Properties\AssemblyInfo.tt.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -391,27 +346,6 @@
     ///////////////////////////////////////////////////////////////////////////////////////////////
     // Inline tasks
     // -->
-    <Compile Include="Tasks\QtRunTask.cs" />
-    <Compile Include="Tasks\GetVarsFromMSBuild.cs" />
-    <Compile Include="Tasks\ListQrc.cs" />
-    <Compile Include="Tasks\ParseVarDefs.cs" />
-    <Compile Include="Tasks\GetVarsFromMakefile.cs" />
-    <Compile Include="Tasks\QtRunWork.cs" />
-    <Compile Include="Tasks\GetItemHash.cs" />
-    <Compile Include="Tasks\Flatten.cs" />
-    <Compile Include="Tasks\Expand.cs" />
-    <Compile Include="Tasks\Join.cs" />
-    <Compile Include="Tasks\DumpItems.cs" />
-    <Compile Include="Tasks\HostTranslatePaths_Windows.cs" />
-    <Compile Include="Tasks\HostExec_Windows.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Include="Tasks\HostExec_LinuxWSL_Error.cs" />
-    <Compile Include="Tasks\HostTranslatePaths_LinuxWSL_Error.cs" />
-    <Compile Include="Tasks\HostTranslatePaths_LinuxSSL.cs" />
-    <Compile Include="Tasks\HostExec_LinuxSSL.cs" />
-    <Compile Include="Tasks\HostTranslatePaths_LinuxWSL.cs" />
-    <Compile Include="Tasks\HostExec_LinuxWSL.cs" />
   </ItemGroup>
   <ItemGroup>
     <T4Template Include="QtMSBuild\qt_tasks.targets_TT">
@@ -437,7 +371,7 @@
       <SubType>Designer</SubType>
     </None>
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
   <Import Project="$(QtVsToolsDir)\transform.targets" />
   <!--
   /////////////////////////////////////////////////////////////////////////////////////////////////
