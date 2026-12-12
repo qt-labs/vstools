@@ -1,0 +1,41 @@
+<!--
+// Copyright (C) 2026 The Qt Company Ltd.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only
+-->
+<Project>
+  <!--
+    Compiles What's New into the importing project, as internal types of its own assembly,
+    like Notifications.props, which it needs as well. It references WebView2 and puts its
+    loader into the VSIX. The files are hidden in the projects; VsTools.sln lists them below
+    Shared.
+  -->
+  <ItemGroup Condition="'$(OS)' == 'Windows_NT'">
+    <Compile Include="$(MSBuildThisFileDirectory)*.cs" Visible="false" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3967.48"
+                      GeneratePathProperty="true" ExcludeAssets="all" PrivateAssets="all" />
+    <Reference Include="Microsoft.Web.WebView2.Core">
+      <HintPath>$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.Core.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Wpf">
+      <HintPath>$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.Wpf.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="IncludeWebView2Files" BeforeTargets="GetVsixSourceItems"
+          Condition="'$(OS)' == 'Windows_NT'">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Remove="$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.Core.xml;$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.Wpf.xml" />
+      <VSIXSourceItem Include="$(PkgMicrosoft_Web_WebView2)\runtimes\win-x64\native\WebView2Loader.dll">
+        <VSIXSubPath>runtimes\win-x64\native\</VSIXSubPath>
+      </VSIXSourceItem>
+      <VSIXSourceItem Include="$(PkgMicrosoft_Web_WebView2)\runtimes\win-arm64\native\WebView2Loader.dll">
+        <VSIXSubPath>runtimes\win-arm64\native\</VSIXSubPath>
+      </VSIXSourceItem>
+      <VSIXSourceItem Include="$(PkgMicrosoft_Web_WebView2)\LICENSE.txt">
+        <VSIXSubPath>ThirdParty\WebView2\</VSIXSubPath>
+      </VSIXSourceItem>
+    </ItemGroup>
+  </Target>
+</Project>

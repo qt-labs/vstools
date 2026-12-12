@@ -7,6 +7,7 @@
   <Import Project="..\..\..\Shared\Version\Version.targets" />
   <Import Project="..\..\..\Shared\Logging\Logging.props" />
   <Import Project="..\..\..\Shared\Notifications\Notifications.props" />
+  <Import Project="..\..\..\Shared\WhatsNew\WhatsNew.props" />
 
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
@@ -48,16 +49,6 @@
     <PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.14.40265" ExcludeAssets="runtime" />
     <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.14.2142" PrivateAssets="all" />
     <PackageReference Include="System.Threading.Channels" Version="8.0.0" />
-    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3967.48"
-                      GeneratePathProperty="true" ExcludeAssets="all" PrivateAssets="all" />
-    <Reference Include="Microsoft.Web.WebView2.Core">
-      <HintPath>$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.Core.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
-    <Reference Include="Microsoft.Web.WebView2.Wpf">
-      <HintPath>$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.Wpf.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
     <Reference Include="Microsoft.VisualStudio.Utilities" />
   </ItemGroup>
 
@@ -93,6 +84,7 @@
   <ItemGroup>
     <Using Include="Qt.VisualStudio.Shared" />
     <Using Include="Qt.VisualStudio.Shared.Notifications" />
+    <Using Include="Qt.VisualStudio.Shared.WhatsNew" />
   </ItemGroup>
 
   <ItemGroup>
@@ -158,21 +150,6 @@
     <ItemGroup>
       <VSIXSourceItem Include="$(QtBridgeTemplatesPackagePath)">
         <VSIXSubPath>ProjectTemplates\</VSIXSubPath>
-      </VSIXSourceItem>
-    </ItemGroup>
-  </Target>
-
-  <Target Name="IncludeWebView2Files" BeforeTargets="GetVsixSourceItems">
-    <ItemGroup>
-      <ReferenceCopyLocalPaths Remove="$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.Core.xml;$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.Wpf.xml" />
-      <VSIXSourceItem Include="$(PkgMicrosoft_Web_WebView2)\runtimes\win-x64\native\WebView2Loader.dll">
-        <VSIXSubPath>runtimes\win-x64\native\</VSIXSubPath>
-      </VSIXSourceItem>
-      <VSIXSourceItem Include="$(PkgMicrosoft_Web_WebView2)\runtimes\win-arm64\native\WebView2Loader.dll">
-        <VSIXSubPath>runtimes\win-arm64\native\</VSIXSubPath>
-      </VSIXSourceItem>
-      <VSIXSourceItem Include="$(PkgMicrosoft_Web_WebView2)\LICENSE.txt">
-        <VSIXSubPath>ThirdParty\WebView2\</VSIXSubPath>
       </VSIXSourceItem>
     </ItemGroup>
   </Target>

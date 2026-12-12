@@ -6,7 +6,7 @@ using Microsoft.VisualStudio.Shell.Settings;
 
 namespace Qt.Bridge.CSharp.VisualStudio.Extension.Settings
 {
-    internal sealed class SettingsStore
+    internal sealed class SettingsStore : IWhatsNewState
     {
         private const string RootCollectionPath = "QtBridge";
         private const string WhatsNewCollectionPath = RootCollectionPath + "\\WhatsNew";

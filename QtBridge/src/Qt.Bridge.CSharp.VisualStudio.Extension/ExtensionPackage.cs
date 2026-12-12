@@ -6,7 +6,6 @@ using System.Windows.Threading;
 using Microsoft.VisualStudio;
 using Microsoft.VisualStudio.PlatformUI;
 using Microsoft.VisualStudio.Shell;
-using Microsoft.VisualStudio.Shell.Interop;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Diagnostics;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Notifications;
 using Qt.Bridge.CSharp.VisualStudio.Extension.Settings;
@@ -49,7 +48,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
         private ToolWindowNotificationHost? toolWindowNotificationHost;
         internal IToolWindowNotificationService? ToolWindowNotifications =>
             toolWindowNotificationHost?.Notifications;
-        internal WhatsNewLifecycleService? WhatsNewLifecycle { get; private set; }
+        private WhatsNewService? whatsNew;
 
         protected override async Task InitializeAsync(
             CancellationToken cancellationToken,
@@ -122,17 +121,25 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
 
         private async Task InitializeWhatsNewLifecycleAsync(CancellationToken cancellationToken)
         {
+            await JoinableTaskFactory.SwitchToMainThreadAsync(cancellationToken);
+            await GetWhatsNew().InitializeAsync(cancellationToken);
+        }
+
+        internal WhatsNewService GetWhatsNew()
+        {
+            ThreadHelper.ThrowIfNotOnUIThread();
+            if (whatsNew != null)
+                return whatsNew;
+
             var log = BridgeLog.Create();
-            var toastNotifications = new ToastNotificationService(
-                new InfoBarNotificationService(log),
-                log);
-            WhatsNewLifecycle = new WhatsNewLifecycleService(
+            return whatsNew = new WhatsNewService(
+                this,
+                typeof(Commands.WhatsNewWindow),
+                BridgeWhatsNew.CreateIdentity(),
                 new SettingsStore(this),
-                toastNotifications,
+                new ToastNotificationService(new InfoBarNotificationService(log), log),
                 ToolWindowNotifications,
                 log);
-
-            await WhatsNewLifecycle.InitializeAsync(cancellationToken);
         }
 
         private Task<object?> CreateQmlBuildNotificationExternalSettingsServiceAsync(
@@ -149,7 +156,7 @@ namespace Qt.Bridge.CSharp.VisualStudio.Extension
             _ = JoinableTaskFactory.RunAsync(async delegate
             {
                 await JoinableTaskFactory.SwitchToMainThreadAsync(DisposalToken);
-                Commands.WhatsNew.RefreshOpenWhatsNewPageForThemeChange();
+                whatsNew?.RefreshForThemeChange();
             });
         }
     }

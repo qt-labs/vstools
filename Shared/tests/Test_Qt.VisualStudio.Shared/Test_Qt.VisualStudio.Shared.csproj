@@ -36,4 +36,9 @@
     <Compile Include="..\..\Notifications\NotificationCommandParameter.cs" Visible="false" />
   </ItemGroup>
 
+  <!-- What's New needs the Visual Studio SDK and WebView2, except its page logic. -->
+  <ItemGroup>
+    <Compile Include="..\..\WhatsNew\WhatsNewPage.cs" Visible="false" />
+  </ItemGroup>
+
 </Project>

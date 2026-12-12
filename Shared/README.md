@@ -26,6 +26,11 @@ own.
   extension needs a `NotificationIdentity` of its own (provider service GUID, command set) and
   a `ToolWindowNotificationHost`. The tool window has no public API, so this part uses
   internal Visual Studio types by reflection.
+- `WhatsNew/WhatsNew.props`: the What's New page in a WebView2 document tab, opened on the
+  first start, and the announcement of an update by toast and Notifications entry; needs
+  the notifications. An extension derives its own `WhatsNewWindowPane` (window GUID,
+  caption) and passes a `WhatsNewIdentity` (page, texts, ids of the durable actions) and an
+  `IWhatsNewState` that stores the versions seen to a `WhatsNewService`.
 
 ## Tests
 
